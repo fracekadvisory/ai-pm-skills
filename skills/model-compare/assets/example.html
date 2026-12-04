@@ -225,7 +225,28 @@ to{opacity:1;transform:none}
 .gr{grid-template-columns:90px minmax(0,1fr) 80px}
 .mr2{grid-template-columns:100px minmax(0,1fr) 46px}
 .rm{font-size:12px}
-.bud i span{display:none}</style></head><body>
+.bud i span{display:none}
+.chain{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.chain .nd{flex:1 1 90px;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;font-size:12px;line-height:1.35;color:#424245}
+.chain .nd b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:20px;letter-spacing:-.02em;color:#1d1d1f}
+.chain .nd.k{background:#1d1d1f;color:#d2d2d7}.chain .nd.k b{color:#fff}
+.chain .nd.hl{background:#eaf2fd;color:#0b4f96}.chain .nd.hl b{color:#0b4f96}
+.chain .ar{align-self:center;color:#86868b;font-weight:700}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tree div{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;font-size:12.5px;line-height:1.5}
+.tree b{display:block;font-size:13px;margin-bottom:2px}
+.tree s{text-decoration:none;font-size:10.5px;font-weight:700;border-radius:980px;padding:1px 7px;margin-left:4px}
+.tree s.g{background:#fff4d6;color:#9a6700}.tree s.p{background:#ffe4e1;color:#c0392b}
+.mx td{text-align:center}.mx td:first-child{text-align:left}
+.mx .w{background:#e8f5ec;color:#1a7f37}.mx .pa{background:#fff4d6;color:#9a6700}.mx .l{background:#ffe4e1;color:#c0392b}.mx .us{box-shadow:inset 0 0 0 2px #0071e3}
+.mx span{display:inline-block;font-size:11px;font-weight:700;border-radius:980px;padding:2px 8px}
+.rng{display:grid;grid-template-columns:200px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:8px}
+.rng .tr{position:relative;height:14px;background:#e8e8ed;border-radius:3px}
+.rng .tr i{position:absolute;top:0;bottom:0;background:#0071e3;border-radius:3px;opacity:.85}
+.rng .tr i.a{background:repeating-linear-gradient(45deg,#e8a317,#e8a317 4px,#f3c86b 4px,#f3c86b 8px)}
+.rng em{font-style:normal;font-weight:600;text-align:right}
+@media(max-width:760px){.tree{grid-template-columns:1fr 1fr}.rng{grid-template-columns:1fr;gap:4px}.rng em{text-align:left}}
+</style></head><body>
 <header class="top"><div class="wrap"><div class="tag">AI PM skills <code>model-compare</code> · worked example</div>
 <h1>Choosing models for Reply Assist</h1><p>Choosing a model, routing between models, or justifying a switch.</p><div class="kpi"><div><b>92 / 8</b><span>routing split, model M / model L</span></div><div><b>$22</b><span>per 1,000 drafts, cached</span></div><div><b>40 × 3</b><span>prompts × runs per model</span></div></div></div></header>
 <main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: a routing decision backed by your own data</div><div class="sub">Drafting: is model L worth 2.5 times the price?</div><svg viewBox="0 0 420 220" class="sc" role="img" aria-label="Quality versus cost for two models"><line x1="50" y1="180" x2="400" y2="180" class="ax"/><line x1="50" y1="20" x2="50" y2="180" class="ax"/><line x1="50" y1="140.0" x2="400" y2="140.0" class="gl"/><text x="42" y="144.0" class="tl" text-anchor="end">85%</text><line x1="50" y1="100.0" x2="400" y2="100.0" class="gl"/><text x="42" y="104.0" class="tl" text-anchor="end">90%</text><line x1="50" y1="60.0" x2="400" y2="60.0" class="gl"/><text x="42" y="64.0" class="tl" text-anchor="end">95%</text><text x="150.0" y="198" class="tl" text-anchor="middle">$20</text><text x="250.0" y="198" class="tl" text-anchor="middle">$40</text><text x="350.0" y="198" class="tl" text-anchor="middle">$60</text><circle cx="175.0" cy="116.0" r="9" class="pt M"/><text x="189.0" y="120.0" class="pl" text-anchor="start">Model M: 88% quality, $25 per 1,000</text><circle cx="365.0" cy="76.0" r="9" class="pt L"/><text x="351.0" y="80.0" class="pl" text-anchor="end">Model L: 93% quality, $63 per 1,000</text><text x="225" y="216" class="tl" text-anchor="middle">Cost per 1,000 drafts (list price)</text></svg><p class="vn">L beat M on 14 cases; 9 of them were threads about several orders, 8% of volume. On single-order tickets the two were within 2 points.</p><div class="route"><div style="width:92%"><b>92%</b> Model M</div><div style="width:8%" class="l"><b>8%</b></div></div><div class="ladl"><span>Single-order tickets → M</span><span>Multi-order → L</span></div><div class="kpis"><div><b>40 × 3</b><span>prompts × runs per model, so consistency is measured</span></div><div><b>±1/√n</b><span>checked: can this sample see the gap that matters?</span></div></div></div></section>
@@ -308,5 +329,5 @@ to{opacity:1;transform:none}
 <li><strong>Guard:</strong> the regression suite runs on both models; multi-order cases are tracked as their own category.</li>
 <li><strong>Re-run when:</strong> a new model version ships, list prices change by more than 20%, or multi-order threads grow past 15% of volume.</li>
 </ul></section></main>
-<footer class="wrap foot"><span>Produced with the <b>model-compare</b> skill. Reply Assist is a fictional example used across all ten skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/model-compare">github.com/fracekadvisory/ai-pm-skills</a></footer>
+<footer class="wrap foot"><span>Produced with the <b>model-compare</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/model-compare">github.com/fracekadvisory/ai-pm-skills</a></footer>
 </body></html>

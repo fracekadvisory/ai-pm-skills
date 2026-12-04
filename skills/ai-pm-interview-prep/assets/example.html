@@ -225,7 +225,28 @@ to{opacity:1;transform:none}
 .gr{grid-template-columns:90px minmax(0,1fr) 80px}
 .mr2{grid-template-columns:100px minmax(0,1fr) 46px}
 .rm{font-size:12px}
-.bud i span{display:none}</style></head><body>
+.bud i span{display:none}
+.chain{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.chain .nd{flex:1 1 90px;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;font-size:12px;line-height:1.35;color:#424245}
+.chain .nd b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:20px;letter-spacing:-.02em;color:#1d1d1f}
+.chain .nd.k{background:#1d1d1f;color:#d2d2d7}.chain .nd.k b{color:#fff}
+.chain .nd.hl{background:#eaf2fd;color:#0b4f96}.chain .nd.hl b{color:#0b4f96}
+.chain .ar{align-self:center;color:#86868b;font-weight:700}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tree div{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;font-size:12.5px;line-height:1.5}
+.tree b{display:block;font-size:13px;margin-bottom:2px}
+.tree s{text-decoration:none;font-size:10.5px;font-weight:700;border-radius:980px;padding:1px 7px;margin-left:4px}
+.tree s.g{background:#fff4d6;color:#9a6700}.tree s.p{background:#ffe4e1;color:#c0392b}
+.mx td{text-align:center}.mx td:first-child{text-align:left}
+.mx .w{background:#e8f5ec;color:#1a7f37}.mx .pa{background:#fff4d6;color:#9a6700}.mx .l{background:#ffe4e1;color:#c0392b}.mx .us{box-shadow:inset 0 0 0 2px #0071e3}
+.mx span{display:inline-block;font-size:11px;font-weight:700;border-radius:980px;padding:2px 8px}
+.rng{display:grid;grid-template-columns:200px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:8px}
+.rng .tr{position:relative;height:14px;background:#e8e8ed;border-radius:3px}
+.rng .tr i{position:absolute;top:0;bottom:0;background:#0071e3;border-radius:3px;opacity:.85}
+.rng .tr i.a{background:repeating-linear-gradient(45deg,#e8a317,#e8a317 4px,#f3c86b 4px,#f3c86b 8px)}
+.rng em{font-style:normal;font-weight:600;text-align:right}
+@media(max-width:760px){.tree{grid-template-columns:1fr 1fr}.rng{grid-template-columns:1fr;gap:4px}.rng em{text-align:left}}
+</style></head><body>
 <header class="top"><div class="wrap"><div class="tag">AI PM skills <code>ai-pm-interview-prep</code> · worked example</div>
 <h1>One practice question, scored</h1><p>Preparing for AI PM, principal PM or product leadership interviews.</p><div class="kpi"><div><b>11 / 25</b><span>first answer, five dimensions</span></div><div><b>1</b><span>most valuable improvement</span></div><div><b>6</b><span>steps in the model answer</span></div></div></div></header>
 <main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: scored practice with a rehearsable answer</div><div class="sub">Question: "How do you know the feature is ready to ship, and that your grader is right?"</div><div class="hb amb"><div class="hbr"><span>Structure</span><div class="hbt"><i class="" style="width:60.0%"></i></div><em>3/5</em></div><div class="hbr"><span>Evidence</span><div class="hbt"><i class="" style="width:40.0%"></i></div><em>2/5</em></div><div class="hbr"><span>Trade-offs</span><div class="hbt"><i class="" style="width:40.0%"></i></div><em>2/5</em></div><div class="hbr"><span>Measurement</span><div class="hbt"><i class="" style="width:40.0%"></i></div><em>2/5</em></div><div class="hbr"><span>Real experience</span><div class="hbt"><i class="" style="width:40.0%"></i></div><em>2/5</em></div></div><div class="bas"><div><span>Their sentence</span>"We'd use an LLM to score each reply 1 to 10."</div><div class="s"><span>Stronger</span>"For each failure type we found reading real drafts, a pass/fail check, and the grader is measured against 50 replies I labeled. I trust it once it catches 9 in 10 of the bad ones."</div></div><p class="vn">Then a follow-up the way an interviewer would ask it: "Your grader says 8.4. Support leads say drafts get return windows wrong. What happened?" And a model answer to rehearse out loud.</p></div></section>
@@ -291,5 +312,5 @@ to{opacity:1;transform:none}
 <li>Reaches for averages; push toward per-category bars</li>
 <li>Strong on process, light on own examples; prompt for the pilot story each time</li>
 </ul></section></main>
-<footer class="wrap foot"><span>Produced with the <b>ai-pm-interview-prep</b> skill. Reply Assist is a fictional example used across all ten skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/ai-pm-interview-prep">github.com/fracekadvisory/ai-pm-skills</a></footer>
+<footer class="wrap foot"><span>Produced with the <b>ai-pm-interview-prep</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/ai-pm-interview-prep">github.com/fracekadvisory/ai-pm-skills</a></footer>
 </body></html>

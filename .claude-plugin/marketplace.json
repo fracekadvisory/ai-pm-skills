@@ -1,5 +1,5 @@
 {
   "name": "ai-pm-skills",
   "owner": { "name": "Jay Fracek" },
-  "plugins": [ { "name": "ai-pm-skills", "source": "./", "description": "Skills for building AI products." } ]
+  "plugins": [ { "name": "ai-pm-skills", "source": "./", "description": "Product skills and agents from discovery to launch, and for building AI products." } ]
 }

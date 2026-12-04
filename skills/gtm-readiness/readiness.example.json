@@ -1,0 +1,166 @@
+{
+ "launch": "Return check general availability",
+ "go_no_go": "2027-02-17",
+ "point_people": {
+  "Product": "PM",
+  "Sales": "Sales lead",
+  "Customer success": "CS lead",
+  "Support": "Support lead",
+  "Marketing": "PMM",
+  "Legal and ops": "Ops lead"
+ },
+ "items": [
+  {
+   "function": "Product",
+   "item": "Release passes the eval gate (all must-pass at 100%)",
+   "owner": "Eng lead",
+   "status": "done",
+   "blocker": true,
+   "source": "ai-prd R-09"
+  },
+  {
+   "function": "Product",
+   "item": "Pilot results against M-01 to M-03",
+   "owner": "PM",
+   "status": "done",
+   "blocker": true,
+   "source": "ledger M-01..M-03"
+  },
+  {
+   "function": "Product",
+   "item": "Known limits listed: no approvals, exchanges or store credit",
+   "owner": "PM",
+   "status": "done",
+   "blocker": false,
+   "source": "ai-prd scope"
+  },
+  {
+   "function": "Sales",
+   "item": "Positioning and pitch for S1",
+   "owner": "PMM",
+   "status": "done",
+   "blocker": true,
+   "source": "icp-builder, competitive-teardown"
+  },
+  {
+   "function": "Sales",
+   "item": "Objection sheet, including 'we already have Loopback'",
+   "owner": "PMM",
+   "status": "done",
+   "blocker": true,
+   "source": "competitive-teardown"
+  },
+  {
+   "function": "Sales",
+   "item": "Answer for 'can it approve refunds?'",
+   "owner": "PM",
+   "status": "draft",
+   "blocker": false,
+   "source": "D-04"
+  },
+  {
+   "function": "Sales",
+   "item": "Pricing above 2,000 checks a month",
+   "owner": "PM",
+   "status": "missing",
+   "blocker": true,
+   "source": "ai-cost-reliability"
+  },
+  {
+   "function": "Customer success",
+   "item": "Training for S1 leads (30 minutes, recorded)",
+   "owner": "CS lead",
+   "status": "draft",
+   "blocker": false,
+   "source": "prototype-review"
+  },
+  {
+   "function": "Customer success",
+   "item": "Health signal: weekly use per workspace",
+   "owner": "CS lead",
+   "status": "done",
+   "blocker": false,
+   "source": "M-03"
+  },
+  {
+   "function": "Customer success",
+   "item": "Loopback connection guide",
+   "owner": "CS lead",
+   "status": "missing",
+   "blocker": true,
+   "source": "D-03"
+  },
+  {
+   "function": "Support",
+   "item": "Help center article: how Return check decides",
+   "owner": "Support lead",
+   "status": "done",
+   "blocker": true,
+   "source": "ai-prd section 4"
+  },
+  {
+   "function": "Support",
+   "item": "Macros for 'could not check' and 'needs approval'",
+   "owner": "Support lead",
+   "status": "done",
+   "blocker": false,
+   "source": "ai-prd R-07, R-10"
+  },
+  {
+   "function": "Support",
+   "item": "Escalation path for a wrong verdict",
+   "owner": "Support lead",
+   "status": "draft",
+   "blocker": true,
+   "source": "ai-ux-risk-map"
+  },
+  {
+   "function": "Marketing",
+   "item": "Launch page and in-product announcement to S1 admins",
+   "owner": "PMM",
+   "status": "draft",
+   "blocker": false,
+   "source": "icp-builder"
+  },
+  {
+   "function": "Marketing",
+   "item": "Shopfront app store listing",
+   "owner": "PMM",
+   "status": "missing",
+   "blocker": false,
+   "source": "market-sizing"
+  },
+  {
+   "function": "Marketing",
+   "item": "Customer quote from a pilot store",
+   "owner": "PMM",
+   "status": "missing",
+   "blocker": false,
+   "source": "pilot"
+  },
+  {
+   "function": "Legal and ops",
+   "item": "AI disclosure in the panel and help article",
+   "owner": "Counsel",
+   "status": "draft",
+   "blocker": true,
+   "source": "agent-workflow-design"
+  },
+  {
+   "function": "Legal and ops",
+   "item": "Loopback data access agreement",
+   "owner": "BD lead",
+   "status": "missing",
+   "blocker": true,
+   "source": "A-02"
+  },
+  {
+   "function": "Legal and ops",
+   "item": "Billing for the $39 add-on",
+   "owner": "Ops",
+   "status": "done",
+   "blocker": true,
+   "source": "ai-prd"
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "product": "Loopback Returns",
+ "date": "2026-11-20",
+ "access": "14-day Pro trial with a test store and made-up orders",
+ "base_plan": "Starter",
+ "screens": [
+  {
+   "path": "Home",
+   "title": "Home",
+   "purpose": "Dashboard of open returns",
+   "plan": "Starter",
+   "shot": "shots/home.png"
+  },
+  {
+   "path": "Onboarding/Connect store",
+   "title": "Connect store",
+   "purpose": "Link the store platform",
+   "plan": "Starter",
+   "shot": "shots/onboarding__connect-store.png"
+  },
+  {
+   "path": "Onboarding/Import policy",
+   "title": "Import policy",
+   "purpose": "Paste the returns policy",
+   "plan": "Starter",
+   "shot": "shots/onboarding__import-policy.png"
+  },
+  {
+   "path": "Onboarding/First rule",
+   "title": "First rule",
+   "purpose": "Build the first eligibility rule",
+   "plan": "Starter",
+   "shot": "shots/onboarding__first-rule.png"
+  },
+  {
+   "path": "Onboarding/Test return",
+   "title": "Test return",
+   "purpose": "Submit a test return",
+   "plan": "Starter",
+   "shot": "shots/onboarding__test-return.png"
+  },
+  {
+   "path": "Returns/All returns",
+   "title": "All returns",
+   "purpose": "List with filters",
+   "plan": "Starter",
+   "shot": "shots/returns__all-returns.png"
+  },
+  {
+   "path": "Returns/Return detail",
+   "title": "Return detail",
+   "purpose": "One return, rule result, actions",
+   "plan": "Starter",
+   "shot": "shots/returns__return-detail.png"
+  },
+  {
+   "path": "Returns/Bulk actions",
+   "title": "Bulk actions",
+   "purpose": "Approve or reject many",
+   "plan": "Growth",
+   "shot": "shots/returns__bulk-actions.png"
+  },
+  {
+   "path": "Returns/Approval queue",
+   "title": "Approval queue",
+   "purpose": "Returns waiting for a manager",
+   "plan": "Growth",
+   "shot": "shots/returns__approval-queue.png"
+  },
+  {
+   "path": "Exchanges/Exchange requests",
+   "title": "Exchange requests",
+   "purpose": "List of exchanges",
+   "plan": "Starter",
+   "shot": "shots/exchanges__exchange-requests.png"
+  },
+  {
+   "path": "Exchanges/Exchange settings",
+   "title": "Exchange settings",
+   "purpose": "Variant and credit options",
+   "plan": "Growth",
+   "shot": "shots/exchanges__exchange-settings.png"
+  },
+  {
+   "path": "Rules/Rule list",
+   "title": "Rule list",
+   "purpose": "All eligibility rules",
+   "plan": "Starter",
+   "shot": "shots/rules__rule-list.png"
+  },
+  {
+   "path": "Rules/Rule editor",
+   "title": "Rule editor",
+   "purpose": "Conditions and outcomes",
+   "plan": "Starter",
+   "shot": "shots/rules__rule-editor.png"
+  },
+  {
+   "path": "Rules/Advanced conditions",
+   "title": "Advanced conditions",
+   "purpose": "More than 3 conditions",
+   "plan": "Growth",
+   "shot": "shots/rules__advanced-conditions.png"
+  },
+  {
+   "path": "Rules/Fraud checks",
+   "title": "Fraud checks",
+   "purpose": "Serial-returner flags",
+   "plan": "Pro",
+   "shot": "shots/rules__fraud-checks.png",
+   "seen": false
+  },
+  {
+   "path": "Portal/Portal designer",
+   "title": "Portal designer",
+   "purpose": "Customer-facing return page",
+   "plan": "Starter",
+   "shot": "shots/portal__portal-designer.png"
+  },
+  {
+   "path": "Portal/Branding",
+   "title": "Branding",
+   "purpose": "Logo, colors, domain",
+   "plan": "Growth",
+   "shot": "shots/portal__branding.png"
+  },
+  {
+   "path": "Portal/Languages",
+   "title": "Languages",
+   "purpose": "Translated portal",
+   "plan": "Pro",
+   "shot": "shots/portal__languages.png"
+  },
+  {
+   "path": "Analytics/Overview",
+   "title": "Overview",
+   "purpose": "Return volume and rate",
+   "plan": "Growth",
+   "shot": "shots/analytics__overview.png"
+  },
+  {
+   "path": "Analytics/Reason trends",
+   "title": "Reason trends",
+   "purpose": "Why items come back",
+   "plan": "Pro",
+   "shot": "shots/analytics__reason-trends.png"
+  },
+  {
+   "path": "Analytics/Export",
+   "title": "Export",
+   "purpose": "CSV export",
+   "plan": "Pro",
+   "shot": "shots/analytics__export.png"
+  },
+  {
+   "path": "Integrations/Store platform",
+   "title": "Store platform",
+   "purpose": "Order and refund sync",
+   "plan": "Starter",
+   "shot": "shots/integrations__store-platform.png"
+  },
+  {
+   "path": "Integrations/Shipping labels",
+   "title": "Shipping labels",
+   "purpose": "Label carriers",
+   "plan": "Starter",
+   "shot": "shots/integrations__shipping-labels.png"
+  },
+  {
+   "path": "Integrations/Helpdesk",
+   "title": "Helpdesk",
+   "purpose": "Post a note to the ticket",
+   "plan": "Pro",
+   "shot": "shots/integrations__helpdesk.png"
+  },
+  {
+   "path": "Integrations/API keys",
+   "title": "API keys",
+   "purpose": "Read and write API",
+   "plan": "Pro",
+   "shot": "shots/integrations__api-keys.png"
+  },
+  {
+   "path": "Settings/Policies",
+   "title": "Policies",
+   "purpose": "Windows, final sale, conditions",
+   "plan": "Starter",
+   "shot": "shots/settings__policies.png"
+  },
+  {
+   "path": "Settings/Team",
+   "title": "Team",
+   "purpose": "Seats and roles",
+   "plan": "Starter",
+   "shot": "shots/settings__team.png"
+  },
+  {
+   "path": "Settings/Billing",
+   "title": "Billing",
+   "purpose": "Plan and usage",
+   "plan": "Starter",
+   "shot": "shots/settings__billing.png"
+  },
+  {
+   "path": "Settings/Notifications",
+   "title": "Notifications",
+   "purpose": "Emails to customers",
+   "plan": "Starter",
+   "shot": "shots/settings__notifications.png"
+  }
+ ],
+ "flows": [
+  {
+   "name": "Sign-up to first value (first rule decides a test return)",
+   "job": "TTFV",
+   "steps": [
+    {
+     "screen": "Sign up",
+     "clicks": 1,
+     "fields": 4,
+     "seconds": 70
+    },
+    {
+     "screen": "Onboarding/Connect store",
+     "clicks": 3,
+     "fields": 0,
+     "seconds": 90
+    },
+    {
+     "screen": "Onboarding/Import policy",
+     "clicks": 2,
+     "fields": 2,
+     "seconds": 240,
+     "friction": "Policy must be pasted as text; no PDF or URL import"
+    },
+    {
+     "screen": "Onboarding/First rule",
+     "clicks": 7,
+     "fields": 5,
+     "seconds": 480,
+     "friction": "Rule builder needs exact product tags; final-sale items need their own tag"
+    },
+    {
+     "screen": "Portal/Portal designer",
+     "clicks": 2,
+     "fields": 0,
+     "seconds": 90
+    },
+    {
+     "screen": "Onboarding/Test return",
+     "clicks": 4,
+     "fields": 3,
+     "seconds": 300
+    },
+    {
+     "screen": "Returns/All returns",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 40
+    },
+    {
+     "screen": "Returns/Return detail",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 50
+    }
+   ]
+  },
+  {
+   "name": "Decide a return from a helpdesk ticket",
+   "job": "J1",
+   "steps": [
+    {
+     "screen": "Helpdesk ticket",
+     "clicks": 0,
+     "fields": 0,
+     "seconds": 20
+    },
+    {
+     "screen": "Helpdesk ticket (copy order number)",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 5
+    },
+    {
+     "screen": "Home",
+     "clicks": 2,
+     "fields": 0,
+     "seconds": 10
+    },
+    {
+     "screen": "Returns/All returns",
+     "clicks": 1,
+     "fields": 1,
+     "seconds": 15
+    },
+    {
+     "screen": "Returns/Return detail",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 10
+    },
+    {
+     "screen": "Returns/Return detail (rule result)",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 40,
+     "friction": "The rule's reason sits in a tooltip"
+    },
+    {
+     "screen": "Store admin (final-sale flag)",
+     "clicks": 3,
+     "fields": 1,
+     "seconds": 50,
+     "friction": "Final-sale flag is not shown in Loopback"
+    },
+    {
+     "screen": "Helpdesk ticket",
+     "clicks": 2,
+     "fields": 0,
+     "seconds": 10
+    },
+    {
+     "screen": "Helpdesk reply",
+     "clicks": 2,
+     "fields": 1,
+     "seconds": 60
+    }
+   ]
+  },
+  {
+   "name": "Approve a refund over the store's limit",
+   "job": "J3",
+   "steps": [
+    {
+     "screen": "Returns/Return detail",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 15
+    },
+    {
+     "screen": "Returns/Return detail (request approval)",
+     "clicks": 2,
+     "fields": 1,
+     "seconds": 30
+    },
+    {
+     "screen": "Returns/Approval queue",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 20,
+     "friction": "Approver gets an email only; no reminder or due time"
+    },
+    {
+     "screen": "Returns/Return detail (approve)",
+     "clicks": 2,
+     "fields": 0,
+     "seconds": 25
+    },
+    {
+     "screen": "Integrations/Store platform (refund sync)",
+     "clicks": 0,
+     "fields": 0,
+     "seconds": 30
+    },
+    {
+     "screen": "Notifications (customer email)",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 10
+    }
+   ]
+  },
+  {
+   "name": "See why returns happen",
+   "job": "J4",
+   "steps": [
+    {
+     "screen": "Analytics/Overview",
+     "clicks": 1,
+     "fields": 0,
+     "seconds": 15
+    },
+    {
+     "screen": "Analytics/Reason trends",
+     "clicks": 2,
+     "fields": 1,
+     "seconds": 40
+    },
+    {
+     "screen": "Analytics/Export",
+     "clicks": 2,
+     "fields": 0,
+     "seconds": 20
+    }
+   ]
+  }
+ ]
+}

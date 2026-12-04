@@ -23,10 +23,24 @@ KPIS = {
  "ai-cost-reliability": [("1.9¢", "cost per draft after levers"), ("42% / 46%", "margin, typical / heavy"), ("6", "failure modes with a recovery")],
  "ai-case-study": [("−28%", "handle time"), ("81% → 94%", "common-case eval pass rate"), ("1", "failure told with its fix")],
  "ai-pm-interview-prep": [("11 / 25", "first answer, five dimensions"), ("1", "most valuable improvement"), ("6", "steps in the model answer")],
+ "icp-builder": [("640", "workspaces match the S1 rules"), ("91% vs 68%", "12-month retention, S1 vs the rest"), ("3 of 9", "traits separate best from worst")],
+ "discovery-research": [("55%", "of return time is the eligibility check"), ("12 + 6", "interviews and screen recordings"), ("1", "belief the evidence overturned")],
+ "competitive-teardown": [("5", "options compared on 4 jobs"), ("1", "job nobody serves in the ticket"), ("3", "moves, each with a kill signal")],
+ "saas-product-teardown": [("29", "screens mapped, 12 plan-gated"), ("9 steps", "to decide a return, 3m40s"), ("22m40s", "sign-up to first value")],
+ "feedback-synthesis": [("120", "items from 4 channels"), ("81.0", "top theme score: eligibility checks"), ("27 / 30", "agent codes confirmed by hand")],
+ "prototype-review": [("1m20s", "to decide a return, from 3m40s"), ("3 of 6", "real issues the simulated panel caught"), ("8 of 8", "agents decided correctly")],
+ "discovery-loop": [("60", "ledger lines, 0 errors"), ("5 of 5", "questions answered"), ("1", "bet, with its riskiest assumption")],
+ "ai-prd": [("11", "requirements, each traced to a decision"), ("160", "eval cases, 3 must-pass categories"), ("12", "tasks, 9 gated by evals")],
+ "market-sizing": [("$121k–$495k", "year-one range, bottom-up"), ("$32k", "a year per point of S1 retention"), ("78%", "of the upside rests on assumed inputs")],
+ "gtm-readiness": [("61%", "ready across 6 functions"), ("5", "blockers before go/no-go"), ("GO", "scoped, if 3 fixes land")],
+ "discovery-hub": [("11", "linked databases"), ("75", "relation links, every one traceable"), ("12", "Linear issues with eval gates")],
 }
 LABELS = {"ai-ux-risk-map": "Risk map", "ai-product-strategy": "Strategy", "ai-prototype": "Prototype", "eval-suite": "Evals",
           "context-rag-debug": "Context and retrieval", "agent-workflow-design": "Agent design", "model-compare": "Model choice",
-          "ai-cost-reliability": "Cost and reliability", "ai-case-study": "Case study", "ai-pm-interview-prep": "Interview practice"}
+          "ai-cost-reliability": "Cost and reliability", "ai-case-study": "Case study", "ai-pm-interview-prep": "Interview practice",
+          "icp-builder": "ICP", "discovery-research": "Discovery", "competitive-teardown": "Competitive", "saas-product-teardown": "Product teardown",
+          "feedback-synthesis": "Feedback", "prototype-review": "Prototype review", "discovery-loop": "Discovery loop", "ai-prd": "AI PRD",
+          "market-sizing": "Market sizing", "gtm-readiness": "GTM readiness", "discovery-hub": "Discovery hub"}
 
 PAGE_CSS = """
 :root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e3e3e8;--bg:#f5f5f7;--blue:#0071e3}
@@ -133,7 +147,7 @@ def build(slug):
 <h1>{html.escape(title)}</h1><p>{html.escape(v["when"])}</p><div class="kpi">{kpis}</div></div></header>
 <main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">{html.escape(v["vt"])}</div>{v["v"]}</div></section>
 <section class="doc-body">{scen_html}{body}</section></main>
-<footer class="wrap foot"><span>Produced with the <b>{slug}</b> skill. Reply Assist is a fictional example used across all ten skills.</span><a href="{REPO}/tree/main/skills/{slug}">{REPO.replace("https://","")}</a></footer>
+<footer class="wrap foot"><span>Produced with the <b>{slug}</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="{REPO}/tree/main/skills/{slug}">{REPO.replace("https://","")}</a></footer>
 </body></html>"""
 
 if __name__ == "__main__":

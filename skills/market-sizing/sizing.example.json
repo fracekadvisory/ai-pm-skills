@@ -1,0 +1,12 @@
+{"name": "Return check",
+ "segments": [
+  {"name": "S1 in the Tandem base (add-on)", "accounts": [640, 640], "adoption": [0.15, 0.30], "value_per_year": 468,
+   "strength": {"accounts": "O", "adoption": "A", "value_per_year": "A"}},
+  {"name": "Other Tandem workspaces, returns 10-20%", "accounts": [410, 410], "adoption": [0.05, 0.10], "value_per_year": 468,
+   "strength": {"accounts": "O", "adoption": "A", "value_per_year": "A"}},
+  {"name": "New S1-like stores via Shopfront app store", "accounts": [4000, 7000], "adoption": [0.003, 0.01], "value_per_year": 5508,
+   "strength": {"accounts": "A", "adoption": "A", "value_per_year": "O"}}
+ ],
+ "levers": [
+  {"name": "S1 retention", "accounts": 640, "points": 1, "value_per_year": 5040, "strength": "O"}
+ ]}

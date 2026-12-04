@@ -1,0 +1,11 @@
+issue_id,source,severity,summary,match,kind
+SIM-01,sim,3,Refund over the limit dead-ends with no way to ask for approval,R-01,flow
+SIM-02,sim,2,No exchange option on an eligible return,R-02,flow
+SIM-03,sim,1,"Verdict reads ""Not eligible"", which sounds harsh when pasted to the customer",R-06,wording
+SIM-04,sim,2,No undo after marking a return eligible,,flow
+R-01,real,3,Refund over the limit dead-ends with no way to ask for approval,SIM-01,flow
+R-02,real,2,No exchange option on an eligible return,SIM-02,flow
+R-03,real,3,Partial return of a multi-item order is checked as the whole order,,domain
+R-04,real,2,Store credit is not offered as an alternative to a refund,,domain
+R-05,real,2,Damaged-item returns cite the general policy section instead of the damage section,,domain
+R-06,real,1,"Verdict reads ""Not eligible"", which sounds harsh when pasted to the customer",SIM-03,wording

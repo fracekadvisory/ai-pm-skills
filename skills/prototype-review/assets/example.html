@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviewing the Return check prototype | Prototype review example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e3e3e8;--bg:#f5f5f7;--blue:#0071e3}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.top{background:#000;color:#fff;padding:56px 0 48px}
+.top .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#a1a1a6}
+.top .tag code{font-family:ui-monospace,Menlo,monospace;color:#2997ff;font-weight:500}
+.top h1{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(34px,5vw,56px);letter-spacing:-.035em;line-height:1.04;margin:12px 0 10px}
+.top p{margin:0;color:#a1a1a6;font-size:18px;max-width:760px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
+.vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
+.vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
+.sub{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}.vn{font-size:13.5px;line-height:1.55;color:var(--sub);margin:12px 0 0}
+.doc-body{margin:44px 0 64px}
+.doc-body h1{display:none}
+.doc-body h2{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.doc-body h3{font-size:19px;margin:26px 0 8px}
+.doc-body p,.doc-body li{font-size:16px;line-height:1.65;color:#1d1d1f}
+.doc-body p strong:first-child{color:var(--ink)}
+.doc-body ul,.doc-body ol{padding-left:22px}
+.doc-body code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--bg);border-radius:6px;padding:2px 6px}
+.doc-body pre{background:#0b0b0d;color:#d2d2d7;border-radius:14px;padding:16px 18px;overflow-x:auto}
+.doc-body pre code{background:none;color:inherit;padding:0}
+.tw{overflow-x:auto;margin:16px 0;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.doc-body table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.doc-body th{text-align:left;font-size:12.5px;color:var(--sub);font-weight:600;background:#fbfbfd;padding:10px 12px;white-space:nowrap}
+.doc-body td{padding:10px 12px;border-top:1px solid #ececf0;vertical-align:top;line-height:1.5}
+.doc-body td:first-child{font-weight:600}
+.doc-body hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.scenario{background:var(--bg);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.6}
+.doc-body .au{white-space:normal;display:inline-block;line-height:1.3;border-radius:9px}.cn{display:block;font-size:12.5px;color:var(--sub);margin-top:4px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:980px;padding:3px 10px;white-space:nowrap}
+.badge.pass{background:#e8f5ec;color:#1a7f37}.badge.fail{background:#ffe4e1;color:#c0392b}.badge.info{background:#eaf2fd;color:#0b4f96}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;color:var(--sub);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
+.moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+
+/* visual kit */
+from{opacity:0;transform:translateY(6px)}
+to{opacity:1;transform:none}
+.vis{background:#f5f5f7;border-radius:22px;padding:22px 22px 24px}
+.vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:#6e6e73;margin-bottom:14px}
+.vh a{font-weight:500;color:#0071e3}
+.sub{font-size:14px;font-weight:600;color:#1d1d1f;margin-bottom:10px}
+.vn{font-size:13.5px;line-height:1.55;color:#6e6e73;margin:12px 0 0}
+.rm{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;font-size:13.5px;box-shadow:0 0 0 1px #e3e3e8}
+.rm th{text-align:left;font-size:12px;color:#6e6e73;font-weight:600;padding:10px 12px;background:#fbfbfd;line-height:1.3}
+.rm th small{font-weight:500;color:#86868b}
+.rm td{padding:9px 12px;border-top:1px solid #ececf0;color:#1d1d1f;vertical-align:middle}
+.ch{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-size:11.5px;font-weight:700;margin-right:3px}
+.ch.lo{background:#e8f5ec;color:#1a7f37}
+.ch.md{background:#fff4d6;color:#9a6700}
+.ch.hi{background:#ffe4e1;color:#c0392b}
+.au{display:inline-block;font-size:12px;font-weight:600;border-radius:980px;padding:4px 10px;white-space:nowrap}
+.a4{background:#0071e3;color:#fff}
+.a3{background:#5ea8f0;color:#fff}
+.a2{background:#c6def7;color:#0b4f96}
+.a1{background:#e8e8ed;color:#1d1d1f}
+.a0{background:#1d1d1f;color:#fff}
+.ladder{display:flex;margin-top:16px;border-radius:10px;overflow:hidden}
+.ladder span{flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:8px 4px}
+.ladl{display:flex;justify-content:space-between;font-size:12px;color:#86868b;margin-top:6px}
+.doc{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 0 0 1px #e3e3e8}
+.dt{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-weight:650;margin-bottom:12px}
+.dl{border-top:1px solid #ececf0;padding:12px 0}
+.dl>b{display:block;font-size:13px;color:#6e6e73;margin-bottom:6px}
+.dl p{margin:0;font-size:14px;line-height:1.55;color:#1d1d1f}
+.ev{font-style:normal;font-size:11px;font-weight:600;border-radius:980px;padding:2px 8px;white-space:nowrap}
+.ev.o{background:#e8f5ec;color:#1a7f37}
+.ev.r{background:#eaf2fd;color:#0b4f96}
+.ev.a{background:#fff4d6;color:#9a6700}
+.moat,.stx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stx{grid-template-columns:1fr 1fr}
+.moat div,.stx div{background:#f5f5f7;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#424245}
+.moat span,.stx span{display:block;font-weight:650;color:#1d1d1f;margin-bottom:3px;font-size:13.5px}
+.scope b{display:inline!important;margin-right:4px}
+.scope{background:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;box-shadow:0 0 0 1px #e3e3e8}
+.scope b{color:#0071e3}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tk{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;border-left:3px solid #0071e3}
+.tk span{font-size:11px;color:#86868b;font-weight:600}
+.tk b{display:block;font-size:13.5px;margin:2px 0 4px}
+.tk em{display:block;font-style:normal;font-size:12.5px;line-height:1.45;color:#6e6e73}
+.res{margin-top:16px}
+.rh{font-size:13px;font-weight:600;color:#1d1d1f;margin-bottom:8px}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.stack i{font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.s1{background:#0071e3;color:#fff}
+.s2{background:#8fbcf0;color:#0b2e55}
+.s3{background:#d2d2d7;color:#424245}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.kpis div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px #e3e3e8}
+.kpis b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:21px;letter-spacing:-.02em}
+.kpis span{font-size:12.5px;line-height:1.4;color:#6e6e73}
+.hb{display:flex;flex-direction:column;gap:7px}
+.hbr{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;color:#1d1d1f}
+.hbt{height:12px;background:#e8e8ed;border-radius:3px;overflow:hidden}
+.hbt i{display:block;height:100%;background:#0071e3;border-radius:0 3px 3px 0}
+.hbt i.gy{background:#86868b}
+.hb.red .hbt i{background:#d9480f}
+.hb.amb .hbt i{background:#e8a317}
+.hbr em{font-style:normal;font-weight:600;text-align:right}
+.ev3{display:flex;flex-direction:column;gap:22px}
+.jt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px;box-shadow:0 0 0 1px #e3e3e8}
+.jt th{text-align:left;font-size:11.5px;color:#6e6e73;padding:8px 10px;background:#fbfbfd}
+.jt td{padding:8px 10px;border-top:1px solid #ececf0}
+.jt .bad{color:#c0392b;font-weight:700}
+.jt .good{color:#1a7f37;font-weight:700}
+.gate{display:flex;flex-direction:column;gap:9px}
+.gr{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+.gt{position:relative;height:16px;background:#e8e8ed;border-radius:3px}
+.gt i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0}
+.gt i.b0{background:#c7c7cc}
+.gt i.b1{background:#0071e3;top:5px;bottom:5px}
+.gt u,.lg u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1d1d1f;text-decoration:none}
+.gr em{font-style:normal;font-weight:600;text-align:right}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#6e6e73;margin-top:10px}
+.lg span{display:flex;align-items:center;gap:6px;position:relative}
+.lg i{display:inline-block;width:12px;height:10px;border-radius:2px}
+.lg i.b0{background:#c7c7cc}
+.lg i.b1,.lg i.w{background:#0071e3}
+.lg i.wo{background:#86868b}
+.lg u{position:static;display:inline-block;height:12px}
+.lg i.w,.lg i.wo{width:10px;height:10px;border-radius:50%}
+.bud{display:flex;height:30px;border-radius:10px;overflow:hidden;gap:2px}
+.bud i{font-style:normal;display:flex;align-items:flex-end;padding:6px 7px;font-size:11px;line-height:1.25;font-weight:600;overflow:hidden}
+.c1{background:#1d1d1f;color:#fff}
+.c2{background:#424245;color:#fff}
+.c3{background:#0071e3;color:#fff}
+.c4{background:#5ea8f0;color:#fff}
+.c5{background:#8fbcf0;color:#0b2e55}
+.c6{background:#c6def7;color:#0b2e55}
+.bl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:#424245}
+.bl span{display:flex;align-items:center;gap:5px}
+.bl i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.bl b{display:inline!important;color:#1d1d1f}
+.bl b,.route b{font-size:12.5px!important;font-family:Inter,sans-serif!important;letter-spacing:0!important;font-weight:700!important}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cs{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 0 0 1px #e3e3e8}
+.csh{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.csh b{font-size:13.5px;line-height:1.3}
+.csh .ty{font-size:11px;font-weight:600;background:#1d1d1f;color:#fff;border-radius:980px;padding:2px 8px}
+.rkl{font-size:11px;color:#86868b;margin:10px 0 4px}
+.rk{display:flex;gap:3px}
+.rk i{flex:1;font-style:normal;text-align:center;font-size:11px;padding:4px 0;border-radius:5px;background:#f0f0f3;color:#86868b}
+.rk i.g{background:#0071e3;color:#fff;font-weight:700}
+.cs p{font-size:12.5px;line-height:1.5;color:#424245;margin:8px 0 0}
+.cs .fx{color:#1a7f37}
+.flow2{display:flex;gap:6px;align-items:stretch}
+.fs{flex:1;border-radius:12px;padding:10px;font-size:12.5px;line-height:1.3;position:relative}
+.fs span{display:block;font-size:10.5px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.fs.m{background:#eaf2fd;color:#0b4f96}
+.fs.c{background:#fff;box-shadow:inset 0 0 0 1px #e3e3e8;color:#1d1d1f}
+.fs.p{background:#1d1d1f;color:#fff}
+.fs b{font-weight:600;font-size:12.5px!important;line-height:1.3!important;color:inherit!important;display:block;letter-spacing:0!important;font-family:Inter,sans-serif!important}
+.pm{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:12.5px;box-shadow:0 0 0 1px #e3e3e8;margin-top:14px}
+.pm th{text-align:left;font-size:11.5px;color:#6e6e73;padding:8px 10px;background:#fbfbfd}
+.pm td{padding:8px 10px;border-top:1px solid #ececf0;vertical-align:top;line-height:1.45}
+.inj{display:grid;grid-template-columns:1fr 24px 1.3fr;gap:8px;align-items:center;margin-top:14px}
+.inj .arr{text-align:center;color:#86868b;font-size:20px}
+.msg{background:#ffe4e1;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:13px;line-height:1.45;color:#7a1f14}
+.sys{background:#e8f5ec;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:#14532d}
+.msg span,.sys span{display:block;font-size:11px;font-weight:700;margin-bottom:4px}
+.sc{width:100%;height:auto;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e3e3e8}
+.sc .ax{stroke:#c7c7cc}
+.sc .gl{stroke:#ececf0}
+.sc .tl{font-size:11px;fill:#86868b;font-family:Inter,sans-serif}
+.sc .pt.M{fill:#0071e3}
+.sc .pt.L{fill:#1d1d1f}
+.sc .pt{stroke:#fff;stroke-width:2}
+.sc .pl{font-size:12px;fill:#1d1d1f;font-family:Inter,sans-serif;font-weight:600}
+.route{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;margin-top:14px}
+.route div{background:#0071e3;color:#fff;font-size:12.5px;display:flex;align-items:center;padding:0 10px;gap:5px;white-space:nowrap}
+.route div.l{background:#1d1d1f;padding:0;justify-content:center}
+.mr2{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.mt{position:relative;height:14px;background:#e8e8ed;border-radius:3px}
+.mt i{position:absolute;top:0;bottom:0;border-radius:2px}
+.mt i.pos{background:#0071e3}
+.mt i.neg{background:#d9480f}
+.mt u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#1d1d1f}
+.mr2 em{font-style:normal;font-weight:600;text-align:right}
+.cmock{background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e8;overflow:hidden}
+.cmh{background:#1d1d1f;color:#fff;padding:16px 18px}
+.cmh span{font-size:11px;color:#86868b;font-weight:600}
+.cmh b{color:#fff!important;display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:19px;margin-top:4px}
+.cmg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ececf0}
+.cmg div{background:#fff;padding:12px 16px;font-size:13.5px;line-height:1.4}
+.cmg span{display:block;font-size:11px;color:#86868b;font-weight:600;margin-bottom:2px}
+.cmb{padding:14px 16px}
+.cmb b{font-size:13px}
+.cmb p{font-size:13.5px;line-height:1.55;margin:6px 0 0;color:#424245}
+.cmb em{font-style:normal;font-weight:600;color:#1d1d1f}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rules span{font-size:12.5px;background:#fff;border-radius:980px;padding:5px 12px;box-shadow:inset 0 0 0 1px #e3e3e8}
+.bas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bas div{background:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;box-shadow:0 0 0 1px #e3e3e8;color:#6e6e73}
+.bas div.s{box-shadow:inset 0 0 0 1.5px #0071e3;color:#1d1d1f}
+.bas span{display:block;font-size:11px;font-weight:700;margin-bottom:4px;color:#86868b}
+.bas .s span{color:#0071e3}
+.bb{margin-top:16px;border-radius:18px;padding:16px 18px;box-shadow:inset 0 0 0 1px #e3e3e8}
+.bbh{font-size:12px;font-weight:600;color:#6e6e73;margin-bottom:6px}
+.bbr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #ececf0;font-size:13.5px}
+.bbs{font-size:12.5px;color:#0071e3;white-space:nowrap}
+.bbs b{display:inline!important;margin-right:3px;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;color:inherit}
+.bbs.g{color:#86868b}
+.bbp{font-size:11.5px;font-weight:600;border-radius:980px;padding:3px 9px;white-space:nowrap}
+.bbp.y{background:#e8f5ec;color:#1a7f37}
+.bbp.n{background:#f0f0f3;color:#6e6e73}
+.flow2{flex-wrap:wrap}
+.fs{flex:1 1 44%}
+.hbr{grid-template-columns:110px minmax(0,1fr) 40px}
+.bbr{grid-template-columns:1fr auto;}
+.bbr .bbp{grid-column:1/-1;justify-self:start}
+.inj{grid-template-columns:1fr}
+.inj .arr{transform:rotate(90deg)}
+.gr{grid-template-columns:90px minmax(0,1fr) 80px}
+.mr2{grid-template-columns:100px minmax(0,1fr) 46px}
+.rm{font-size:12px}
+.bud i span{display:none}
+.chain{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.chain .nd{flex:1 1 90px;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;font-size:12px;line-height:1.35;color:#424245}
+.chain .nd b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:20px;letter-spacing:-.02em;color:#1d1d1f}
+.chain .nd.k{background:#1d1d1f;color:#d2d2d7}.chain .nd.k b{color:#fff}
+.chain .nd.hl{background:#eaf2fd;color:#0b4f96}.chain .nd.hl b{color:#0b4f96}
+.chain .ar{align-self:center;color:#86868b;font-weight:700}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tree div{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;font-size:12.5px;line-height:1.5}
+.tree b{display:block;font-size:13px;margin-bottom:2px}
+.tree s{text-decoration:none;font-size:10.5px;font-weight:700;border-radius:980px;padding:1px 7px;margin-left:4px}
+.tree s.g{background:#fff4d6;color:#9a6700}.tree s.p{background:#ffe4e1;color:#c0392b}
+.mx td{text-align:center}.mx td:first-child{text-align:left}
+.mx .w{background:#e8f5ec;color:#1a7f37}.mx .pa{background:#fff4d6;color:#9a6700}.mx .l{background:#ffe4e1;color:#c0392b}.mx .us{box-shadow:inset 0 0 0 2px #0071e3}
+.mx span{display:inline-block;font-size:11px;font-weight:700;border-radius:980px;padding:2px 8px}
+.rng{display:grid;grid-template-columns:200px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:8px}
+.rng .tr{position:relative;height:14px;background:#e8e8ed;border-radius:3px}
+.rng .tr i{position:absolute;top:0;bottom:0;background:#0071e3;border-radius:3px;opacity:.85}
+.rng .tr i.a{background:repeating-linear-gradient(45deg,#e8a317,#e8a317 4px,#f3c86b 4px,#f3c86b 8px)}
+.rng em{font-style:normal;font-weight:600;text-align:right}
+@media(max-width:760px){.tree{grid-template-columns:1fr 1fr}.rng{grid-template-columns:1fr;gap:4px}.rng em{text-align:left}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="tag">AI PM skills <code>prototype-review</code> · worked example</div>
+<h1>Reviewing the Return check prototype</h1><p>Tests a prototype on the customer&#x27;s jobs: a simulated persona panel first, then real users, and measures how well the panel predicted them.</p><div class="kpi"><div><b>1m20s</b><span>to decide a return, from 3m40s</span></div><div><b>3 of 6</b><span>real issues the simulated panel caught</span></div><div><b>8 of 8</b><span>agents decided correctly</span></div></div></div></header>
+<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: task results, a simulated panel calibrated against real users, and a build decision</div><div class="flow2"><div class="fs m"><span>Simulated panel</span><b>v1: 7 issues found, 5 fixed</b></div><div class="fs m"><span>Simulated panel</span><b>v2: 4 issues</b></div><div class="fs p"><span>8 real agents</span><b>v2: 6 issues</b></div><div class="fs c"><span>Calibration</span><b>Caught 3 of 6; 1 false alarm</b></div></div><div class="sub" style="margin-top:16px">Real issues the panel caught, by kind</div><div class="hb "><div class="hbr"><span>Flow</span><div class="hbt"><i style="width:100.0%"></i></div><em>2 of 2</em></div><div class="hbr"><span>Wording</span><div class="hbt"><i style="width:100.0%"></i></div><em>1 of 1</em></div><div class="hbr"><span>Domain</span><div class="hbt"><i style="width:0.0%"></i></div><em>0 of 3</em></div></div><div class="sub" style="margin-top:16px">Decide and reply to a return: steps</div><div class="hb "><div class="hbr"><span>Workaround</span><div class="hbt"><i style="width:100.0%"></i></div><em>6m10s</em></div><div class="hbr"><span>Loopback + helpdesk</span><div class="hbt"><i style="width:75.0%"></i></div><em>3m40s</em></div><div class="hbr"><span>Return check v2</span><div class="hbt"><i style="width:50.0%"></i></div><em>2m00s</em></div></div><p class="vn">The panel found flow and wording problems before any customer saw them, and missed every domain case. Those were added to the personas. Simulated findings are logged as assumed and never carry a decision.</p></div></section>
+<section class="doc-body"><div class="scenario"><b>Scenario (fictional).</b> Tandem built Return check, a side panel in the ticket that shows whether a return is eligible, why, and a draft reply, reading order data, the store's policy and Loopback or Shopfront return data. Before a pilot, the PM reviews it against the S1 jobs. Stage 6 of the discovery loop. Evidence labels: <strong>[O]</strong> observed, <strong>[R]</strong> reported, <strong>[A]</strong> assumed (including all simulated feedback).</div><h2>The bar</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task (customer goal)</th>
+<th>Job</th>
+<th>Discovery problem it should solve</th>
+<th>Today: workaround</th>
+<th>Today: Loopback and helpdesk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"A customer wants to return a jacket. Can they?"</td>
+<td>J1</td>
+<td>Eligibility check is slow (I-01)</td>
+<td>12 steps, 6m10s <i class="ev o">observed, S-04</i></td>
+<td>9 steps, 3m40s <i class="ev o">observed, F-11</i></td>
+</tr>
+<tr>
+<td>"Reply to the customer with the outcome"</td>
+<td>J2</td>
+<td>Reply must cite the right policy</td>
+<td>Included above</td>
+<td>Included above</td>
+</tr>
+<tr>
+<td>"This refund is over the store's limit. Get it done."</td>
+<td>J3</td>
+<td>Approvals wait overnight (F-08)</td>
+<td>Email the owner</td>
+<td>6 steps, 2m10s, then waiting</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Simulated panel</h2>
+<p>Four personas built from the ICP's persona seeds, each citing its ledger ids (P-03): senior agent (F-04, F-05), seasonal agent in their first January (F-06, F-05), support lead who approves exceptions (F-03, F-08), agent at a Loopback store (F-09). An owner-operator persona was dropped because S1 excludes stores under 8 agents (F-02). Each persona drove the prototype in a browser twice.</p>
+<p><strong>On v1 the panel found 7 issues:</strong> final-sale items shown as eligible (sev 3), the over-limit refund dead-ends (3), no exchange option (2), the back button loses the draft (2), blank panel when no order is linked (2), the verdict's reason hidden behind a click (1), the term "RMA" confusing new hires (1). Logged as F-14 <i class="ev a">assumed</i>.</p>
+<p><strong>Fixed for v2:</strong> final-sale handling, the back button, the empty state, the reason shown inline, plain wording. Exchanges and approvals were left out of scope.</p>
+<p><strong>On v2 the panel found 4 issues:</strong> the approval dead end, no exchange option, the verdict "Not eligible" reading as harsh when pasted to a customer, and no undo after marking a return eligible.</p>
+<h2>Real sessions (v2)</h2>
+<p>Eight S1 agents, six at Oakline and two at another S1 store, one session each, no help given [S-10].</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Completed</th>
+<th>Median steps</th>
+<th>Median time</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 Decide eligibility</td>
+<td><span class="badge pass">8 of 8</span></td>
+<td>4</td>
+<td>1m20s</td>
+<td>Correct verdict in all 8 <i class="ev o">observed, F-15</i></td>
+</tr>
+<tr>
+<td>J2 Reply</td>
+<td><span class="badge pass">8 of 8</span></td>
+<td>2</td>
+<td>0m40s</td>
+<td>3 agents softened "Not eligible" by hand</td>
+</tr>
+<tr>
+<td>J3 Over-limit refund</td>
+<td><span class="badge fail">4 of 8</span></td>
+<td>5</td>
+<td>3m10s</td>
+<td>The other 4 could not find a way to ask for approval <i class="ev o">observed, F-16</i></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Real issues found (6):</strong>
+| Issue | Severity | Kind |
+|---|---|---|
+| Over-limit refund dead-ends with no way to ask for approval | 3 | flow |
+| Partial return of a multi-item order is checked as the whole order (3 of 8 sessions) <i class="ev o">observed, F-19</i> | 3 | domain |
+| No exchange option on an eligible return | 2 | flow |
+| Store credit not offered as an alternative to a refund | 2 | domain |
+| Damaged-item returns cite the general policy section, not the damage section | 2 | domain |
+| "Not eligible" reads as harsh when pasted to the customer | 1 | wording |</p>
+<h2>Calibrating the panel</h2>
+<pre><code class="language-text">$ python scripts/sim_calibration.py sim_issues.csv
+Simulated issues 4   real issues 6
+Real issues the panel caught: 3 of 6 (50%)
+  severity 3: 1 of 2 (50%)
+  severity 2: 1 of 3 (33%)
+  severity 1: 1 of 1 (100%)
+  domain: 0 of 3 (0%)
+  flow: 2 of 2 (100%)
+  wording: 1 of 1 (100%)
+Panel issues that were false alarms: 1 of 4 (25%)
+</code></pre>
+<p>The panel caught every flow and wording problem and none of the domain problems. Partial returns, store credit and damaged items depend on how real stores set up their orders and policies, which the personas did not know. <strong>Correction:</strong> the three missed cases were added to the personas as findings with their ledger ids, and the next panel run will include a multi-item order, a store-credit policy and a damaged item. The panel's value so far: it removed five issues from v1 before any agent saw the prototype; it cannot yet be trusted on domain cases (A-04 stays open).</p>
+<h2>Compared</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Workaround</th>
+<th>Loopback and helpdesk</th>
+<th>Return check v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 + J2: decide and reply</td>
+<td>12 steps, 6m10s</td>
+<td>9 steps, 3m40s</td>
+<td><strong>6 steps, 2m00s</strong></td>
+</tr>
+<tr>
+<td>J3: over-limit refund</td>
+<td>Email, then wait</td>
+<td>6 steps, then wait</td>
+<td>Fails for 4 of 8</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Promise check</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Discovery problem</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eligibility check is slow (I-01)</td>
+<td><strong>Solved for simple returns</strong></td>
+<td>8 of 8, median 1m20s <i class="ev o">observed, F-15</i></td>
+</tr>
+<tr>
+<td>Three tools per return (F-05)</td>
+<td><strong>Solved for J1 and J2</strong></td>
+<td>No agent opened another app on J1 <i class="ev o">observed</i></td>
+</tr>
+<tr>
+<td>Multi-item and damaged returns</td>
+<td><strong>Not solved</strong></td>
+<td>F-19, real sessions</td>
+</tr>
+<tr>
+<td>Approvals wait (F-08)</td>
+<td><strong>Not solved</strong></td>
+<td>4 of 8 dead-ended <i class="ev o">observed, F-16</i></td>
+</tr>
+</tbody>
+</table></div>
+<p>Insight I-04: <strong>Return check fixes the eligibility check for simple returns, but not approvals or multi-item returns.</strong></p>
+<h2>Decision</h2>
+<p><strong>Iterate, then pilot.</strong> Fix partial returns (sev 3) and damaged-item policy matching before the pilot; keep approvals out of release 1 and test them with a concierge (D-04). Write it up with <code>ai-prd</code>. Next test: 10-workspace pilot, decision time under 1m30s (M-01).</p></section></main>
+<footer class="wrap foot"><span>Produced with the <b>prototype-review</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/prototype-review">github.com/fracekadvisory/ai-pm-skills</a></footer>
+</body></html>

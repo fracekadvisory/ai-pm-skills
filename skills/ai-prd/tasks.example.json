@@ -1,0 +1,243 @@
+[
+ {
+  "id": "TK-01",
+  "title": "Eval harness and the 160-case set",
+  "owner": "Engineer",
+  "depends_on": [],
+  "size": "2 days",
+  "acceptance": [
+   "Runs all 160 cases 3 times and reports pass rate per category",
+   "Cases built from prototype sessions and pilot-store data, with expected verdict, section and items"
+  ],
+  "eval_gate": null,
+  "requirements": [
+   "R-09"
+  ],
+  "decisions": [
+   "D-02"
+  ]
+ },
+ {
+  "id": "TK-02",
+  "title": "Read Loopback return status and rule results",
+  "owner": "Engineer",
+  "depends_on": [
+   "TK-01"
+  ],
+  "size": "3 days",
+  "acceptance": [
+   "Reads status and rule result for a return linked to the ticket's order",
+   "Handles stores without Pro access by falling back to Shopfront data and saying so"
+  ],
+  "eval_gate": "10 Loopback cases: status and rule result match Loopback",
+  "requirements": [
+   "R-04",
+   "R-05"
+  ],
+  "decisions": [
+   "D-03"
+  ]
+ },
+ {
+  "id": "TK-03",
+  "title": "Read Shopfront return window and final-sale flag",
+  "owner": "Coding agent",
+  "depends_on": [
+   "TK-01"
+  ],
+  "size": "2 days",
+  "acceptance": [
+   "Window and final-sale flag read for every item on the order"
+  ],
+  "eval_gate": "Final-sale data correct on 20 of 20 cases",
+  "requirements": [
+   "R-04"
+  ],
+  "decisions": [
+   "D-03"
+  ]
+ },
+ {
+  "id": "TK-04",
+  "title": "Index store policies by section",
+  "owner": "Coding agent",
+  "depends_on": [
+   "TK-01"
+  ],
+  "size": "2 days",
+  "acceptance": [
+   "Policies split into sections (window, condition, final sale, damage, exchanges) with source links"
+  ],
+  "eval_gate": "Damaged-item cases: right section retrieved in at least 18 of 20",
+  "requirements": [
+   "R-03"
+  ],
+  "decisions": [
+   "D-02"
+  ]
+ },
+ {
+  "id": "TK-05",
+  "title": "Eligibility verdict call with a JSON schema",
+  "owner": "Engineer",
+  "depends_on": [
+   "TK-02",
+   "TK-03",
+   "TK-04"
+  ],
+  "size": "3 days",
+  "acceptance": [
+   "Returns verdict, reasons, cited policy section and per-item results as valid JSON",
+   "Invalid JSON retried once, then shown as 'could not check'"
+  ],
+  "eval_gate": "Simple returns at least 95%; final-sale 100%",
+  "requirements": [
+   "R-01",
+   "R-02",
+   "R-03"
+  ],
+  "decisions": [
+   "D-02"
+  ]
+ },
+ {
+  "id": "TK-06",
+  "title": "Item-level checks for partial returns",
+  "owner": "Coding agent",
+  "depends_on": [
+   "TK-05"
+  ],
+  "size": "2 days",
+  "acceptance": [
+   "Each item on a multi-item order gets its own verdict"
+  ],
+  "eval_gate": "Multi-item partial returns at least 90%",
+  "requirements": [
+   "R-06"
+  ],
+  "decisions": [
+   "D-02"
+  ]
+ },
+ {
+  "id": "TK-07",
+  "title": "Route over-limit refunds to approval",
+  "owner": "Engineer",
+  "depends_on": [
+   "TK-05"
+  ],
+  "size": "1 day",
+  "acceptance": [
+   "Over-limit returns show 'needs approval' with the limit and who approves",
+   "Draft never promises a refund that needs approval"
+  ],
+  "eval_gate": "Over-limit cases 100%",
+  "requirements": [
+   "R-07"
+  ],
+  "decisions": [
+   "D-04"
+  ]
+ },
+ {
+  "id": "TK-08",
+  "title": "Draft reply from the verdict",
+  "owner": "Coding agent",
+  "depends_on": [
+   "TK-05",
+   "TK-10"
+  ],
+  "size": "2 days",
+  "acceptance": [
+   "Draft states the outcome, cites the policy section and offers the next step",
+   "No 'Not eligible' wording to customers"
+  ],
+  "eval_gate": "Tone judge pass at least 90%; wrong-customer cases 100%",
+  "requirements": [
+   "R-08"
+  ],
+  "decisions": [
+   "D-02"
+  ]
+ },
+ {
+  "id": "TK-09",
+  "title": "Side panel: verdict, reasons, sources, empty and error states",
+  "owner": "Designer and engineer",
+  "depends_on": [
+   "TK-05"
+  ],
+  "size": "3 days",
+  "acceptance": [
+   "Reasons shown inline; sources link to the policy and order",
+   "Empty state when no order is linked; back button keeps the draft"
+  ],
+  "eval_gate": null,
+  "requirements": [
+   "R-01",
+   "R-10"
+  ],
+  "decisions": [
+   "D-02"
+  ]
+ },
+ {
+  "id": "TK-10",
+  "title": "Validate the tone judge against human labels",
+  "owner": "PM",
+  "depends_on": [
+   "TK-01"
+  ],
+  "size": "1 day",
+  "acceptance": [
+   "100 drafts labeled by two support leads; split 60 development, 40 test"
+  ],
+  "eval_gate": "Judge TPR at least 0.90 and TNR at least 0.85 on the 40 test labels",
+  "requirements": [
+   "R-09"
+  ],
+  "decisions": [
+   "D-02"
+  ]
+ },
+ {
+  "id": "TK-11",
+  "title": "Cost and latency logging with fallbacks",
+  "owner": "Engineer",
+  "depends_on": [
+   "TK-05"
+  ],
+  "size": "1 day",
+  "acceptance": [
+   "Cost and latency logged per check; timeout falls back to showing the order and policy links"
+  ],
+  "eval_gate": "On the 160 cases: cost per check at most $0.03, p95 latency under 4 seconds",
+  "requirements": [
+   "R-11"
+  ],
+  "decisions": [
+   "D-02"
+  ]
+ },
+ {
+  "id": "TK-12",
+  "title": "Pilot instrumentation",
+  "owner": "Engineer",
+  "depends_on": [
+   "TK-09"
+  ],
+  "size": "1 day",
+  "acceptance": [
+   "Logs decision time, other-app opens and weekly use per workspace for M-01 to M-03"
+  ],
+  "eval_gate": null,
+  "requirements": [
+   "R-11"
+  ],
+  "decisions": [
+   "D-01",
+   "D-02",
+   "D-03"
+  ]
+ }
+]

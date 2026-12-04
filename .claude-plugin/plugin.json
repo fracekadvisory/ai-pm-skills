@@ -1,13 +1,19 @@
 {
   "name": "ai-pm-skills",
-  "version": "1.5.0",
-  "description": "Skills for building AI products: AI UX risk, model comparison, context and RAG, prototyping with agents, agent workflow design, evals, cost and reliability, AI product strategy, portfolio case studies and interview practice.",
+  "version": "1.6.0",
+  "description": "Product skills and agents from discovery to launch: ICP, discovery research, competitive and hands-on product teardowns, feedback synthesis, market sizing, prototype review with simulated personas, one traced evidence ledger and a Notion discovery hub, AI PRDs with eval-gated tasks, GTM readiness, and the AI build skills: UX risk, models, RAG, prototyping, agents, evals, cost, strategy, case studies and interview practice.",
   "author": {
     "name": "Jay Fracek",
     "url": "https://github.com/fracekadvisory"
   },
   "keywords": [
     "product-management",
+    "discovery",
+    "competitive-analysis",
+    "icp",
+    "prd",
+    "go-to-market",
+    "notion",
     "ai-product",
     "evals",
     "rag",

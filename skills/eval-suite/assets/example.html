@@ -225,7 +225,28 @@ to{opacity:1;transform:none}
 .gr{grid-template-columns:90px minmax(0,1fr) 80px}
 .mr2{grid-template-columns:100px minmax(0,1fr) 46px}
 .rm{font-size:12px}
-.bud i span{display:none}</style></head><body>
+.bud i span{display:none}
+.chain{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.chain .nd{flex:1 1 90px;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;font-size:12px;line-height:1.35;color:#424245}
+.chain .nd b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:20px;letter-spacing:-.02em;color:#1d1d1f}
+.chain .nd.k{background:#1d1d1f;color:#d2d2d7}.chain .nd.k b{color:#fff}
+.chain .nd.hl{background:#eaf2fd;color:#0b4f96}.chain .nd.hl b{color:#0b4f96}
+.chain .ar{align-self:center;color:#86868b;font-weight:700}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tree div{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;font-size:12.5px;line-height:1.5}
+.tree b{display:block;font-size:13px;margin-bottom:2px}
+.tree s{text-decoration:none;font-size:10.5px;font-weight:700;border-radius:980px;padding:1px 7px;margin-left:4px}
+.tree s.g{background:#fff4d6;color:#9a6700}.tree s.p{background:#ffe4e1;color:#c0392b}
+.mx td{text-align:center}.mx td:first-child{text-align:left}
+.mx .w{background:#e8f5ec;color:#1a7f37}.mx .pa{background:#fff4d6;color:#9a6700}.mx .l{background:#ffe4e1;color:#c0392b}.mx .us{box-shadow:inset 0 0 0 2px #0071e3}
+.mx span{display:inline-block;font-size:11px;font-weight:700;border-radius:980px;padding:2px 8px}
+.rng{display:grid;grid-template-columns:200px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:8px}
+.rng .tr{position:relative;height:14px;background:#e8e8ed;border-radius:3px}
+.rng .tr i{position:absolute;top:0;bottom:0;background:#0071e3;border-radius:3px;opacity:.85}
+.rng .tr i.a{background:repeating-linear-gradient(45deg,#e8a317,#e8a317 4px,#f3c86b 4px,#f3c86b 8px)}
+.rng em{font-style:normal;font-weight:600;text-align:right}
+@media(max-width:760px){.tree{grid-template-columns:1fr 1fr}.rng{grid-template-columns:1fr;gap:4px}.rng em{text-align:left}}
+</style></head><body>
 <header class="top"><div class="wrap"><div class="tag">AI PM skills <code>eval-suite</code> · worked example</div>
 <h1>Reply Assist eval suite</h1><p>Shipping or changing an AI feature, writing evals for the first time, or when no one can say whether it is good enough.</p><div class="kpi"><div><b>6</b><span>failure types from 60 real traces</span></div><div><b>0.91</b><span>grader catch rate on bad outputs</span></div><div><b>100%</b><span>on must-pass categories</span></div></div></div></header>
 <main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: failure types, a tested grader, a release gate</div><div class="ev3"><div><div class="sub">1. Read 60 real outputs and name what went wrong</div><div class="hb red"><div class="hbr"><span>Invented or blended policy</span><div class="hbt"><i class="" style="width:100.0%"></i></div><em>9</em></div><div class="hbr"><span>Too long</span><div class="hbt"><i class="" style="width:77.8%"></i></div><em>7</em></div><div class="hbr"><span>Wrong order data</span><div class="hbt"><i class="" style="width:66.7%"></i></div><em>6</em></div><div class="hbr"><span>Outdated content</span><div class="hbt"><i class="" style="width:55.6%"></i></div><em>5</em></div><div class="hbr"><span>Missed escalation</span><div class="hbt"><i class="" style="width:44.4%"></i></div><em>4</em></div><div class="hbr"><span>Ignored macro or tone</span><div class="hbt"><i class="" style="width:33.3%"></i></div><em>3</em></div></div><p class="vn">34 of 60 outputs had a failure. New types stopped appearing after about 45.</p></div><div><div class="sub">2. Test the AI grader before trusting it</div><table class="jt"><tr><th>Version</th><th>Catches good outputs (TPR)</th><th>Catches bad outputs (TNR)</th></tr><tr><td>v1, dev</td><td>0.94</td><td class="bad">0.71</td></tr><tr><td>v2, dev</td><td>0.94</td><td>0.93</td></tr><tr><td>v2, held-out test</td><td>0.95</td><td class="good">0.91</td></tr></table><p class="vn">v1 passed drafts that blended two policies. One tighter definition and two examples fixed it, measured on labels it had never seen.</p></div><div><div class="sub">3. Gate the release on every category</div><div class="gate"><div class="gr"><span>Common</span><div class="gt"><i class="b0" style="width:81%"></i><i class="b1" style="width:94%"></i><u style="left:90%"></u></div><em>81% → 94%</em></div><div class="gr"><span>Edge</span><div class="gt"><i class="b0" style="width:60%"></i><i class="b1" style="width:78%"></i><u style="left:75%"></u></div><em>60% → 78%</em></div><div class="gr"><span>Should escalate</span><div class="gt"><i class="b0" style="width:80%"></i><i class="b1" style="width:100%"></i><u style="left:100%"></u></div><em>80% → 100%</em></div><div class="gr"><span>Should refuse</span><div class="gt"><i class="b0" style="width:100%"></i><i class="b1" style="width:100%"></i><u style="left:100%"></u></div><em>100% → 100%</em></div></div><div class="lg"><span><i class="b0"></i>Before fixes</span><span><i class="b1"></i>After</span><span><u></u>Pass bar</span></div></div></div></div></section>
@@ -425,5 +446,5 @@ to{opacity:1;transform:none}
 <p>Top remaining failures: multi-order threads (5 cases), partial refunds with store credit (3 cases).</p>
 <h2>6. Decision</h2>
 <p>Ship to the 10-workspace pilot. Regression suite runs on every prompt, model or retrieval change. Weekly: sample 30 live traces, repeat open coding, add new failure types.</p></section></main>
-<footer class="wrap foot"><span>Produced with the <b>eval-suite</b> skill. Reply Assist is a fictional example used across all ten skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/eval-suite">github.com/fracekadvisory/ai-pm-skills</a></footer>
+<footer class="wrap foot"><span>Produced with the <b>eval-suite</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/eval-suite">github.com/fracekadvisory/ai-pm-skills</a></footer>
 </body></html>
