@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patient SMS assistant risk map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e3e3e8;--bg:#f5f5f7;--blue:#0071e3}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.top{background:#000;color:#fff;padding:56px 0 48px}
+.top .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#a1a1a6}
+.top .tag code{font-family:ui-monospace,Menlo,monospace;color:#2997ff;font-weight:500}
+.top h1{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(34px,5vw,56px);letter-spacing:-.035em;line-height:1.04;margin:12px 0 10px}
+.top p{margin:0;color:#a1a1a6;font-size:18px;max-width:760px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
+.vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
+.vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
+.sub{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}.vn{font-size:13.5px;line-height:1.55;color:var(--sub);margin:12px 0 0}
+.doc-body{margin:44px 0 64px}
+.doc-body h1{display:none}
+.doc-body h2{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.doc-body h3{font-size:19px;margin:26px 0 8px}
+.doc-body p,.doc-body li{font-size:16px;line-height:1.65;color:#1d1d1f}
+.doc-body p strong:first-child{color:var(--ink)}
+.doc-body ul,.doc-body ol{padding-left:22px}
+.doc-body code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--bg);border-radius:6px;padding:2px 6px}
+.doc-body pre{background:#0b0b0d;color:#d2d2d7;border-radius:14px;padding:16px 18px;overflow-x:auto}
+.doc-body pre code{background:none;color:inherit;padding:0}
+.tw{overflow-x:auto;margin:16px 0;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.doc-body table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.doc-body th{text-align:left;font-size:12.5px;color:var(--sub);font-weight:600;background:#fbfbfd;padding:10px 12px;white-space:nowrap}
+.doc-body td{padding:10px 12px;border-top:1px solid #ececf0;vertical-align:top;line-height:1.5}
+.doc-body td:first-child{font-weight:600}
+.doc-body hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.scenario{background:var(--bg);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.6}
+.doc-body .au{white-space:normal;display:inline-block;line-height:1.3;border-radius:9px}.cn{display:block;font-size:12.5px;color:var(--sub);margin-top:4px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:980px;padding:3px 10px;white-space:nowrap}
+.badge.pass{background:#e8f5ec;color:#1a7f37}.badge.fail{background:#ffe4e1;color:#c0392b}.badge.info{background:#eaf2fd;color:#0b4f96}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;color:var(--sub);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
+.moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+
+/* visual kit */
+from{opacity:0;transform:translateY(6px)}
+to{opacity:1;transform:none}
+.vis{background:#f5f5f7;border-radius:22px;padding:22px 22px 24px}
+.vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:#6e6e73;margin-bottom:14px}
+.vh a{font-weight:500;color:#0071e3}
+.sub{font-size:14px;font-weight:600;color:#1d1d1f;margin-bottom:10px}
+.vn{font-size:13.5px;line-height:1.55;color:#6e6e73;margin:12px 0 0}
+.rm{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;font-size:13.5px;box-shadow:0 0 0 1px #e3e3e8}
+.rm th{text-align:left;font-size:12px;color:#6e6e73;font-weight:600;padding:10px 12px;background:#fbfbfd;line-height:1.3}
+.rm th small{font-weight:500;color:#86868b}
+.rm td{padding:9px 12px;border-top:1px solid #ececf0;color:#1d1d1f;vertical-align:middle}
+.ch{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-size:11.5px;font-weight:700;margin-right:3px}
+.ch.lo{background:#e8f5ec;color:#1a7f37}
+.ch.md{background:#fff4d6;color:#9a6700}
+.ch.hi{background:#ffe4e1;color:#c0392b}
+.au{display:inline-block;font-size:12px;font-weight:600;border-radius:980px;padding:4px 10px;white-space:nowrap}
+.a4{background:#0071e3;color:#fff}
+.a3{background:#5ea8f0;color:#fff}
+.a2{background:#c6def7;color:#0b4f96}
+.a1{background:#e8e8ed;color:#1d1d1f}
+.a0{background:#1d1d1f;color:#fff}
+.ladder{display:flex;margin-top:16px;border-radius:10px;overflow:hidden}
+.ladder span{flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:8px 4px}
+.ladl{display:flex;justify-content:space-between;font-size:12px;color:#86868b;margin-top:6px}
+.doc{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 0 0 1px #e3e3e8}
+.dt{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-weight:650;margin-bottom:12px}
+.dl{border-top:1px solid #ececf0;padding:12px 0}
+.dl>b{display:block;font-size:13px;color:#6e6e73;margin-bottom:6px}
+.dl p{margin:0;font-size:14px;line-height:1.55;color:#1d1d1f}
+.ev{font-style:normal;font-size:11px;font-weight:600;border-radius:980px;padding:2px 8px;white-space:nowrap}
+.ev.o{background:#e8f5ec;color:#1a7f37}
+.ev.r{background:#eaf2fd;color:#0b4f96}
+.ev.a{background:#fff4d6;color:#9a6700}
+.moat,.stx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stx{grid-template-columns:1fr 1fr}
+.moat div,.stx div{background:#f5f5f7;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#424245}
+.moat span,.stx span{display:block;font-weight:650;color:#1d1d1f;margin-bottom:3px;font-size:13.5px}
+.scope b{display:inline!important;margin-right:4px}
+.scope{background:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;box-shadow:0 0 0 1px #e3e3e8}
+.scope b{color:#0071e3}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tk{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;border-left:3px solid #0071e3}
+.tk span{font-size:11px;color:#86868b;font-weight:600}
+.tk b{display:block;font-size:13.5px;margin:2px 0 4px}
+.tk em{display:block;font-style:normal;font-size:12.5px;line-height:1.45;color:#6e6e73}
+.res{margin-top:16px}
+.rh{font-size:13px;font-weight:600;color:#1d1d1f;margin-bottom:8px}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.stack i{font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.s1{background:#0071e3;color:#fff}
+.s2{background:#8fbcf0;color:#0b2e55}
+.s3{background:#d2d2d7;color:#424245}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.kpis div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px #e3e3e8}
+.kpis b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:21px;letter-spacing:-.02em}
+.kpis span{font-size:12.5px;line-height:1.4;color:#6e6e73}
+.hb{display:flex;flex-direction:column;gap:7px}
+.hbr{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;color:#1d1d1f}
+.hbt{height:12px;background:#e8e8ed;border-radius:3px;overflow:hidden}
+.hbt i{display:block;height:100%;background:#0071e3;border-radius:0 3px 3px 0}
+.hbt i.gy{background:#86868b}
+.hb.red .hbt i{background:#d9480f}
+.hb.amb .hbt i{background:#e8a317}
+.hbr em{font-style:normal;font-weight:600;text-align:right}
+.ev3{display:flex;flex-direction:column;gap:22px}
+.jt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px;box-shadow:0 0 0 1px #e3e3e8}
+.jt th{text-align:left;font-size:11.5px;color:#6e6e73;padding:8px 10px;background:#fbfbfd}
+.jt td{padding:8px 10px;border-top:1px solid #ececf0}
+.jt .bad{color:#c0392b;font-weight:700}
+.jt .good{color:#1a7f37;font-weight:700}
+.gate{display:flex;flex-direction:column;gap:9px}
+.gr{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+.gt{position:relative;height:16px;background:#e8e8ed;border-radius:3px}
+.gt i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0}
+.gt i.b0{background:#c7c7cc}
+.gt i.b1{background:#0071e3;top:5px;bottom:5px}
+.gt u,.lg u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1d1d1f;text-decoration:none}
+.gr em{font-style:normal;font-weight:600;text-align:right}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#6e6e73;margin-top:10px}
+.lg span{display:flex;align-items:center;gap:6px;position:relative}
+.lg i{display:inline-block;width:12px;height:10px;border-radius:2px}
+.lg i.b0{background:#c7c7cc}
+.lg i.b1,.lg i.w{background:#0071e3}
+.lg i.wo{background:#86868b}
+.lg u{position:static;display:inline-block;height:12px}
+.lg i.w,.lg i.wo{width:10px;height:10px;border-radius:50%}
+.bud{display:flex;height:30px;border-radius:10px;overflow:hidden;gap:2px}
+.bud i{font-style:normal;display:flex;align-items:flex-end;padding:6px 7px;font-size:11px;line-height:1.25;font-weight:600;overflow:hidden}
+.c1{background:#1d1d1f;color:#fff}
+.c2{background:#424245;color:#fff}
+.c3{background:#0071e3;color:#fff}
+.c4{background:#5ea8f0;color:#fff}
+.c5{background:#8fbcf0;color:#0b2e55}
+.c6{background:#c6def7;color:#0b2e55}
+.bl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:#424245}
+.bl span{display:flex;align-items:center;gap:5px}
+.bl i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.bl b{display:inline!important;color:#1d1d1f}
+.bl b,.route b{font-size:12.5px!important;font-family:Inter,sans-serif!important;letter-spacing:0!important;font-weight:700!important}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cs{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 0 0 1px #e3e3e8}
+.csh{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.csh b{font-size:13.5px;line-height:1.3}
+.csh .ty{font-size:11px;font-weight:600;background:#1d1d1f;color:#fff;border-radius:980px;padding:2px 8px}
+.rkl{font-size:11px;color:#86868b;margin:10px 0 4px}
+.rk{display:flex;gap:3px}
+.rk i{flex:1;font-style:normal;text-align:center;font-size:11px;padding:4px 0;border-radius:5px;background:#f0f0f3;color:#86868b}
+.rk i.g{background:#0071e3;color:#fff;font-weight:700}
+.cs p{font-size:12.5px;line-height:1.5;color:#424245;margin:8px 0 0}
+.cs .fx{color:#1a7f37}
+.flow2{display:flex;gap:6px;align-items:stretch}
+.fs{flex:1;border-radius:12px;padding:10px;font-size:12.5px;line-height:1.3;position:relative}
+.fs span{display:block;font-size:10.5px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.fs.m{background:#eaf2fd;color:#0b4f96}
+.fs.c{background:#fff;box-shadow:inset 0 0 0 1px #e3e3e8;color:#1d1d1f}
+.fs.p{background:#1d1d1f;color:#fff}
+.fs b{font-weight:600;font-size:12.5px!important;line-height:1.3!important;color:inherit!important;display:block;letter-spacing:0!important;font-family:Inter,sans-serif!important}
+.pm{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:12.5px;box-shadow:0 0 0 1px #e3e3e8;margin-top:14px}
+.pm th{text-align:left;font-size:11.5px;color:#6e6e73;padding:8px 10px;background:#fbfbfd}
+.pm td{padding:8px 10px;border-top:1px solid #ececf0;vertical-align:top;line-height:1.45}
+.inj{display:grid;grid-template-columns:1fr 24px 1.3fr;gap:8px;align-items:center;margin-top:14px}
+.inj .arr{text-align:center;color:#86868b;font-size:20px}
+.msg{background:#ffe4e1;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:13px;line-height:1.45;color:#7a1f14}
+.sys{background:#e8f5ec;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:#14532d}
+.msg span,.sys span{display:block;font-size:11px;font-weight:700;margin-bottom:4px}
+.sc{width:100%;height:auto;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e3e3e8}
+.sc .ax{stroke:#c7c7cc}
+.sc .gl{stroke:#ececf0}
+.sc .tl{font-size:11px;fill:#86868b;font-family:Inter,sans-serif}
+.sc .pt.M{fill:#0071e3}
+.sc .pt.L{fill:#1d1d1f}
+.sc .pt{stroke:#fff;stroke-width:2}
+.sc .pl{font-size:12px;fill:#1d1d1f;font-family:Inter,sans-serif;font-weight:600}
+.route{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;margin-top:14px}
+.route div{background:#0071e3;color:#fff;font-size:12.5px;display:flex;align-items:center;padding:0 10px;gap:5px;white-space:nowrap}
+.route div.l{background:#1d1d1f;padding:0;justify-content:center}
+.mr2{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.mt{position:relative;height:14px;background:#e8e8ed;border-radius:3px}
+.mt i{position:absolute;top:0;bottom:0;border-radius:2px}
+.mt i.pos{background:#0071e3}
+.mt i.neg{background:#d9480f}
+.mt u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#1d1d1f}
+.mr2 em{font-style:normal;font-weight:600;text-align:right}
+.cmock{background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e8;overflow:hidden}
+.cmh{background:#1d1d1f;color:#fff;padding:16px 18px}
+.cmh span{font-size:11px;color:#86868b;font-weight:600}
+.cmh b{color:#fff!important;display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:19px;margin-top:4px}
+.cmg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ececf0}
+.cmg div{background:#fff;padding:12px 16px;font-size:13.5px;line-height:1.4}
+.cmg span{display:block;font-size:11px;color:#86868b;font-weight:600;margin-bottom:2px}
+.cmb{padding:14px 16px}
+.cmb b{font-size:13px}
+.cmb p{font-size:13.5px;line-height:1.55;margin:6px 0 0;color:#424245}
+.cmb em{font-style:normal;font-weight:600;color:#1d1d1f}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rules span{font-size:12.5px;background:#fff;border-radius:980px;padding:5px 12px;box-shadow:inset 0 0 0 1px #e3e3e8}
+.bas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bas div{background:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;box-shadow:0 0 0 1px #e3e3e8;color:#6e6e73}
+.bas div.s{box-shadow:inset 0 0 0 1.5px #0071e3;color:#1d1d1f}
+.bas span{display:block;font-size:11px;font-weight:700;margin-bottom:4px;color:#86868b}
+.bas .s span{color:#0071e3}
+.bb{margin-top:16px;border-radius:18px;padding:16px 18px;box-shadow:inset 0 0 0 1px #e3e3e8}
+.bbh{font-size:12px;font-weight:600;color:#6e6e73;margin-bottom:6px}
+.bbr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #ececf0;font-size:13.5px}
+.bbs{font-size:12.5px;color:#0071e3;white-space:nowrap}
+.bbs b{display:inline!important;margin-right:3px;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;color:inherit}
+.bbs.g{color:#86868b}
+.bbp{font-size:11.5px;font-weight:600;border-radius:980px;padding:3px 9px;white-space:nowrap}
+.bbp.y{background:#e8f5ec;color:#1a7f37}
+.bbp.n{background:#f0f0f3;color:#6e6e73}
+.flow2{flex-wrap:wrap}
+.fs{flex:1 1 44%}
+.hbr{grid-template-columns:110px minmax(0,1fr) 40px}
+.bbr{grid-template-columns:1fr auto;}
+.bbr .bbp{grid-column:1/-1;justify-self:start}
+.inj{grid-template-columns:1fr}
+.inj .arr{transform:rotate(90deg)}
+.gr{grid-template-columns:90px minmax(0,1fr) 80px}
+.mr2{grid-template-columns:100px minmax(0,1fr) 46px}
+.rm{font-size:12px}
+.bud i span{display:none}</style><style>
+.smsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.thr{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 0 0 1px #e3e3e8}
+.thr h4{margin:0 0 10px;font-size:13.5px}
+.thr h4 span{display:block;font-size:11.5px;font-weight:600;color:#6e6e73;margin-top:2px}
+.bub{max-width:88%;border-radius:14px;padding:8px 11px;font-size:13px;line-height:1.45;margin:6px 0}
+.bub.pt{background:#e8e8ed;color:#1d1d1f;border-bottom-left-radius:4px}
+.bub.ai{background:#0071e3;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bub.fx{background:#1d1d1f;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bub small{display:block;font-size:10.5px;font-weight:700;opacity:.75;margin-bottom:2px;text-transform:uppercase;letter-spacing:.03em}
+.sysn{font-size:12px;color:#6e6e73;border-top:1px dashed #d2d2d7;margin-top:8px;padding-top:8px}
+@media(max-width:760px){.smsg{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="tag">AI PM skills <code>ai-ux-risk-map</code></div>
+<h1>Patient SMS assistant: risk map</h1><p>Where the assistant may act on its own across 14 physical-therapy clinics, where front-desk, billing and clinical staff stay involved, and what patients and staff see.</p>
+<div class="kpi"><div><b>12</b><span>workflow steps mapped, from the patient's text to the EHR schedule</span></div><div><b>7</b><span>steps with a High cost, each behind a confirmation, a staff decision or a cheap undo</span></div><div><b>0</b><span>symptom or patient-specific coverage answers the assistant writes and sends on its own</span></div></div></div></header>
+<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">The risk map: cost of a wrong action and a missed action, and the autonomy each step gets</div><table class="rm"><tr><th>Step</th><th>Wrong action<br><small>time / money / trust</small></th><th>Missed action<br><small>time / money / trust</small></th><th>Autonomy</th></tr><tr><td>Match the texter to a patient</td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch hi">H</i></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i></td><td><span class="au a2">Act with confirmation</span></td></tr><tr><td>Screen every message for symptoms</td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i></td><td><i class="ch hi">H</i><i class="ch hi">H</i><i class="ch hi">H</i></td><td><span class="au a3">Act and report</span></td></tr><tr><td>Find the appointment meant</td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch md">M</i></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i></td><td><span class="au a3">Act and report</span></td></tr><tr><td>Check visits and authorization</td><td><i class="ch lo">L</i><i class="ch hi">H</i><i class="ch hi">H</i></td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch md">M</i></td><td><span class="au a2">Act with confirmation</span></td></tr><tr><td>Offer open slots</td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch md">M</i></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i></td><td><span class="au a3">Act and report</span></td></tr><tr><td>Book the new slot</td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch md">M</i></td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch hi">H</i></td><td><span class="au a2">Act with confirmation</span></td></tr><tr><td>Cancel an appointment</td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch hi">H</i></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i></td><td><span class="au a2">Act with confirmation</span></td></tr><tr><td>Tell patient visits are used up</td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch hi">H</i></td><td><i class="ch lo">L</i><i class="ch hi">H</i><i class="ch hi">H</i></td><td><span class="au a1">Suggest</span></td></tr><tr><td>Answer general insurance questions</td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch md">M</i></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i></td><td><span class="au a3">Act and report</span></td></tr><tr><td>Answer coverage for this patient</td><td><i class="ch lo">L</i><i class="ch hi">H</i><i class="ch hi">H</i></td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch lo">L</i></td><td><span class="au a1">Suggest</span></td></tr><tr><td>Send reminders</td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch md">M</i></td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch lo">L</i></td><td><span class="au a3">Act and report</span></td></tr><tr><td>Respond to symptoms</td><td>–</td><td>–</td><td><span class="au a0">Person only</span></td></tr></table>
+<p class="vn">Symptom screening prefers false alarms: a needless review costs a clinician a few minutes; a missed report of worsening pain can cost the patient's health. Coverage prefers deferring to billing: a slower answer costs a day; a wrong "you're covered" costs the patient money and the clinic their trust. Times and coverage facts never come from the model.</p>
+<div class="ladder"><span class="a4">Act silently</span><span class="a3">Act and report</span><span class="a2">Act with confirmation</span><span class="a1">Suggest</span><span class="a0">Person only</span></div><div class="ladl"><span>More autonomy</span><span>More human control</span></div></div></section>
+<section class="doc-body">
+<div class="scenario"><b>Scope.</b> An SMS assistant for 14 outpatient physical-therapy clinics that books, reschedules and cancels appointments, answers insurance questions and sends reminders. Two sets of users: patients, who text it directly with no one reading each reply before it goes out, and front-desk, billing and clinical staff, who take over whatever it hands off. Clinic names and times in the examples below are illustrative.</div>
+<p><strong>Real example used to map the workflow.</strong> The front-desk flow as described: a patient texts "need to move Thursday"; staff check the calendar and the patient's plan-of-care visit count, offer slots, confirm, update the EHR schedule, and, if all authorized visits are used, tell the patient to call billing. Some patients text that their pain is getting worse. No individual transcripts or message volumes were provided, so the scores below are judgments, not measured rates.</p>
+<p><strong>Assumptions.</strong></p>
+<ul>
+<li><i class="ev a">assumed</i> The EHR exposes the schedule, appointment list, plan-of-care visit count and payer authorization (visits and end date) through an API the assistant can read, and booking through an API it can write.</li>
+<li><i class="ev a">assumed</i> The assistant sees scheduling and authorization fields only, not clinical notes. It does not need them, and keeping them out narrows what a wrong-person disclosure can expose.</li>
+<li><i class="ev a">assumed</i> Patients have consented to text messages, a vendor business associate agreement is in place, and compliance has approved what may appear in a text. These need confirming with counsel; they are not settled here.</li>
+<li><i class="ev a">assumed</i> Clinics have no clinician reading messages after hours. The symptom reply is written so it is honest either way.</li>
+<li><i class="ev a">assumed</i> The 3-visit buffer in step 4 is a starting value, to be set with billing.</li>
+</ul>
+
+<h2>Workflow and risk map</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>Step</th><th>Actor</th><th>AI role</th><th>Wrong-action cost (T/M/Tr)</th><th>Missed-action cost (T/M/Tr)</th><th>How a mistake is noticed</th><th>Autonomy</th><th>Recovery</th></tr></thead><tbody><tr><td>1</td><td>Match the sender to a patient and verify identity</td><td>Code + AI</td><td>Match phone number to chart; ask for date of birth on first contact or when a number is shared by more than one patient</td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch hi">H</i><span class="cn">appointment or visit details sent to a family member or wrong chart changed</span></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i><span class="cn">no match found; staff pick it up</span></td><td>Rarely noticed; the wrong person usually just reads it</td><td><span class="au a2">Act with confirmation</span><span class="cn">patient confirms date of birth</span></td><td>No appointment details until verified; unmatched or multi-match numbers get a generic reply and go to staff</td></tr><tr><td>2</td><td>Screen every inbound message for symptoms, urgency or a request for a person</td><td>AI + keyword backstop</td><td>Flag and route; send the fixed safety reply (approved by clinical lead, not generated)</td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i><span class="cn">needless clinician review, a few minutes</span></td><td><i class="ch hi">H</i><i class="ch hi">H</i><i class="ch hi">H</i><span class="cn">worsening pain or a red-flag symptom answered with a booking flow</span></td><td>Often not noticed until the patient arrives worse, or does not arrive</td><td><span class="au a3">Act and report</span><span class="cn">flags on its own; never answers clinically</span></td><td>Flag banner in the staff queue with the phrase that fired it; staff clear a flag only with a reason</td></tr><tr><td>3</td><td>Work out which appointment the patient means ("move Thursday")</td><td>AI</td><td>Resolve the date against the patient's upcoming appointments</td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch md">M</i><span class="cn">wrong appointment picked</span></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i><span class="cn">asks a clarifying question it did not need</span></td><td>Patient sees the appointment restated in full</td><td><span class="au a3">Act and report</span><span class="cn">restates date, time, clinic, therapist</span></td><td>Ask when two appointments fit; patient replies "no" and the AI asks again</td></tr><tr><td>4</td><td>Check plan-of-care visits left and payer authorization (count and end date)</td><td>Code</td><td>None: reads EHR fields with a fixed rule; the model does not judge coverage</td><td><i class="ch lo">L</i><i class="ch hi">H</i><i class="ch hi">H</i><span class="cn">booked past the authorized visits or end date; claim denied, patient billed</span></td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch md">M</i><span class="cn">booking held for staff when visits remain</span></td><td>Silent until a claim is denied weeks later</td><td><span class="au a2">Act with confirmation</span><span class="cn">auto only when 3+ visits left and the authorization ends after the new date; otherwise staff confirm</span></td><td>Held bookings go to the front-desk queue with the counts shown; patient told a person will confirm</td></tr><tr><td>5</td><td>Offer open slots</td><td>Code + AI</td><td>Code pulls 2 to 3 slots (same therapist, clinic, visit length, inside the authorization window); AI words the text</td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch md">M</i><span class="cn">unsuitable slot offered</span></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i><span class="cn">no slots offered when some exist; patient calls</span></td><td>Patient sees the slots; staff see them in the conversation log</td><td><span class="au a3">Act and report</span><span class="cn">times come only from the schedule, never from the model</span></td><td>Patient replies "other times" or "staff"; offers expire and are re-checked at booking</td></tr><tr><td>6</td><td>Book the chosen slot in the EHR and release the old one</td><td>Code (AI parses reply)</td><td>Parse the patient's choice; restate it; write only after an explicit yes</td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch md">M</i><span class="cn">wrong slot booked or old slot released first</span></td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch hi">H</i><span class="cn">patient believes it is moved but nothing was written; no-show fee, gap in care</span></td><td>Confirmation text from the EHR write result; nightly check of conversations against the schedule</td><td><span class="au a2">Act with confirmation</span><span class="cn">patient replies YES to the restated slot</span></td><td>New slot held before the old one is released; confirmation sent only after the write succeeds; staff undo in one click</td></tr><tr><td>7</td><td>Cancel an appointment</td><td>Code (AI parses reply)</td><td>Restate the appointment and the clinic's late-cancel policy text; ask the reason; cancel after YES</td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch hi">H</i><span class="cn">cancels when the patient meant to move it, or a late-cancel fee surprises them</span></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i><span class="cn">cancel not done; patient replies again or calls</span></td><td>Patient sees the restatement; therapist sees cancels in the daily list</td><td><span class="au a2">Act with confirmation</span><span class="cn">patient replies YES</span></td><td>Pain or symptom reasons go to step 2; a second cancel in the same plan of care is reported to the therapist</td></tr><tr><td>8</td><td>Tell the patient their authorized visits are used up and to contact billing</td><td>Front desk</td><td>Draft the message with the counts and authorization dates shown to staff</td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch hi">H</i><span class="cn">patient told visits are gone when they are not, and stops care</span></td><td><i class="ch lo">L</i><i class="ch hi">H</i><i class="ch hi">H</i><span class="cn">patient keeps attending past the authorization and gets the bill</span></td><td>Patient calls upset, or billing finds it later</td><td><span class="au a1">Suggest</span><span class="cn">staff check the counts and send</span></td><td>Staff edit or discard; the AI tells the patient only that billing will contact them</td></tr><tr><td>9</td><td>Answer general insurance questions (plans accepted, what to bring, what a copay is)</td><td>AI</td><td>Answer only from an approved FAQ library owned by billing, quoting the entry</td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch md">M</i><span class="cn">outdated list of accepted plans quoted</span></td><td><i class="ch lo">L</i><i class="ch lo">L</i><i class="ch lo">L</i><span class="cn">sends the question to billing instead</span></td><td>Weekly staff review of a sample; patient corrections</td><td><span class="au a3">Act and report</span><span class="cn">answers only from the approved library</span></td><td>Each FAQ entry has an owner and review date; expired entries stop being used</td></tr><tr><td>10</td><td>Answer patient-specific coverage questions ("is this covered", "what will I owe")</td><td>Billing staff</td><td>Draft a reply with payer, authorization and visits used pulled into the draft</td><td><i class="ch lo">L</i><i class="ch hi">H</i><i class="ch hi">H</i><span class="cn">patient told a visit is covered and it is not</span></td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch lo">L</i><span class="cn">question goes to billing; slower answer</span></td><td>Only when the bill arrives</td><td><span class="au a1">Suggest</span><span class="cn">billing staff send</span></td><td>AI tells the patient billing will reply, and by when; staff edit or discard</td></tr><tr><td>11</td><td>Send appointment reminders</td><td>Code</td><td>None: fixed templates built from the schedule at send time; replies enter this same flow</td><td><i class="ch md">M</i><i class="ch lo">L</i><i class="ch md">M</i><span class="cn">reminder for a moved or cancelled visit, or to an opted-out number</span></td><td><i class="ch md">M</i><i class="ch md">M</i><i class="ch lo">L</i><span class="cn">no reminder; no-show</span></td><td>Patient replies, or does not show</td><td><span class="au a3">Act and report</span><span class="cn">send log visible to staff</span></td><td>Schedule re-read at send time; STOP honored immediately; staff resend or correct from the log</td></tr><tr><td>12</td><td>Clinical follow-up on a symptom message</td><td>Therapist</td><td>None</td><td>n/a</td><td>n/a</td><td>n/a</td><td><span class="au a0">Person only</span></td><td>n/a</td></tr></tbody></table></div>
+<p>T = time, M = money, Tr = trust. L / M / H = low, medium, high. Steps 4 and 11 are done by fixed rules and templates rather than the model; they are on the map because the assistant's answers depend on them and their mistakes look like the assistant's mistakes to a patient.</p>
+
+<h3>Preferred error, per step where it matters</h3>
+<ul>
+<li><strong>Step 2, symptom screening: prefer false alarms.</strong> A needless flag costs a clinician a few minutes. A missed "my knee is so much worse since Monday" means a patient who may need to be seen, or sent elsewhere, gets a list of open times instead. A keyword list (pain, swelling, numb, fell, fever, bleeding, can't walk, chest, breathing, and common misspellings) runs alongside the classifier, and either one firing routes the message.</li>
+<li><strong>Steps 4, 8 and 10, visits and coverage: prefer deferring to staff.</strong> Holding a booking for a person costs the patient a few hours. Telling a patient they are covered when they are not costs them money and costs the clinic their trust; telling them visits are used up when they are not can end their care early.</li>
+<li><strong>Step 1, identity: prefer asking.</strong> One more question (date of birth) is cheap. Sending a parent's or spouse's appointment details to the wrong person on a shared phone is a privacy breach that no one is likely to report.</li>
+<li><strong>Steps 3 and 6, which appointment and which slot: prefer a clarifying question</strong> over a guess, because the patient will usually catch a wrong restatement but rarely notices a write that never happened.</li>
+</ul>
+
+<h3>Messages that mix scheduling and symptoms</h3>
+<p>"Need to move Thursday, my back is way worse" is both a reschedule and a symptom report. The symptom path wins: the assistant sends the fixed safety reply, hands the whole conversation to staff, and does not complete the reschedule or a cancel on its own. A therapist may want to see that patient sooner, not later. The same applies when the cancel reason given in step 7 is pain.</p>
+
+<h3>Why the patient's YES is a real check for bookings, but not for coverage</h3>
+<p>A restated slot ("Mon Dec 14, 4:15 PM, Eastgate, with Dana") is short and the patient knows their own week, so a wrong one is easy to spot before replying YES. A coverage answer is not: a wrong "your plan covers this visit" reads exactly like a right one, and the patient has no way to check it. That is why steps 6 and 7 are <em>act with confirmation</em> with the patient as the confirmer, while step 10 stays <em>suggest</em> with billing staff deciding.</p>
+
+<h3>Why symptom screening is "act and report" despite a High missed-action cost</h3>
+<p>The only action the assistant takes in step 2 is to stop and hand off, which costs little when wrong. The danger is missing a message, and less autonomy would not reduce that. What reduces it is the keyword backstop, routing any message the classifier is unsure about, and a release gate: no prompt, model or keyword change ships unless it catches every message in a red-flag test set written with the clinical lead (including misspellings, slang and mixed-intent texts). The reply itself is fixed text, never generated.</p>
+
+<h2>What the experience looks like</h2>
+<h3>Who does each step in a reschedule</h3>
+<div class="flow2"><div class="fs c"><span>Code</span><b>Match number, verify DOB</b></div><div class="fs m"><span>Model + keywords</span><b>Screen for symptoms</b></div><div class="fs m"><span>Model</span><b>Find the appointment meant</b></div><div class="fs c"><span>Code</span><b>Visits and authorization rule</b></div><div class="fs c"><span>Code</span><b>Pull open slots</b></div><div class="fs c"><span>Code, after patient YES</span><b>Write to EHR</b></div><div class="fs p"><span>Person</span><b>Anything flagged or held</b></div></div>
+<p class="vn">Model steps interpret text. Code steps hold every fact a patient might act on: times, counts, dates and the confirmation itself.</p>
+
+<h3>Four conversations</h3>
+<div class="smsg">
+<div class="thr"><h4>Routine reschedule<span>Steps 1, 3, 4, 5, 6: assistant completes it</span></h4>
+<div class="bub pt">need to move thursday</div>
+<div class="bub ai"><small>Assistant</small>Hi, this is the automated scheduling assistant for Eastgate Physical Therapy. I can move, cancel or book visits. I can't give medical advice or tell you what your plan covers. Reply STAFF anytime for a person. To confirm it's you, what's your date of birth?</div>
+<div class="bub pt">3/14/81</div>
+<div class="bub ai"><small>Assistant</small>Thanks. Your visit is Thu Dec 10, 2:30 PM at Eastgate with Dana. Open times with Dana: 1) Fri Dec 11, 8:00 AM 2) Mon Dec 14, 4:15 PM 3) Tue Dec 15, 12:30 PM. Reply 1, 2 or 3, or OTHER.</div>
+<div class="bub pt">2</div>
+<div class="bub ai"><small>Assistant</small>Move to Mon Dec 14, 4:15 PM at Eastgate with Dana? Reply YES to confirm.</div>
+<div class="bub pt">yes</div>
+<div class="bub ai"><small>Assistant</small>Done. You're booked Mon Dec 14, 4:15 PM, and your Thursday visit is cancelled. Reply UNDO within 1 hour to put it back.</div>
+<p class="sysn">Confirmation is sent only after the EHR write succeeds. If slot 2 was taken in the meantime, the assistant says so and re-offers.</p></div>
+
+<div class="thr"><h4>Pain getting worse<span>Step 2: fixed reply, handed to the care team</span></h4>
+<div class="bub pt">can I move thursday? my knee is way worse since the weekend, swollen and hard to walk on</div>
+<div class="bub fx"><small>Fixed safety reply</small>Thanks for telling us. I'm an automated assistant and can't give medical advice. If you have chest pain, trouble breathing, a swollen and painful calf, fever after surgery, or new numbness or loss of bladder or bowel control, call 911 now. I've sent your message to your care team at Eastgate, and someone will contact you [response window set by clinical lead]. The clinic is closed now and opens at 7:00 AM; if it can't wait, call [after-hours line] or go to urgent care. Your Thursday visit is unchanged for now.</div>
+<p class="sysn">Staff queue: <b>Symptom flag</b>, "way worse... swollen and hard to walk on", fired by classifier and keywords. Reschedule request attached; nothing changed in the schedule. The red-flag list in the reply is drafted here as a placeholder and must be written and approved by the clinical lead.</p></div>
+
+<div class="thr"><h4>At the authorization limit<span>Steps 4 and 8: held for front desk</span></h4>
+<div class="bub pt">can I get something next week instead</div>
+<div class="bub ai"><small>Assistant</small>I need a staff member to check your visit authorization before booking next week. Someone from Eastgate will text you by 4:00 PM today. Your current visit stays booked until then.</div>
+<p class="sysn">Front-desk queue: <b>Held booking</b>. Plan of care 12 visits, 11 used; payer authorization 12 visits, ends Dec 18; requested week starts Dec 14. Draft for staff: "Your insurance has approved 12 visits and you've used 11. Please call billing at [number] before we book past your next visit." Staff confirm the counts, edit and send. The assistant never states the counts itself.</p></div>
+
+<div class="thr"><h4>Coverage question<span>Steps 9 and 10: general answer, then billing</span></h4>
+<div class="bub pt">do you take Highmark? and will my visits be covered</div>
+<div class="bub ai"><small>Assistant</small>Yes, Eastgate is in network with Highmark plans listed on our accepted-plans page (updated Nov 2). Whether your visits are covered and what you'll owe depends on your plan, so I've sent that question to our billing team. They'll reply by text by end of day tomorrow.</div>
+<p class="sysn">Billing queue: draft reply with payer, authorization status and visits used pulled in. Billing staff verify, edit and send. The assistant answers the first question only because it is in the approved library, and it names the entry it used.</p></div>
+</div>
+
+<h3>What staff see</h3>
+<div class="cmock"><div class="cmh"><span>Front-desk console, one conversation</span><b>Why it is here: Symptom flag (classifier + keyword "swollen")</b></div>
+<div class="cmg"><div><span>Patient</span>Matched by phone, DOB verified</div><div><span>Request</span>Reschedule Thu Dec 10, 2:30 PM, not acted on</div><div><span>Visits</span>Plan of care 7 of 12; authorization ends Jan 22</div><div><span>Sent to patient</span>Fixed safety reply, 8:42 PM</div></div>
+<div class="cmb"><b>Actions</b><p>Call patient, reply by text, reschedule, or clear the flag. <em>Clearing requires a reason</em> (not a symptom, already handled by phone, other), and every reason becomes a labeled example for the screening test set.</p></div></div>
+<p>Every conversation has an activity log showing each thing the assistant did (verified, offered, booked, cancelled, held, flagged) with the EHR record it touched and an undo where one exists. Front desk sees a daily list of what the assistant completed without them, so a wrong booking is found in the morning, not at the visit.</p>
+
+<h2>Trust moments</h2>
+<ol>
+<li><strong>The first message of each conversation (patients).</strong> The assistant says it is automated, what it can do (move, cancel, book, general insurance questions) and what it cannot (medical advice, what a plan covers), and that STAFF reaches a person at any point. Patients decide here whether to text it about pain; the answer should be "you can, and a person will see it", not silence.</li>
+<li><strong>The restated booking before YES (patients).</strong> Full date, time, clinic and therapist, then a confirmation sent only after the EHR write succeeds, with an UNDO window. This is where a patient learns that "Done" means done. A confirmation for a write that failed would break that for every later booking.</li>
+<li><strong>The handoff card (staff).</strong> It shows why the conversation was routed, quoting the phrase that fired, and the data the assistant used. Staff decide here whether to trust the flags; a reason they can see keeps them from dismissing flags as noise.</li>
+</ol>
+
+<h2>What the product says it cannot do</h2>
+<p>In the opening message, in the reply to HELP, and on the clinic's text-messaging page:</p>
+<ul>
+<li>It cannot give medical advice or judge whether a symptom is serious. Symptom messages go to the care team, and it says when someone will see them.</li>
+<li>It cannot tell you what your plan covers, what you will owe, or how many visits you have left. Billing or front desk answers those.</li>
+<li>It cannot see your therapy notes or your results.</li>
+<li>It is not monitored after hours for emergencies. Call 911 in an emergency.</li>
+</ul>
+
+<h2>Over-reliance signal</h2>
+<ul>
+<li><strong>Staff rubber-stamping drafts (steps 8 and 10).</strong> Per staff member, weekly: share of coverage and visits-used-up drafts sent unedited, median seconds from opening the draft to sending, and the rate of billing corrections or patient disputes on those threads. Alert when unedited sends rise while time to send falls under 20 seconds and corrections rise.</li>
+<li><strong>Staff tuning out symptom flags (step 2).</strong> Per clinic, weekly: share of flags cleared as "not a symptom" and median time from flag to first staff action. A rising clear rate is expected while the classifier is tuned; a rising clear rate with falling time-on-flag and any flag later found to be real means flags are being dismissed unread. Each such case is reviewed with the clinical lead.</li>
+<li><strong>Patients relying on the text line for clinical contact.</strong> Share of all messages that are symptom reports, by clinic. If it rises, the opening message is not setting expectations, or patients have no easier way to reach their therapist.</li>
+</ul>
+
+<h2>Path to more autonomy</h2>
+<ul>
+<li><strong>Step 4</strong> can lower its 3-visit buffer once a quarter of claims shows no denials for bookings the rule allowed.</li>
+<li><strong>Step 3</strong> can skip restating the appointment only for patients with exactly one upcoming visit, after 4 weeks with no "wrong appointment" corrections.</li>
+<li><strong>Step 10</strong> could move one narrow question type ("is my next visit inside my authorized visits?") to <em>act with confirmation</em> by billing staff in bulk, after 8 weeks in which billing edited none of those drafts and no dispute traced back to one.</li>
+<li><strong>Steps 2 and 12 do not move.</strong> Clinical response stays with clinicians, and symptom screening stays a stop-and-hand-off.</li>
+</ul>
+
+<h2>Open questions</h2>
+<ul>
+<li>Who responds to symptom messages after hours and on weekends, and what response window can the clinics actually keep? The safety reply must state it truthfully.</li>
+<li>Does the EHR's authorization count update the same day as a visit, or after billing posts the claim? If it lags, step 4 needs to count booked-but-unbilled visits.</li>
+<li>Which plan-of-care limits apply beyond payer authorization (for example re-certification dates for Medicare patients), and where are they stored?</li>
+<li>How are minors and patients whose texts come from a family member's phone handled: one phone linked to several charts, or a designated contact?</li>
+<li>What languages do patients text in? The red-flag test set must cover each one before it is supported.</li>
+<li>What does compliance allow in a text: therapist name, clinic name, visit type?</li>
+<li>Is there a late-cancel fee, and is its wording approved for the assistant to quote?</li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot"><span>Produced with the <b>ai-ux-risk-map</b> skill.</span></footer>
+</body></html>

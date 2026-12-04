@@ -35,7 +35,7 @@ Every skill ships with `references/example.md`, a complete output for one runnin
 All 20 tasks run three times with and three times without the skill, each pair graded blind against a 7-point expert checklist. With the skill: 420 of 420 checklist items met (100%) vs 395 (94%) without. The skill-backed answer was preferred in 51 of 60 comparisons and won the majority of runs on all 20 tasks. Every task, output and grade is published. See [BENCHMARK.md](BENCHMARK.md).
 
 ## Visual output
-Each skill can deliver its output as a finished visual report: headline numbers, an at-a-glance chart, then the full work. Open any `skills/<skill>/assets/example.html` to see one. The shared components and color rules are in each skill's `references/visual-kit.md`; `tools/build_examples.py` rebuilds the example pages from the worked examples.
+Each skill can deliver its output as a finished visual report: headline numbers, an at-a-glance chart, then the full work. Open any `skills/<skill>/assets/example.html` to see one, or `docs/live-test/clinic-risk-map.html` for an unedited output from a fresh agent given only the risk-map skill and a new task. The shared components and color rules are in each skill's `references/visual-kit.md`; `tools/build_examples.py` rebuilds the example pages from the worked examples.
 
 ## How they were checked
 See [ANALYSIS.md](ANALYSIS.md): each skill reviewed against published guidance from Anthropic, evaluation practitioners, OWASP and Google PAIR, with what changed and why. Scripts are tested on fixtures, and every skill's format is validated in CI.
