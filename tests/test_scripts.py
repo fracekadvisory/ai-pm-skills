@@ -14,6 +14,12 @@ checks = [
     ("ai-cost-reliability cost_model", run(R/"skills/ai-cost-reliability/scripts/cost_model.py", F/"cost_model.json"),
      ["Cost per action            $0.01592", "Cost per successful task   $0.01873", "Break-even usage: 3077"]),
 ]
+# The cost worked example must show exactly what the script produces.
+ex = (R / "skills/ai-cost-reliability/references/example.md").read_text()
+for fx in ("example_baseline.json", "example_optimized.json"):
+    out = run(R/"skills/ai-cost-reliability/scripts/cost_model.py", F/fx)
+    lines = [l for l in out.splitlines() if l.startswith(("Cost per action", "Cost per successful", "typical", "heavy"))]
+    checks.append((f"cost example matches script ({fx})", ex, lines))
 bad = 0
 for name, out, wants in checks:
     miss = [w for w in wants if w not in out]

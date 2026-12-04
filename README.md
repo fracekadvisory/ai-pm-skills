@@ -15,6 +15,22 @@ Skills for building AI products, written for Claude and other agents that read `
 | `ai-case-study` | Package a project into a portfolio case study with evals and a before and after | |
 | `ai-pm-interview-prep` | Practice AI PM interviews with follow-ups and scored feedback | |
 
+## Worked examples
+Every skill ships with `references/example.md`, a complete output for one running scenario: Reply Assist, an AI reply-drafting feature at a fictional helpdesk company. Read them in order and you see one feature go from risk map to strategy, prototype, evals, context fixes, agent design, model choice, unit economics and the final case study, with numbers that agree across all ten. Each skill also has `assets/template.md`, the shape its output should take.
+
+| Step | Example |
+|---|---|
+| 1 | [Risk map](skills/ai-ux-risk-map/references/example.md) |
+| 2 | [Strategy](skills/ai-product-strategy/references/example.md) |
+| 3 | [Prototype](skills/ai-prototype/references/example.md) |
+| 4 | [Eval suite](skills/eval-suite/references/example.md) |
+| 5 | [Context and RAG debugging](skills/context-rag-debug/references/example.md) |
+| 6 | [Agent workflow (refunds)](skills/agent-workflow-design/references/example.md) |
+| 7 | [Model comparison](skills/model-compare/references/example.md) |
+| 8 | [Cost and reliability](skills/ai-cost-reliability/references/example.md) |
+| 9 | [Case study](skills/ai-case-study/references/example.md) |
+| 10 | [Interview practice](skills/ai-pm-interview-prep/references/example.md) |
+
 ## How they were checked
 See [ANALYSIS.md](ANALYSIS.md): each skill reviewed against published guidance from Anthropic, evaluation practitioners, OWASP and Google PAIR, with what changed and why. Scripts are tested on fixtures, and every skill's format is validated in CI.
 

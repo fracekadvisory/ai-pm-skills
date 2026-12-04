@@ -19,7 +19,7 @@ for d in sorted(p for p in root.iterdir() if p.is_dir()):
     if re.match(r"^(I|You|We)\b", desc): errors.append(f"{d.name}: description should be third person")
     lines = text.count("\n")
     if lines > 500: errors.append(f"{d.name}: SKILL.md is {lines} lines (keep under 500)")
-    for ref in re.findall(r"`((?:scripts|references)/[\w./-]+)", text):
+    for ref in re.findall(r"`((?:scripts|references|assets)/[\w./-]+)", text):
         if not (d / ref).exists(): errors.append(f"{d.name}: referenced file {ref} not found")
     print(f"ok  {name:24s} desc {len(desc):4d} chars, {lines:3d} lines")
 if errors:

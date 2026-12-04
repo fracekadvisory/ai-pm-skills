@@ -78,6 +78,12 @@ What has not been done yet: a with-skill versus without-skill benchmark on real 
 - Every skill that produces a deliverable ends with checks to run before finishing.
 - Long reference material moved to `references/` files.
 
+## v1.2: worked examples, templates, common mistakes
+A checklist says what to do; an example shows what good looks like, and agents follow examples closely. v1.2 adds:
+- **A complete worked example per skill**, all on one fictional scenario so the outputs chain: the failure types found in the eval suite drive the context fixes, the context budget drives the cost model, the model comparison drives routing, and the case study cites numbers from all of them. The cost example's figures are checked against the script's output in CI.
+- **An output template per skill** in `assets/template.md`.
+- **Common mistakes** in every skill: the specific ways this work goes wrong.
+
 ## Next steps
 1. **Benchmark.** For each skill, run 3 or more realistic tasks with and without the skill and grade the outputs blind against the skill's own checks.
 2. **Real use.** Apply `eval-suite`, `context-rag-debug` and `ai-cost-reliability` to a live feature and record what the skill missed.

@@ -7,6 +7,9 @@ description: Compares language models on the tasks a product actually needs, run
 
 Choose models by evidence from your own tasks, not leaderboards. Public benchmarks rarely match a product's inputs, format rules or failure costs.
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## Inputs
 - 20 to 50 representative prompts from the real product, including hard and edge cases (reuse the `eval-suite` case file if one exists)
 - The candidate models and their current per-token prices, including cached-input and batch prices (look them up; prices change)
@@ -21,6 +24,13 @@ Choose models by evidence from your own tasks, not leaderboards. Public benchmar
 6. **Compute cost** per call and per 1,000 calls from real token counts. Note how prompt caching (repeated system prompts and documents) and batch processing (work that can wait) would change it; these often matter more than the list price gap between models.
 7. **Look at the failures**, not just the averages. Which model fails on the cases that matter most?
 8. **Recommend** one model, or a routing rule (a small model for classification or extraction, a larger one for hard reasoning or drafting), with the trade-off stated and the eval that will guard it.
+
+## Common mistakes
+- Choosing from public leaderboards instead of the product's own tasks
+- One run per prompt; averages hide models that flip on the same input
+- Comparing list prices while ignoring caching, batch and output length
+- Looking at average quality instead of where each model fails and what those failures cost
+- Never re-running when new models or prices arrive
 
 ## Output
 A table per model: instruction pass rate, quality pass rate, consistency (share of prompts passing on every trial), p50 and p95 latency, average tokens, cost per 1,000 calls (list and with caching or batch where relevant), notable failures. Then the recommendation, what would change it, and when to re-run (a new model release or price change).

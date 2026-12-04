@@ -7,6 +7,9 @@ description: Writes a one-page AI product strategy that explains why the product
 
 A strategy is a set of choices backed by evidence, not a feature list. The hardest question for an AI product is what is still ours when the base model gets better and an incumbent copies the feature.
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## Inputs
 - Who the user is and evidence about the problem (interviews, usage data, tickets, deals lost)
 - The current workflow and what it costs the user
@@ -38,3 +41,10 @@ If evidence is missing, mark each claim as observed, reported or assumed rather 
 - Costs are covered at heavy usage
 - There is a human checkpoint wherever a mistake is costly
 - Every claim about users is labeled observed, reported or assumed
+
+## Common mistakes
+- Claiming a data moat for data that is stored but never improves the product
+- Calling the model or the prompt the advantage
+- Skipping the incumbent-copy test because the incumbent hasn't shipped it yet
+- Pricing without modeling heavy-user cost
+- Kill criteria with no date or no measurable threshold

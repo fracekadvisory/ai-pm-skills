@@ -7,6 +7,9 @@ description: Designs an AI agent's workflow by first checking whether a fixed wo
 
 Start with the simplest design that works, and give the agent the least it needs: the fewest tools, the narrowest permissions, the least autonomy. Most agent incidents come from too much of one of these three.
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## 1. Define the job
 - The workflow, from trigger to done, and what a bad outcome looks like
 - Who the agent acts for, and whose data it touches
@@ -55,6 +58,14 @@ Write the escalation triggers explicitly: missing information, policy conflict, 
 
 ## 8. Test the boundaries
 Write eval cases (see `eval-suite`) for each permission boundary and each escalation trigger: realistic multi-step tasks, attempts to exceed scope, cross-customer requests, and injected instructions inside a document or email. Run each several times, because agent behavior varies between runs. Grade the end state of the system, not just the final message.
+
+## Common mistakes
+- Building an agent when the steps are known; a fixed workflow is cheaper, faster and easier to test
+- Giving the agent broad tools (send any email, run any query) because they are easier to build
+- Putting limits only in the prompt
+- Using a shared admin credential instead of the user's own scoped access
+- Letting amounts, recipients or destinations come from the message instead of trusted records
+- Testing only the happy path, once
 
 ## Output
 The workflow and the reason for the chosen pattern, the tool list with descriptions, the permission matrix, untrusted-input rules, handoff and escalation rules, the audit design, and the boundary eval cases with results.

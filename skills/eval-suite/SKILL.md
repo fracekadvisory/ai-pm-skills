@@ -7,6 +7,9 @@ description: Builds evaluations for an AI feature starting from error analysis o
 
 Evals come from looking at real outputs, not from a list of generic metrics. Spend most of the effort on reading traces and naming failures; the test harness is the easy part.
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## 1. Write the success criteria
 Before any test, write what good means in terms someone could check: specific, measurable, and achievable for current models. "Answers billing questions well" is not a criterion. "Correct refund amount and policy citation on 95% of billing questions; escalates 100% of chargeback disputes" is.
 
@@ -39,6 +42,14 @@ Agree bars per category before looking at results: for example 95% on common tas
 - **Regression suite**: cases that already pass. Must stay at 100% on must-pass categories. Runs on every prompt, model, retrieval or tool change, ideally in CI.
 - **Capability suite**: hard cases you do not pass yet. Shows progress.
 - **Production**: sample live traces weekly, repeat the error analysis, and add new failure types as cases. Track the user signals the evals are meant to predict (escalations, edits, complaints) to check the evals still match reality.
+
+## Common mistakes
+- Writing test cases from imagination before reading real outputs
+- Using a 1 to 10 score or an average across categories, which hides must-pass failures
+- Trusting an LLM judge because its scores look reasonable; lenient judges pass bad outputs, and only a measured TNR shows it
+- Letting a model do the error analysis; the person who knows the domain must read the traces
+- Running each case once on a non-deterministic system
+- Treating the suite as done; production keeps producing new failure types
 
 ## Output
 Success criteria, the failure taxonomy with counts, the case file, judge validation numbers (TPR/TNR per judge), pass bars, a results table by category, the top failure groups, and the decision: ship, fix, or roll back.

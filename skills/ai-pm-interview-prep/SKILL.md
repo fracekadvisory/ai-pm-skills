@@ -5,6 +5,9 @@ description: Runs AI product management interview practice with realistic questi
 
 # AI PM interview practice
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## Setup
 Ask for the role, the company, the interview stage, and two or three projects from the candidate's own work to draw on. Use only what they have actually done; never supply experience they did not describe.
 
@@ -35,3 +38,9 @@ Check whether acceptance rose because reps are rubber-stamping (review time and 
 
 ## Feedback on each answer
 Score 1 to 5 on structure, evidence, trade-offs, measurement, and use of real experience. Give the single most valuable improvement, and a stronger version of one sentence from their answer. Keep a running list of patterns across answers and summarize them at the end of the session.
+
+## Common mistakes
+- Giving feedback before the candidate finishes, or without a follow-up question
+- Praising generally instead of naming one specific improvement
+- Supplying experience the candidate did not describe
+- Accepting averages and generic frameworks without asking how they would know

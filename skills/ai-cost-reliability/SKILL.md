@@ -5,6 +5,9 @@ description: Works out what each model call in an AI feature buys in quality, wh
 
 # AI cost and reliability
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## 1. Map the calls
 For one user action, list every model call: purpose, model, typical input and output tokens, how much of the input repeats across calls (system prompt, documents, tool definitions), how often it runs, retries, and whether the user waits for it. For agents, measure the real number of steps per task from traces; it is usually higher than planned.
 
@@ -35,6 +38,14 @@ Cover: timeouts, rate limits, provider outage, malformed output, refusals, low-q
 
 ## 6. Watch it in production
 Track per feature: cost per successful task, cost per customer (median and top 5%), cache hit rate, p50 and p95 latency, error, fallback and retry rates, escalation rate, and eval scores over time. Alert on a cost-per-customer jump, an error spike, a cache hit rate drop, and an eval regression.
+
+## Common mistakes
+- Estimating tokens instead of measuring them from traces
+- Pricing on the typical user and discovering the heavy user loses money
+- Cost per call instead of cost per successful task
+- Switching to a cheaper model before trying caching, context trimming and cutting calls
+- Retrying non-idempotent calls, or retrying without a cap
+- Watching averages; users feel the p95
 
 ## Output
 The call map, the cost model (per call, per successful task, per customer, margin by plan), the levers chosen and their measured effect, the latency budget, the failure table, the limits you will enforce, and the dashboard and alerts.

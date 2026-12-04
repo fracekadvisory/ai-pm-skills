@@ -7,6 +7,9 @@ description: Designs the context an AI feature needs (instructions, retrieved kn
 
 Context is a budget. Every token competes for the model's attention, and long, noisy context makes answers worse, not just slower. Aim for the smallest set of high-signal information that gets the task done.
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## Part 1: design the context
 1. **List what the model must know** to do the task well: facts, policies, the user's data, examples of good output.
 2. **Decide where each piece lives:**
@@ -35,6 +38,13 @@ Take one failing case and trace it:
 3. **Retrieved, but buried?** If the right chunk sits among many irrelevant ones, or a long conversation precedes it, it is *context overload*. Retrieve fewer, better chunks; compact history.
 4. **Retrieved, clear, and still answered wrong?** A *reasoning failure*: conflicting sources, unclear instructions, a missing example, or a task too hard for the model. Resolve the conflict, fix the instruction, add an example, or try a stronger model.
 5. **Answered when it should have escalated?** An *escalation failure*: tighten the rule and add the case to the evals.
+
+## Common mistakes
+- Fixing a wrong answer by editing the prompt before checking whether the right source was even retrieved
+- Adding more documents or raising k by default; more context can make answers worse
+- Leaving outdated versions of an article published, so retrieval finds both
+- Grading only the final answer, so retrieval regressions go unseen until answers break
+- Treating a faithful answer as a correct one
 
 ## Output
 For each failing case: expected answer, source location, retrieved (yes / low / no), failure type (coverage, retrieval, ranking, overload, reasoning, escalation), fix, and the eval case added so it stays fixed. Plus the retrieval metrics before and after.

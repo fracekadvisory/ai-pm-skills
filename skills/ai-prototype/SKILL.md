@@ -7,6 +7,9 @@ description: Scopes and builds a small, working AI prototype with coding agents 
 
 A prototype is for learning. It should answer one question, be real enough for a user to try on their own work, and be easy to inspect when it fails.
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## 1. Scope (one page)
 - One user, one specific problem, one workflow
 - The question it must answer ("Will support agents send drafted replies for billing questions with light edits?")
@@ -38,6 +41,13 @@ Run the prototype on 30 or more realistic inputs and read the traces yourself. N
 
 ## 6. Put it in front of a user
 Watch them use it on their own work. Note where they hesitate, edit, override or stop trusting it. Read the traces from the session afterwards; the failures users do not mention are in there. Add each new failure as an eval case.
+
+## Common mistakes
+- Building an agent or a multi-step chain before trying one good call
+- No question and no threshold, so the user test cannot answer anything
+- No trace logging, so failures cannot be explained afterwards
+- Writing evals before reading the prototype's own outputs
+- Asking the user what they think instead of watching them use it on their own work
 
 ## Output
 The scope page, the task plan with acceptance criteria, the running prototype, the trace log, the failure taxonomy, the eval results, and a learning note: the answer to the question, what changes, and what to test next.

@@ -1,0 +1,49 @@
+{
+  "action": "Reply Assist: draft one reply",
+  "success_rate": 0.85,
+  "plan_price_per_month": 49,
+  "actions_per_month": {
+    "typical": 1500,
+    "heavy": 6000
+  },
+  "other_cost_per_action": 0.0004,
+  "calls": [
+    {
+      "name": "classify",
+      "price_in": 1.0,
+      "price_out": 5.0,
+      "price_cached_in": 0.1,
+      "input_tokens": 1500,
+      "cached_share": 0.8,
+      "output_tokens": 20,
+      "calls_per_action": 1,
+      "retry_rate": 0.02,
+      "batch": false
+    },
+    {
+      "name": "draft-M",
+      "price_in": 3.0,
+      "price_out": 15.0,
+      "price_cached_in": 0.3,
+      "input_tokens": 4700,
+      "cached_share": 0.383,
+      "output_tokens": 400,
+      "calls_per_action": 0.92,
+      "retry_rate": 0.05,
+      "batch": false
+    },
+    {
+      "name": "draft-L",
+      "price_in": 7.5,
+      "price_out": 37.5,
+      "price_cached_in": 0.75,
+      "input_tokens": 4700,
+      "cached_share": 0.383,
+      "output_tokens": 400,
+      "calls_per_action": 0.08,
+      "retry_rate": 0.05,
+      "batch": false
+    }
+  ],
+  "batch_discount": 0.5
+}

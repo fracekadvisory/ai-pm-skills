@@ -7,6 +7,9 @@ description: Packages an AI project into a portfolio case study with the problem
 
 The convincing part of an AI case study is not that it works; it is how you found out where it did not, and what you did about it.
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## Inputs
 Ask for: the project, the person's role and team, the demo or screenshots, eval results, any production metrics, and one thing that went wrong. Use only what the person provides. If a number is missing, leave a visible placeholder for them to fill rather than estimating.
 
@@ -26,6 +29,13 @@ Ask for: the project, the person's role and team, the demo or screenshots, eval 
 - Include at least one failure.
 - Keep it scannable: the first screen should tell the story.
 - No confidential customer data or internal figures without permission; generalize names where needed.
+
+## Common mistakes
+- A success claim with no eval table or baseline
+- Company outcomes presented as personal ones
+- No failure, which makes the rest less believable
+- Rounding numbers up or filling gaps with estimates
+- Leading with the architecture instead of the problem and result
 
 ## Output
 A case study in Markdown (or the format of the user's portfolio site), with the eval table and the before-and-after filled in, and a list of any placeholders the person still needs to fill.

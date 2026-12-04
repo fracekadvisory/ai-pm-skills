@@ -7,6 +7,9 @@ description: Maps a user's real workflow, scores where an AI mistake would cost 
 
 Start from the user's workflow, not from the model. The goal is not maximum trust; it is calibrated trust: users rely on the AI where it is reliable and check it where it is not.
 
+## Example and template
+See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+
 ## Inputs to gather
 - Who the user is and the job they are trying to get done
 - The workflow as it happens today, from trigger to finished outcome (ask for a real recent example)
@@ -36,6 +39,13 @@ If the user gives only a feature idea, ask for one real example of the work befo
    - *Make errors cheap*: easy correction, and the correction feeds back into the product.
 7. **Name the trust moments.** The two or three places where the user decides whether to rely on the product. Say what the UX shows there (sources, a preview, a diff, a limit statement).
 8. **Watch for over-reliance.** Pick the signal that would show users rubber-stamping (acceptance rising while edit time falls and downstream errors rise) and how it will be measured.
+
+## Common mistakes
+- Mapping the feature instead of the user's workflow, so the risky steps around the AI (lookups, handoffs, sends) are missed
+- Scoring only wrong actions; missed actions (an escalation not raised) are often the costlier error
+- Treating a confirm button as a safeguard when errors look like correct text; people approve without reading
+- Showing confidence percentages that do not change what the user does
+- Setting autonomy once and never revisiting it as evidence comes in
 
 ## Output
 A table: Step | Actor | AI role | Wrong-action cost | Missed-action cost | How noticed | Autonomy | Recovery. Then the trust moments with what each shows, the stated limits, the over-reliance signal, and open questions.
