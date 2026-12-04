@@ -1,5 +1,7 @@
 # AI PM skills
 
+How I run AI product work, packaged as ten skills an AI agent can follow, then measured. Each skill encodes a decision AI PMs often get wrong: where a person must stay in the loop, whether to trust an AI judge, what a feature really costs per successful task, what an agent may do on its own. I benchmarked them blind against the same model working without them: the skill-backed answer was preferred in 51 of 60 comparisons. The results, the method and the limits are in [BENCHMARK.md](BENCHMARK.md).
+
 Skills for building AI products, written for Claude and other agents that read `SKILL.md` files. Each skill is a working method: it asks for the right inputs, walks the steps, and produces something you can use, with checks to run before calling it done. Four include scripts that do the arithmetic.
 
 | Skill | Use it to | Script |

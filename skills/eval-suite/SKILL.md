@@ -34,6 +34,7 @@ A judge is a model with its own error rate. Before trusting it:
 3. Measure on the test set: **TPR** (share of real passes the judge passes) and **TNR** (share of real fails the judge fails). Judges tend to pass too much, so TNR is usually the weak number.
 4. Use `scripts/judge_agreement.py labels.csv` to compute both. Do not use the judge for a gate until both are acceptable for the risk (for example ≥ 0.9).
 See `references/judge-validation.md` for the label file format and how to correct a measured pass rate for judge error.
+5. When a judge's pass rate drives a decision, run the script with `--observed` and `--volume` and quote its corrected rate and counts (bad outputs the judge passes, good ones it fails). Do not work these out by hand: the conversion from rates to counts is where answers go wrong.
 
 ## 5. Set pass bars, then run
 Agree bars per category before looking at results: for example 95% on common tasks, 100% on should-escalate and should-refuse. Run with `scripts/run_evals.py cases.yaml outputs.json`. For agents or any non-deterministic output, run each case 3 or more times and report the pass rate across trials, not a single run.
@@ -54,6 +55,9 @@ When you can produce a page (an HTML artifact or file), deliver the output as on
 - Running each case once on a non-deterministic system
 - Treating the suite as done; production keeps producing new failure types
 
+## 7. Reconcile every number
+Before finishing, check that the figures agree: the corrected pass rate, the counts per volume, the human pass rate on the labeled set and any range you give must be consistent with each other. If they don't reconcile, an assumption is wrong. Fix it or state the gap; don't present both.
+
 ## Output
 Success criteria, the failure taxonomy with counts, the case file, judge validation numbers (TPR/TNR per judge), pass bars, a results table by category, the top failure groups, and the decision: ship, fix, or roll back.
 
@@ -62,7 +66,8 @@ Success criteria, the failure taxonomy with counts, the case file, judge validat
 - No LLM judge gates a release without measured TPR and TNR on held-out labels
 - Must-pass categories are at 100% before shipping
 - Non-deterministic cases were run more than once
+- Corrected rates and counts come from `judge_agreement.py`, and every number reconciles
 
 ## Scripts
 - `scripts/run_evals.py cases.yaml outputs.json` grades recorded outputs against the code checks and prints a pass rate by category. Outputs maps case id to text, or to `{"output": ..., "escalated": bool}`, or to a list of these for multiple trials.
-- `scripts/judge_agreement.py labels.csv` computes TPR, TNR and agreement between human and judge labels.
+- `scripts/judge_agreement.py labels.csv [--observed RATE --volume N]` computes TPR, TNR and agreement between human and judge labels, the corrected pass rate, and how many bad outputs the judge lets through per N.

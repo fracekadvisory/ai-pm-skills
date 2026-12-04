@@ -1,8 +1,9 @@
 """Measure how well an LLM judge agrees with human labels.
 
-Usage: python judge_agreement.py labels.csv [--split test] [--observed 0.87]
+Usage: python judge_agreement.py labels.csv [--split test] [--observed 0.87] [--volume 2000]
 labels.csv columns: id, split, human, judge   (human/judge: pass or fail)
 --observed: the judge's raw pass rate on unlabeled data, to correct for judge error.
+--volume: how many outputs that pass rate covers, to turn rates into counts.
 """
 import csv, sys
 
@@ -10,9 +11,10 @@ def main():
     args = sys.argv[1:]
     if not args or args[0].startswith("-"):
         sys.exit(__doc__)
-    path, split, observed = args[0], "test", None
+    path, split, observed, volume = args[0], "test", None, None
     if "--split" in args: split = args[args.index("--split") + 1]
     if "--observed" in args: observed = float(args[args.index("--observed") + 1])
+    if "--volume" in args: volume = int(args[args.index("--volume") + 1])
     rows = [r for r in csv.DictReader(open(path)) if (r.get("split") or "test").strip() == split]
     if not rows: sys.exit(f"No rows with split={split}")
     norm = lambda v: v.strip().lower()
@@ -36,6 +38,14 @@ def main():
         else:
             est = min(1, max(0, (observed + tnr - 1) / d))
             print(f"Observed pass rate {observed:.2f} -> corrected estimate {est:.2f}")
+            bad_passed = (1 - est) * (1 - tnr)          # share of all outputs: real fails the judge passes
+            good_failed = est * (1 - tpr)               # share of all outputs: real passes the judge fails
+            if observed > 0:
+                print(f"Of the judge's passes, {bad_passed / observed:.0%} are real fails")
+            if volume:
+                print(f"Per {volume}: ~{round(volume * est)} truly pass, ~{round(volume * observed)} judged pass, "
+                      f"~{round(volume * bad_passed)} bad outputs passed by the judge, "
+                      f"~{round(volume * good_failed)} good outputs failed by it")
 
 if __name__ == "__main__":
     main()
