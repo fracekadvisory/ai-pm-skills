@@ -1,6 +1,6 @@
 {
   "name": "ai-pm-skills",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Skills for building AI products: AI UX risk, model comparison, context and RAG, prototyping with agents, agent workflow design, evals, cost and reliability, AI product strategy, portfolio case studies and interview practice.",
   "author": {
     "name": "Jay Fracek",

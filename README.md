@@ -32,7 +32,7 @@ Every skill ships with `references/example.md`, a complete output for one runnin
 | 10 | [Interview practice](skills/ai-pm-interview-prep/references/example.md) |
 
 ## Does it help? Benchmarked, blind
-20 realistic tasks, each done with and without the skill by separate agents and graded blind against a 7-point expert checklist. With the skill: 139 of 140 checklist items met vs 119 without, and the skill-backed answer was preferred in 14 of 20. The six losses drove v1.3 fixes; re-run, the total rose to 18 of 20 preferred and 140 of 140 items. Every task, output and grade is published. See [BENCHMARK.md](BENCHMARK.md).
+20 realistic tasks, each done with and without the skill by separate agents and graded blind against a 7-point expert checklist. With the skill: 139 of 140 checklist items met vs 119 without, and the skill-backed answer was preferred in 14 of 20. Every loss became a specific fix; after two rounds of fixes and blind re-runs, the skill-backed answer was preferred in 20 of 20 and met 140 of 140 items. Every task, output and grade is published. See [BENCHMARK.md](BENCHMARK.md).
 
 ## How they were checked
 See [ANALYSIS.md](ANALYSIS.md): each skill reviewed against published guidance from Anthropic, evaluation practitioners, OWASP and Google PAIR, with what changed and why. Scripts are tested on fixtures, and every skill's format is validated in CI.

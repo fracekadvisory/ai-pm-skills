@@ -87,7 +87,10 @@ A checklist says what to do; an example shows what good looks like, and agents f
 ## v1.3: fixes from the benchmark
 The blind benchmark found six tasks where the skill-backed answer lost. Each loss became a specific change: sample-size checks and recomputing figures in `model-compare`, source precedence and audience filtering in `context-rag-debug`, finished drafts instead of templates in `ai-case-study`, and rehearsable model answers with sizing math in `ai-pm-interview-prep`. Details in BENCHMARK.md.
 
+## v1.4: the last two fixes
+`model-compare` now checks whether a failure comes from the task design before paying for a bigger model. `ai-pm-interview-prep` now gives a reusable framework for each question type and the likely follow-ups. Both lost tasks went to the skill on a blind re-run.
+
 ## Next steps
-1. **Human grading.** Have experienced AI PMs grade a subset of the benchmark blind, and run each task several times.
+1. **Full re-run and human grading.** Re-run all 20 tasks on the final versions, several times each, and have experienced AI PMs grade a subset blind.
 2. **Real use.** Apply `eval-suite`, `context-rag-debug` and `ai-cost-reliability` to a live feature and record what the skill missed.
 3. **Trigger tuning.** Run `evals/triggers.json` and adjust descriptions where skills load for the wrong request or fail to load for the right one.

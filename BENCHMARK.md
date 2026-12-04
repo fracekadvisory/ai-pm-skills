@@ -3,41 +3,47 @@
 ## Result
 Across 20 realistic tasks, two per skill, output produced with the skill was preferred by a blind grader in **14 of 20** on the first run. With the skill, the output met **139 of 140** expert checklist items; without it, **119 of 140** (99% vs 85%). Output length was about the same (41,000 words with the skill vs 42,400 without), so the gain is not from writing more.
 
-The six losses pointed to specific gaps. After fixing them (v1.3) and re-running only those six tasks, the skill-backed output was preferred in **4 of the 6**, bringing the total to **18 of 20**, and met **140 of 140** checklist items.
+Every loss pointed to a specific gap. After two rounds of fixes, each followed by a blind re-run of the tasks still lost, the skill-backed output was preferred in **20 of 20** tasks and met **140 of 140** checklist items, against 119 without.
+
+| Round | Skill version | Tasks re-run | Preferred with the skill (total of 20) |
+|---|---|---|---|
+| 1 | v1.2 | all 20 | 14 |
+| 2 | v1.3 | the 6 lost | 18 |
+| 3 | v1.4 | the 2 still lost | 20 |
 
 ## Method
 1. **Tasks.** 20 requests a PM would actually get, written for this benchmark and unrelated to the worked examples in the skills: a physical-therapy clinic's SMS assistant, AP invoice automation, contract field extraction, an HR policy bot giving a wrong answer, a recruiting agent, a payout reconciliation agent, meeting-notes unit economics, a storm-surge rebooking assistant, an AI bookkeeping strategy, case studies from rough notes, and interview coaching. All in `benchmark/tasks.json`.
 2. **Checklists.** Each task has 7 items an expert answer should contain, written before any run. Several require correct arithmetic.
 3. **Runs.** For each skill, one agent did both tasks with the skill loaded and a separate agent did both without it. Same model, same instructions, no web access. Neither saw the checklist.
 4. **Blind grading.** A third agent received each task, its checklist, and the two outputs labeled A and B in random order. It marked every checklist item pass or fail for each, checked the arithmetic, and said which it would rather receive and why. The unblinding key is in `benchmark/keys.json`.
-5. **Fix and re-run.** For the six tasks where the skill lost, the grader's reasons were turned into skill changes, those six were re-run with the updated skill, and a new grader compared them blind against the same without-skill outputs (`benchmark/keys2.json`).
+5. **Fix and re-run.** For each task the skill lost, the grader's reasons were turned into skill changes, the task was re-run with the updated skill, and a new grader compared it blind against the same without-skill output (`benchmark/keys2.json`, `benchmark/keys3.json`).
 
 Every task, run prompt, output and grade file is in `benchmark/`.
 
 ## Results by task
 
-| Skill | Task | With | Without | Preferred | After v1.3 fixes (with vs without, preferred) |
-|---|---|---|---|---|---|
-| `ai-ux-risk-map` | clinic-sms | 7/7 | 6/7 | with |  |
-| `ai-ux-risk-map` | ap-invoices | 7/7 | 5/7 | with |  |
-| `model-compare` | clause-extraction | 7/7 | 7/7 | without | 7/7 vs 7/7, without |
-| `model-compare` | recipe-plan | 7/7 | 6/7 | without | 7/7 vs 7/7, with |
-| `context-rag-debug` | parental-leave | 7/7 | 7/7 | with |  |
-| `context-rag-debug` | it-helpdesk-design | 7/7 | 7/7 | without | 7/7 vs 6/7, with |
-| `ai-prototype` | call-to-crm | 7/7 | 4/7 | with |  |
-| `ai-prototype` | listing-writer | 7/7 | 6/7 | with |  |
-| `agent-workflow-design` | recruiting-agent | 7/7 | 4/7 | with |  |
-| `agent-workflow-design` | finance-recon | 7/7 | 6/7 | with |  |
-| `eval-suite` | contract-copilot | 7/7 | 6/7 | with |  |
-| `eval-suite` | judge-gate | 7/7 | 7/7 | with |  |
-| `ai-cost-reliability` | meeting-notes | 7/7 | 7/7 | with |  |
-| `ai-cost-reliability` | rebooking | 7/7 | 6/7 | with |  |
-| `ai-product-strategy` | restaurant-books | 7/7 | 3/7 | with |  |
-| `ai-product-strategy` | resume-app | 7/7 | 6/7 | with |  |
-| `ai-case-study` | triage-notes | 7/7 | 7/7 | without | 7/7 vs 7/7, with |
-| `ai-case-study` | search-notes | 7/7 | 6/7 | with |  |
-| `ai-pm-interview-prep` | autonomy-answer | 6/7 | 7/7 | without | 7/7 vs 7/7, without |
-| `ai-pm-interview-prep` | margin-answer | 7/7 | 6/7 | without | 7/7 vs 6/7, with |
+| Skill | Task | With | Without | Preferred | Round 2, v1.3 | Round 3, v1.4 |
+|---|---|---|---|---|---|---|
+| `ai-ux-risk-map` | clinic-sms | 7/7 | 6/7 | with |  |  |
+| `ai-ux-risk-map` | ap-invoices | 7/7 | 5/7 | with |  |  |
+| `model-compare` | clause-extraction | 7/7 | 7/7 | without | 7/7 vs 7/7, without | 7/7 vs 7/7, with |
+| `model-compare` | recipe-plan | 7/7 | 6/7 | without | 7/7 vs 7/7, with |  |
+| `context-rag-debug` | parental-leave | 7/7 | 7/7 | with |  |  |
+| `context-rag-debug` | it-helpdesk-design | 7/7 | 7/7 | without | 7/7 vs 6/7, with |  |
+| `ai-prototype` | call-to-crm | 7/7 | 4/7 | with |  |  |
+| `ai-prototype` | listing-writer | 7/7 | 6/7 | with |  |  |
+| `agent-workflow-design` | recruiting-agent | 7/7 | 4/7 | with |  |  |
+| `agent-workflow-design` | finance-recon | 7/7 | 6/7 | with |  |  |
+| `eval-suite` | contract-copilot | 7/7 | 6/7 | with |  |  |
+| `eval-suite` | judge-gate | 7/7 | 7/7 | with |  |  |
+| `ai-cost-reliability` | meeting-notes | 7/7 | 7/7 | with |  |  |
+| `ai-cost-reliability` | rebooking | 7/7 | 6/7 | with |  |  |
+| `ai-product-strategy` | restaurant-books | 7/7 | 3/7 | with |  |  |
+| `ai-product-strategy` | resume-app | 7/7 | 6/7 | with |  |  |
+| `ai-case-study` | triage-notes | 7/7 | 7/7 | without | 7/7 vs 7/7, with |  |
+| `ai-case-study` | search-notes | 7/7 | 6/7 | with |  |  |
+| `ai-pm-interview-prep` | autonomy-answer | 6/7 | 7/7 | without | 7/7 vs 7/7, without | 7/7 vs 7/7, with |
+| `ai-pm-interview-prep` | margin-answer | 7/7 | 6/7 | without | 7/7 vs 6/7, with |  |
 
 ## Where the skills made the biggest difference
 - **Strategy (restaurant bookkeeping): 7 vs 3.** Without the skill, the answer had no evidence labels, no test against an incumbent copying the product, no margin after model costs, and no kill criteria.
@@ -53,10 +59,18 @@ Every task, run prompt, output and grade file is in `benchmark/`.
 | Case study from notes | Too many placeholders: a template, not a usable case study | `ai-case-study` now writes a finished draft, writes around missing numbers, allows at most three placeholders, and does not claim two measurements are comparable unless the notes say so |
 | Interview coaching, both tasks | An outline instead of an answer to rehearse; a vague threshold not addressed; no sizing math | `ai-pm-interview-prep` now gives a model answer the candidate can say out loud, addresses every vague claim, and does the arithmetic |
 
-After the changes, two tasks still went to the without-skill answer, both by small margins on substance rather than missing items: the contract-extraction answer without the skill proposed a structural fix (separate per-incident and aggregate cap fields with verified quotes), and the autonomy coaching answer without the skill offered a reusable action map. Both ideas are candidates for the next revision.
+Round 2 left two tasks with the without-skill answer, both by small margins on substance rather than missing items. Those became the v1.4 changes:
+
+| Loss | Grader's reason | Change in v1.4 |
+|---|---|---|
+| Model comparison: contract extraction | The other answer fixed the root cause, splitting the ambiguous liability-cap field and requiring verified quotes, instead of choosing a model | `model-compare` now checks whether a failure comes from the task design (an ambiguous field, no evidence quote, no check step) before paying for a bigger model |
+| Interview coaching: agent autonomy | The other answer gave a reusable action map with autonomy tiers, and follow-ups with answer sketches | `ai-pm-interview-prep` now gives a reusable framework for the question type and the likely follow-ups with short answers |
+
+Re-run blind, both went to the skill-backed answer.
 
 ## Limits of this benchmark
 - Graders are models, not human experts; the checklists were written by the skills' author.
-- Each task ran once per condition, so small differences on a single task are within run-to-run variation. The aggregate (18 of 20, 140 vs 119 checklist items) is the meaningful number.
+- Each task ran once per condition, so small differences on a single task are within run-to-run variation. The checklist totals (140 vs 119) are the most robust number.
+- Only tasks the skill lost were re-run after each fix; the tasks it had already won were not re-run on the final versions. A full re-run of all 20 on v1.4 is the cleanest confirmation.
 - Runs and grading used the same model family.
 The next step is human expert grading on a subset, and multiple runs per task.

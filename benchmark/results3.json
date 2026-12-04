@@ -1,0 +1,16 @@
+[
+ {
+  "key": "model-compare/clause-extraction",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "with",
+  "reason": "Both reach the same sound recommendation (B plus a liability-cap safeguard, don't pay for C on this evidence). B is slightly more useful: it fixes the ambiguous cap field before judging A, gives a concrete gate table with thresholds, prices the routing option, and lists exactly what would change the decision and what data to bring back. A is equally correct on cost and latency but slightly looser on its statistics and production error estimate."
+ },
+ {
+  "key": "ai-pm-interview-prep/autonomy-answer",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "with",
+  "reason": "Both are strong and correct. A is more tailored to expense management: the attestation and separation-of-duties line, the per-action tier table with which error is worse, and the phrase-by-phrase 'say instead' table give the candidate a sharper, more memorable fix. B covers AI-specific mechanics (evals, shadow mode, staged promotion) a bit more broadly but is more generic and its single most important fix is less pinned down."
+ }
+]
