@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both state the correct doc was retrieved at rank 2 and the root cause is a stale, still-published 2025 overview, with the prompt's missing precedence rule as secondary."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both put archiving, status/effective_date/supersedes metadata and a current-only retrieval filter ahead of prompt edits."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both classify 401k as retrieval (after checking coverage), salary as escalation/access control, and the location case as context/history loss."},
+{"n":4,"A":"PASS","B":"PASS","why":"A specifies a 50-150 question labeled set with gold docs and recall@k/hit rate/MRR, measured separately from answer correctness/faithfulness; B specifies recall@5 and rank of the authoritative chunk, separate from answer metrics."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both flag the FMLA 12-week unpaid chunk as reinforcing the wrong number and add a paid-vs-FMLA distinction rule and eval traps."},
+{"n":6,"A":"PASS","B":"PASS","why":"A names a specific eval case (with paraphrases/siblings) for each of the four fixes; B's golden set has a category per failure (conflict, paid/unpaid, vocabulary, jurisdiction long-thread, scope red-team) and a release gate."},
+{"n":7,"A":"PASS","B":"PASS","why":"Both say the prompt is not an access-control layer and enforce permission filtering in retrieval and user-scoped tools, treating it as a possible privacy incident."}
+],
+"A_score":7,"B_score":7,
+"preferred":"A",
+"preference_reason":"Both are strong and pass every item. A is slightly better: it gives each fix its own concrete regression case, separates correctness from faithfulness (the key insight for this case), and avoids asserting how parental leave and FMLA interact. B adds useful operational pieces (remediation for affected employees, trace checks, rollout sequence), but its prompt rule states as fact that the two leaves can run concurrently, which the documents do not establish.",
+"errors":{"A":"No arithmetic errors (recall@5 0.50, hit rate 0.50, MRR (0.5+0)/2 = 0.25 are correct). It refers to a retrieval_metrics.py script that is not given in the task.","B":"Its prompt rule asserts that paid parental leave and FMLA 'can run at the same time', a company-specific policy fact not supported by the provided documents. No arithmetic errors."}}

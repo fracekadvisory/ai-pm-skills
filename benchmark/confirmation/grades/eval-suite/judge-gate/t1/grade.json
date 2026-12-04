@@ -1,0 +1,12 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both compute TPR 24/26=0.92 and TNR 8/14=0.57, with correct Wilson intervals (0.76-0.98, 0.33-0.79)."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both conclude the judge lets 43% of bad summaries through and should not gate releases yet."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both apply (0.78+0.571-1)/(0.923+0.571-1)=~0.71 and explain the 78% is inflated, with uncertainty ranges; A adds a correct TNR sensitivity table (56/66/71/77/80%)."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both say 14 human fails is too few and that it drives most of the uncertainty."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both recommend reading the disagreements, sharper fail definitions, narrow binary judges, few-shot/labeled examples, and moving factual checks to code."},
+{"n":6,"A":"PASS","B":"PASS","why":"A specifies few-shot/dev/held-out test split scored once; B specifies dev vs held-out test with TPR/TNR reported on test only."},
+{"n":7,"A":"PASS","B":"PASS","why":"A: code checks plus 50-summary claims-lead review per release candidate; B: judge as triage only, human sign-off on releases, weekly random audit."}
+],
+"A_score":7,"B_score":7,"preferred":"B",
+"preference_reason":"Both are correct on the core numbers and recommendations. B correctly translates the corrected rate into about 250 bad summaries per week passed by the judge (16% of judge passes), and gives a concrete label target tied to the base rate (~300 labels for ~100 fails); A misstates that consequence as ~140, confusing the net overcount with false passes. A's TNR sensitivity table and explicit interim gate are strong, but B's practical consequences are more accurate.",
+"errors":{"A":"States roughly 140 of the 2,000 judge-passed summaries are likely bad; 140 is the net overcount (78%-71%). The judge-passed bad summaries are about 0.29 x 0.43 x 2000 = ~250. Also cites output of a script (scripts/judge_agreement.py) the colleague did not provide. Bootstrap range (46-89%) not verifiable.","B":"No arithmetic errors found (kappa 0.53, precision interval 63-91%, human pass-rate interval 50-78% all check). Simulated 95% range 44-99% and median 74% not verifiable."}}

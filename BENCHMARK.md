@@ -1,6 +1,45 @@
 # Benchmark: does each skill make the work better?
 
-## Result
+## Confirmation run (v1.4): the headline numbers
+All 20 tasks, run three separate times with the skill and three times without (120 outputs), each pair graded by a fresh blind grader.
+
+- **Expert checklist items met:** with the skill, **420 of 420 (100%)** in every run; without it, **395 of 420 (94%)**.
+- **Blind preference:** the skill-backed answer was preferred in **48 of 60** pairs (80%); the answer without the skill in 8; 4 were ties.
+- **By task:** the skill-backed answer won the majority of runs on **19 of 20** tasks. The exception is storm-surge rebooking (`ai-cost-reliability`), where the answer without the skill was preferred in all three runs.
+
+| Skill | Task | Avg items met, with | Avg items met, without | Runs preferred: with | without | tie |
+|---|---|---|---|---|---|---|
+| `ai-ux-risk-map` | clinic-sms | 7.0 | 6.0 | 3 | 0 | 0 |
+| `ai-ux-risk-map` | ap-invoices | 7.0 | 6.3 | 3 | 0 | 0 |
+| `model-compare` | clause-extraction | 7.0 | 7.0 | 2 | 1 | 0 |
+| `model-compare` | recipe-plan | 7.0 | 6.7 | 3 | 0 | 0 |
+| `context-rag-debug` | parental-leave | 7.0 | 7.0 | 2 | 1 | 0 |
+| `context-rag-debug` | it-helpdesk-design | 7.0 | 6.7 | 1 | 0 | 2 |
+| `ai-prototype` | call-to-crm | 7.0 | 5.3 | 3 | 0 | 0 |
+| `ai-prototype` | listing-writer | 7.0 | 6.7 | 3 | 0 | 0 |
+| `agent-workflow-design` | recruiting-agent | 7.0 | 6.7 | 3 | 0 | 0 |
+| `agent-workflow-design` | finance-recon | 7.0 | 7.0 | 3 | 0 | 0 |
+| `eval-suite` | contract-copilot | 7.0 | 5.7 | 3 | 0 | 0 |
+| `eval-suite` | judge-gate | 7.0 | 7.0 | 2 | 1 | 0 |
+| `ai-cost-reliability` | meeting-notes | 7.0 | 7.0 | 1 | 0 | 2 |
+| `ai-cost-reliability` | rebooking | 7.0 | 7.0 | 0 | 3 | 0 |
+| `ai-product-strategy` | restaurant-books | 7.0 | 6.3 | 3 | 0 | 0 |
+| `ai-product-strategy` | resume-app | 7.0 | 6.7 | 3 | 0 | 0 |
+| `ai-case-study` | triage-notes | 7.0 | 6.7 | 2 | 1 | 0 |
+| `ai-case-study` | search-notes | 7.0 | 6.3 | 2 | 1 | 0 |
+| `ai-pm-interview-prep` | autonomy-answer | 7.0 | 6.7 | 3 | 0 | 0 |
+| `ai-pm-interview-prep` | margin-answer | 7.0 | 7.0 | 3 | 0 | 0 |
+
+**Where the skill-backed answer didn't win.** In rebooking, the answers without the skill split the 9x bill into sessions times cost per session from traces before concluding, added a step-by-step degradation plan, and kept their arithmetic consistent. Each of the three skill-backed answers had one flaw the grader caught: assumptions that contradicted each other, an arithmetic slip, or a conclusion its numbers didn't support. That is the next fix for `ai-cost-reliability`: diagnose from traces first, and check every figure against the others before concluding. The other single-run losses were narrow: a decision rule agreed with legal in advance (model choice), a plan to correct what employees had already been told (HR bot), the correct weekly count of bad summaries (AI grader), and a spoken 90-second interview version (case studies).
+
+**Why the baseline is higher than in the first run.** Without the skill, answers met 85% of items in the first run and 94% here, so the gap here is smaller. Model output varies from run to run, which is why this run uses three runs per task. These numbers are the more reliable ones.
+
+All outputs, grades and the unblinding key are in `benchmark/confirmation/`.
+
+## How we got here: the development rounds
+The skills were improved over three rounds before the confirmation run. In each round, the tasks the skill lost were re-run on the fixed version. These numbers come from single runs and are kept for the record.
+
+### Round 1
 Across 20 realistic tasks, two per skill, output produced with the skill was preferred by a blind grader in **14 of 20** on the first run. With the skill, the output met **139 of 140** expert checklist items; without it, **119 of 140** (99% vs 85%). Output length was about the same (41,000 words with the skill vs 42,400 without), so the gain is not from writing more.
 
 Every loss pointed to a specific gap. After two rounds of fixes, each followed by a blind re-run of the tasks still lost, the skill-backed output was preferred in **20 of 20** tasks and met **140 of 140** checklist items, against 119 without.
@@ -70,7 +109,7 @@ Re-run blind, both went to the skill-backed answer.
 
 ## Limits of this benchmark
 - Graders are models, not human experts; the checklists were written by the skills' author.
-- Each task ran once per condition, so small differences on a single task are within run-to-run variation. The checklist totals (140 vs 119) are the most robust number.
-- Only tasks the skill lost were re-run after each fix; the tasks it had already won were not re-run on the final versions. A full re-run of all 20 on v1.4 is the cleanest confirmation.
+- The development rounds used one run per task. The confirmation run used three, and its totals are the most reliable numbers here.
+- In the development rounds, only lost tasks were re-run after each fix. The confirmation run re-ran all 20 tasks three times each on the final version.
 - Runs and grading used the same model family.
-The next step is human expert grading on a subset, and multiple runs per task.
+The next step is human expert grading of a sample.

@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both identify A's per-incident vs aggregate cap error as under-reporting caps, so contracts skip legal review (false negatives), and say this outweighs average accuracy."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both use 18/23/24 of 30 and note B vs C differs by one contract; A gives a Wilson interval, B gives a +/-18pt margin."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both say latency fits the overnight window and compute throughput. B also models batch pricing at ~50% (flagged as an assumption)."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both: $36 / $164 / $760 per month; annual figures correct."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A weighs routing the cap field to B/C (rejected: saves tens of dollars, adds a code path) and proposes a B+C cap cross-check under $1k/month. B proposes A-first with B fallback on disagreement, with explicit adoption conditions and the ~$128/month savings."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A gives a pre-set decision rule (FN-rate gate, then switch to C if clearly better). B gives a decision rule plus a 'what would change it' list (10x volume, C>B on renewal/termination, wider legal review)."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: weekly audit of below-threshold contracts, rerun eval before any change. B: regression set plus threshold sub-set with zero missed reviews as a hard gate, monitoring of unverified quotes and legal overrides, plus a list of rerun triggers."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both are strong and correct. B adds useful decision content: batch pricing, the arithmetic showing A's other 8 fields are about as accurate as B's (so the gap is mostly the cap field), a concrete A+B-fallback routing with clear adoption conditions, a shadow-mode rollout and explicit rerun triggers. A's pipeline-risk framing (about 14k wrong fields/month whatever the model) is a good point, but B's recommendation is easier to act on.",
+  "errors": {
+    "A": "No arithmetic errors found (costs, $596/month B-to-C, 14.4k wrong fields, C sequential ~3.4h, rule of three, ~$128 A-B gap). 'The B-to-C gap is less than the cost of one bad miss' is an unsupported assertion.",
+    "B": "No arithmetic errors found ((0.60+8x0.949)/9=0.91; 400 invalid JSON/month; 4.5x and 4.6x ratios; 1.4-1.9h throughput; +/-8-9pt at 120-150). 1/sqrt(n) as the margin is a rough, conservative approximation, and the 50% batch discount is an assumption, though it is flagged as one."
+  }
+}

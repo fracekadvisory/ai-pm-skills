@@ -1,0 +1,12 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both get $0.24 transcription, $0.048 summary, $0.039 action items, $0.327 total; B breaks out input/output components exactly as expected."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both give typical $9.81 (18% margin), heavy $39.24 (-227%), blended 39 meetings at $12.75 (-6%), and call heavy seats unprofitable."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both identify transcription as 73% of per-meeting cost."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both note the transcript is sent twice and propose merging into one structured call (~$0.29) or caching the transcript prefix as fallback."},
+{"n":5,"A":"PASS","B":"PASS","why":"A: pooled per-workspace minute allowance with overage or Pro seat, worked scenarios. B: included allowance, $30-35 Pro tier (53% margin at $35 checks), fair-use cap, pooled team minutes."},
+{"n":6,"A":"PASS","B":"PASS","why":"Both include failure tables (vendor down, timeouts, 429s, malformed JSON, long meetings, low audio) and alerts on cost per meeting/seat/workspace."},
+{"n":7,"A":"PASS","B":"PASS","why":"Both state that transcription price and usage pricing drive the margin and that model-call cuts are secondary, and quantify savings per lever; A's numbered action list leads with the small but quick merge, B sequences by week."}
+],
+"A_score":7,"B_score":7,"preferred":"A",
+"preference_reason":"Both are accurate and complete; it is close. A edges ahead because it validates its pricing recommendation with worked workspace scenarios (mixed, all-heavy, all-typical) and shows the pool fails at today's cost, and it spots duplicate transcription when several seats attend the same meeting, a potentially large saving. B is better structured around decisions and per-account margin, and its cheaper-model lever is useful, but its pricing outcome (60-65% blended) is asserted rather than worked.",
+"errors":{"A":"Break-even stated as 36 meetings; exact is 36.7. Otherwise merge ($0.292 incl. 2% retry), $0.172 optimized, 57/44/-72% margins, pool table, $15 price 66% margin / 87 break-even all check.","B":"Says that even with free model calls a 50-meeting seat would still lose money; 50 x $0.24 = $12.00, which is break-even, not a loss. Other figures (100-seat net -$75, heavy 31% of spend, $0.137 optimized, 66/55/-37% margins, 88 break-even, 53% Pro margin) check."}}

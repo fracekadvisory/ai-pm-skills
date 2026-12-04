@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both use 22% (n=300), 94% on the test set from 400 labeled tickets, and 7% (n=250, 1 month) with their samples. Neither invents a first-response baseline. B's derived figures check out: 15 points, 68% relative, 95% intervals of about 17-27% and 4-10%."},
+{"n":2,"A":"PASS","B":"PASS","why":"A leaves FRT out of the case study and explains why. B reports 3.1h only as a level and says no baseline exists, so it claims no improvement."},
+{"n":3,"A":"PASS","B":"PASS","why":"A leaves CSAT out on purpose and gives interview wording for it. B presents CSAT as context and says outright that it is not an effect of triage."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both leave out the 'maybe 15%' cost figure until finance confirms it."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both cover the billing+login failure with its cause (single-label design), the fix (multi-label plus priority rules), and a placeholder for the before/after slice numbers."},
+{"n":6,"A":"PASS","B":"PASS","why":"Both describe the 400-ticket labeled eval set, held-out test accuracy, and before/after production QA samples in a table. Both note the offline and production numbers agree."},
+{"n":7,"A":"PASS","B":"PASS","why":"A has a clear At a glance block. B has a header plus one-line summary, a results table, and a 60-second interview version."}
+],
+"A_score":7,"B_score":7,
+"preferred":"A",
+"preference_reason":"Both handle the numbers well, and B's confidence intervals and interview script are useful. A is safer to publish. B invents details that are not in the notes: billing+login tickets are 'usually access problems… such as a lapsed payment locking an account', the model 'picked the most salient keyword domain', and VIPs are 'the accounts with the most revenue'. A flags where its own rationale is assumed.",
+"errors":{"A":"No numeric errors (100% minus 7% misroutes is about 93% correct, as stated). 'Status: in production' is inferred from the production sample, not stated in the notes.","B":"Arithmetic is correct (15 points, about 68% relative; the CIs check out). It states unsupported causal details about the billing+login tickets and VIP revenue as fact."}}

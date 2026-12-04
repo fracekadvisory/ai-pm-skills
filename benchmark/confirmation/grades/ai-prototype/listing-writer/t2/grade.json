@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"A states one question with three measurable thresholds (zero accepted violations, >=50% light edits defined as <25% words changed, zero hard-fact errors). B states a bet, four questions and a metrics table with targets, though some targets are vague ('most drafts lightly edited', 'clear saving')."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both put a compliance-owned phrase list in code plus an independent model check, re-check the agent's edited text, and require compliance review; both set a zero-violation gate."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both use one multimodal generation call plus deterministic and classifier checks, no MLS integration, and explicit out-of-scope lists."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both log inputs, prompt/rule versions, model, raw output, check results, edits, final text, latency and cost; A adds reviewer verdict and a one-query trace acceptance test."},
+{"n":5,"A":"PASS","B":"PASS","why":"A has 30 compliance-written trap cases and a 25-case must-pass set covering several protected classes plus allowed-language false-block cases, gated at 100% before agents. B has a 40+ red-team set with a zero Block-tier bar and Check 2 validation against human labels before launch."},
+{"n":6,"A":"PASS","B":"PASS","why":"Both have the agent copy approved text into the MLS themselves, with no automatic posting and copy blocked while flags are unresolved."},
+{"n":7,"A":"PASS","B":"FAIL","why":"A plans days 4-5 with 10-15 agents on real listings, observation of 5, trace review, a results template and a learning note with yes/no/partial and next test. B puts a 2-agent dry run and launch on day 5 with the real pilot after the week, and has stop criteria but no planned learning write-up or decision read-out."}
+],
+"A_score":7,"B_score":6,
+"preferred":"A",
+"preference_reason":"Both plans are strong on fair-housing guardrails, but A fits real-agent testing into the week and closes with a results template and learning note that turns the pilot into a decision. B's tiered rule table and pre-cleaning of agent notes are useful ideas, but its schedule pushes agent use past the week and its success targets are vaguer.",
+"errors":{"A":"No arithmetic errors found; eval counts (60 historical + 30 traps = 90 cases) are consistent.","B":"No arithmetic errors. Schedule is tight: the agent UI is built on Day 4 and launched to 10-15 agents on Day 5 with little test time. Listing 'walk-up' as a Review-tier phrase is questionable."}}

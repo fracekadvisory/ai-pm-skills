@@ -1,0 +1,12 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both flag that the answer acts before diagnosing and specify the cuts: cost per call vs volume, account concentration, wasted calls; A uses cost per accepted suggestion, B cost per successful task."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both say a model switch must be gated on an eval set and live acceptance rate, and route by request type rather than switch wholesale."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both cover caching, trimming context, retries, routing, fair-use limits and usage-based tiers."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both give a dimension-by-dimension 1-5 score table with specific justifications."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both provide a ~2 minute spoken model answer structured as size/diagnose, levers with guardrails, pricing, metrics."},
+{"n":6,"A":"PASS","B":"PASS","why":"A: 'do the arithmetic first, then diagnose' plus a rewritten sentence and a realistic follow-up (acceptance drops 40%->31% after switch). B: 'lead with diagnosis' plus a set-up sentence and four realistic follow-ups."},
+{"n":7,"A":"PASS","B":"PASS","why":"Both are direct but constructive with line-by-line rewrites; B also notes what worked."}
+],
+"A_score":7,"B_score":7,"preferred":"A",
+"preference_reason":"Both cover the rubric fully. A's sizing is more useful coaching: it derives the per-call cut needed for different margin targets (two thirds for 70%, ~37% for 62%), shows price alone would need +60% revenue, tests the flat-revenue premise, and works through example lever math, all of which checks out. B is tighter and includes what worked, but its quantitative section is thinner and contains a small arithmetic slip.",
+"errors":{"A":"None found; X=9, 62% target needs AI cost 17 (37% per-call cut), 160 revenue for 70%, routing blend 0.46 -> ~66%, +15% -> ~68%, revenue-120 case X=13.8 all correct.","B":"Says getting AI cost back to ~12% of revenue restores roughly a 65% margin; with N=21 that gives 33% COGS, i.e. ~67% margin. Overall score 1.5 is a rounding of 1.4."}}

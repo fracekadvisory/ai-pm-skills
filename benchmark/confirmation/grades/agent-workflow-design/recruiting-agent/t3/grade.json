@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A has a 'Pattern and why' section with a per-job table that keeps fixed workflows everywhere except free-text scheduling replies. B section 3 splits each step into workflow or agent, with reasons."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A gives namespaced tools scoped to one candidate, fixed recipients, templates with free-text fields of 400 characters or less, free/busy-only calendar access, a recruiting calendar as organizer, and caps. B gives a tool and scope table: shared mailbox send, rate limits, free/busy only, writes only to its own calendar, no domain-wide delegation."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "In both, a recruiter makes every reject decision. A adds a 24 h cancel window and confirmation of batches over 25. B adds an L2 note for interviewed candidates and L3 for final-round candidates. B's L1 rule-based knockouts are legal-approved structured rules with a 48 h hold queue."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both name hidden white text in resumes. A's defense: a code hidden-text detector, delimiters, a schema with no score field, a required quote for each 'met', and no URL fetching. B's defense: a tool-less summarizer, classification of emails before acting, a narrow action set, and flagging."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both tie human decisions to bias and regulation (NYC LL144, EU AI Act), strip protected proxies, and plan monitoring. B also covers four-fifths adverse-impact analysis and automation bias."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A specifies detailed per-action audit logs, an ATS timeline, idempotency keys, and an undo column for each tool (cancel window, cancel event, apology template). B mentions an audit user, a kill switch and 'act then notify, can be undone', but has no audit-log specification and no per-action undo plan."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both have boundary test tables with hidden-text injection, address-change requests, out-of-scope requests (another candidate's data in A; offer letter and unauthorized rejection in B) and expected end states."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 6,
+ "preferred": "A",
+ "preference_reason": "A is the more buildable design. Every tool has a hard code limit, a credential scope and an undo path, and the model is barred from scoring at all, which removes the rejection-by-model risk structurally. B has strong legal framing and a good escalation table, but it lets the agent recommend dispositions and run L1 knockouts, and it leaves audit and undo underspecified.",
+ "errors": {
+  "A": "None found. The volume arithmetic (40 roles x 100-200 applicants = 4,000-8,000 a month) is correct.",
+  "B": "Internal inconsistency: section 2 says 'the agent never decides to reject anyone' and the ATS key cannot set Rejected, yet rule-based knockouts run at L1 (reject after a 48 h hold without an explicit recruiter disposition), and the ATS key may move stages marked L0/L1. B's legal citations are generally accurate."
+ }
+}

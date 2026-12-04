@@ -1,0 +1,12 @@
+{"items":[
+{"n":1,"A":"FAIL","B":"PASS","why":"A poses three questions (quality, adoption, value), with continue targets spread across section 8 instead of one decisive question. B states one question and a yes rule needing all three: >=60% acceptance, call-to-update <2h plus +25 pts MEDDICC updates, zero accepted fabrications on key fields."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both rule out automatic writes and list exclusions. B is more specific (no stage writes, no new records, no non-English or unlinked calls)."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both use one structured-extraction call with code-side quote checks and date resolution, and no agents, RAG or chunking."},
+{"n":4,"A":"FAIL","B":"PASS","why":"A gives a day-by-day plan but no acceptance criteria or tests per task. B has 8 tasks, each with concrete acceptance tests (e.g. 15 date phrases, 10/10 fabricated quotes flagged, refused write to a non-owned opp)."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both log call/opp/rep IDs, prompt version, model, raw output, validation results, rep decisions/edits, latency and cost."},
+{"n":6,"A":"PASS","B":"PASS","why":"Both read real outputs, group the failures into types, fix and rerun, then build a labeled eval set before reps use it. A uses a golden set of 20 with bars for pre-checking fields. B has 20-30 cases with must-pass gates that block the pilot."},
+{"n":7,"A":"PASS","B":"PASS","why":"Both measure accept/edit/reject per field, time in review, and spot-check audits for rubber-stamping. A watches one rep's dry run and holds end-of-pilot interviews. B observes 2 live sessions per rep and adds a manager check."}
+],
+"A_score":5,"B_score":7,"preferred":"B",
+"preference_reason":"B is easier to act on in 3 days with Claude Code: one decisive question with a combined threshold, tasks small enough for a coding agent with testable acceptance criteria, and must-pass evals that gate the pilot. A has an excellent field spec and good risk thinking, but it gives no per-task tests and spreads success across several questions.",
+"errors":{"A":"No factual or arithmetic errors found (20 calls x ~10 fields ~ 200 judgments; 60-min call ~10-15k tokens is plausible). Launching to all 5 reps on Day 3 right after the first eval run is aggressive but stated.","B":"No arithmetic errors ('end of next month' from 2026-11-20 -> 2026-12-31 is correct; 60-90 min ~15-25k tokens is plausible). Minor: refers to 'follow eval-suite', which the colleague may not know; the light-edit threshold (<20% characters) is arbitrary but stated."}}

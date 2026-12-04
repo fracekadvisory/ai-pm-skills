@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both map the actual 11-13 steps of the SMS flow (identify, classify, symptom screen, POC/authorization check, slots, confirm, EHR write, limits, coverage, reminders, close/hand off)."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both score wrong-action and missed-action cost separately for each step, and both call the missed symptom the top risk."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A uses L0-L3 levels per request type with code-checked conditions. B assigns an autonomy level and a preferred error to each step, justified by cost and detectability."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both run a recall-tuned symptom detector on every message (including reminder replies and cancel reasons), send a fixed clinician-approved reply, route to a human and hold the scheduling part."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: name the appointment before acting, UNDO within 1 hour, atomic write and revert, staff console and digest. B: restate in a YES confirmation, CHANGE, staff daily change list with one-click undo, re-link of wrong matches."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: the bot discloses itself, scripted 'can't help with this by text' and 'on file, never covered' wording. B: an explicit 'what the product says it cannot do' list covering medical advice, cost/coverage and first visits."
+    },
+    {
+      "n": 7,
+      "A": "FAIL",
+      "B": "PASS",
+      "why": "A has reversal-rate and audit metrics but no signal for staff rubber-stamping. Its rollout uses a high approve-without-edit rate as the trigger to raise autonomy, which could reward over-trust. B gives explicit over-reliance metrics: flags cleared in under 10 s, time-to-action, review rate of the AI-changes list vs corrections found by other means."
+    }
+  ],
+  "A_score": 6,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both are high quality. A is deeper on operations (identity flows, staff console, controls, launch gates). B covers every requirement, including a concrete over-reliance signal and an explicit list of what the assistant cannot do. B also states the preferred error for each step more clearly, which makes the autonomy choices easier to defend.",
+  "errors": {
+    "A": "No factual errors. Dates in the example are consistent (Thu Dec 10, Fri Dec 11, Mon Dec 14, 2026). Using approve-without-edit >97% as the promotion gate is a judgment weakness, because a high approval rate could mean staff are rubber-stamping.",
+    "B": "No factual errors. Labeling the symptom-flag step 'Act and report' is slightly confusing for what is a pure routing action, but the behavior is described correctly."
+  }
+}

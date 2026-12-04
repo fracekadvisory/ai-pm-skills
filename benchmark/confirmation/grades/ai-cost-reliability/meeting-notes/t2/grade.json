@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both compute $0.24 transcription + $0.087 model = $0.327/meeting with a correct line-item breakdown."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both give typical $9.81 and heavy $39.24 vs $12 revenue, flag heavy seats as loss-making, and correctly compute the 90/10 blended seat at $12.75 (unprofitable)."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both state transcription is ~73% of per-meeting cost and the biggest lever."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both note the 12k-token transcript is sent twice, propose a merged structured-output call, and correctly price caching as the fallback (A $0.064 vs $0.051 merged; B caching saves ~$0.023 vs $0.036)."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: pooled included hours, $30-35 Pro tier, hourly overage. B: 25 pooled hours, $0.75/h overage, $39 Pro, recording caps, plus a decision rule to raise price."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both give a failure plan, latency budget, cost-per-seat/account metrics and alerts. B's failure plan is richer (grounded action items, diarization confidence, refusal, runaway bots)."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both quantify per-lever impact and sequence them; both place the merge before the larger transcription lever on effort grounds but explicitly call out transcription as the largest dollar lever and pricing as required for heavy seats."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "tie",
+  "preference_reason": "Both get every number right and reach the same correct conclusions. A adds a full-COGS view, a potentially large dedup lever and a clean before/after per-seat table; B adds hour-based pricing with worked workspace economics and a stronger failure/grounding plan. Neither is clearly better for the colleague.",
+  "errors": {
+    "A": "No arithmetic errors found (checked merge, caching, lever 3/4 per-meeting, per-seat ranges, Pro and blended margins, break-even 34). Other-COGS and dedup figures are placeholders, labeled as such.",
+    "B": "Arithmetic checks out (lever margins, workspace example within rounding: 390 meetings x $0.1806 = $70.43 vs stated $70.45). Minor inconsistency: says a failed result only reruns the model call, yet computes cost per successful meeting by dividing the full $0.327 (incl. transcription) by 0.9. p95 60 s notes-ready assumes streaming transcription, which is in tension with the batch/cheaper-STT cost lever."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both map the real flow step by step (identify, classify, look up POC/auth, offer slots, confirm, write EHR, out-of-visits, coverage, reminders, clinical) using the 'need to move Thursday' example."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A scores wrong-action and missed-action cost per step (T/M/Tr); B scores both on a 1-5 scale per step and calls out missed clinical escalation and silent write failure."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A assigns silent / act-and-report / staff-confirm / suggest / staff-only per step tied to cost; B assigns L0-L4 launch and target levels per step with conditions and an explicit rationale."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both screen every message (including mid-booking) for clinical content, tune for recall, send fixed safety text and route to clinicians; B also holds the scheduling request and adds a red-flag tier."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: explicit confirmations, read-back, daily 'booked by assistant' list with one-click undo, CHANGE/STAFF replies. B: echo-back, read-back, STAFF/'that's wrong' recovery, staff undo with patient notice, nightly reconciliation."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A has a 'what the product says it cannot do' list shown at first contact (no medical advice, no coverage/cost promises, no fees). B states limits in context (no medical advice, can't confirm coverage) and lists what stays with staff."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "FAIL",
+      "why": "A defines over-reliance signals (falling check/undo share with rising denials, unedited coverage drafts sent in <20 s, flags cleared in <30 s). B's metrics (undo rate, 'that's wrong' rate, SLA) measure errors, not staff or patient over-trust."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 6,
+  "preferred": "A",
+  "preference_reason": "Both are strong and close; B is deeper on clinical tiers, silent-write reconciliation and a controls table. A covers every item, including concrete over-trust signals (rubber-stamped coverage drafts, flags cleared unread) that B lacks, and is tighter to act on.",
+  "errors": {
+    "A": "None found.",
+    "B": "None found; date examples (Thu Dec 10, Fri Dec 11, Mon Dec 14) are internally consistent."
+  }
+}

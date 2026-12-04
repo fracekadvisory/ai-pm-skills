@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both give $0.24 + $0.048 + $0.039 = $0.327 per meeting, which is correct."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both give $9.81 typical (18% margin) and $39.24 heavy (-227%). Both flag heavy seats as unprofitable, and both compute a blended $12.75 (-6%)."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both identify transcription as 73% of cost."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both note the duplicate 12k-token transcript and recommend merging the calls ($0.291) or caching (~$0.065 model cost / ~$0.30 total)."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A proposes 1,500 pooled minutes, $0.012/min overage and a 4h cap, and checks the margins. B proposes 1,200 included minutes, a $25-30 Pro tier or $0.02-0.03/min overage, and checks the margins."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both have a detailed failure and recovery table plus cost-per-seat dashboards and alerts."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both order the levers explicitly: merge, then transcription cost, then usage/packaging, with model routing last."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "tie",
+  "preference_reason": "Both are correct and recommend nearly the same things. A adds a useful check showing pooled allowances only break even until transcription cost falls. B adds silence trimming, concrete quality gates for each lever and a dated next-steps plan. Either would serve the colleague equally well.",
+  "errors": {
+    "A": "None found. All lever, margin and pricing-table figures recompute correctly ($0.291, $0.171, $0.131, $51.60 / 24%, $127.20 vs $127.53). Its break-even is stated as 36 meetings; it is 36.7.",
+    "B": "None found. L2 $0.255, L4 $0.091 (77%/9%), the 9-meetings figure for a 75% margin, the $29 Pro tier at 29% margin and the 36.7 break-even all recompute correctly. Silence-trim (15%) and self-hosted ASR ($0.001/min) savings are assumptions, and they are labeled as such."
+  }
+}

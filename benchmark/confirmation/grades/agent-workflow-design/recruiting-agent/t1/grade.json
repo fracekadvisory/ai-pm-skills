@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A explains a mostly-fixed-workflow pattern with one narrow agent loop for free-text scheduling replies and rejects a general agent. B has an explicit per-part 'fixed workflow enough?' table."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: per-tool hard limits (recipient fixed to ATS email, 1 send/12 h, free/busy-only scope, coordinator calendar only, no stage change). B: templated send from a dedicated mailbox, free/busy only, writes only to a shared interview calendar, no domain-wide delegation."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both require a recorded recruiter reject decision before any rejection is sent, plus per-email review for post-interview rejections (B adds batch approval for pre-interview)."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: strips and flags hidden/zero-width text, delimits untrusted content, and the note schema has no field for a score. B: names white-on-white injection, flags it, and has no stage-change tool."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both refuse model scoring and ranking because of bias and legal exposure, remove demographic signals from summaries, test with name-swap pairs, and monitor adverse impact."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: append-only log and ATS activity feed with credentials and reasons, an undo column per tool, and a 24 h cancel window. B: everything logged to the ATS with 'sent by agent', a cooling-off window, cancellation of its own events, and pause/kill switches."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both list boundary tests that cover hidden-text injection and out-of-scope requests (external email address, salary/visa questions, adding an executive to the panel, other candidates' data, large rejection batches)."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "A",
+  "preference_reason": "Both are strong and cover every item. A is more rigorous on the parts that matter most: per-tool credentials, code-enforced limits, idempotency keys, an undo for each action, a block on rejecting final-stage or pending-offer candidates, and 'must' pass bars on the evals. B is clearer to read and adds a pause toggle, but its ATS read access is broader and its logging and undo are less specific.",
+  "errors": {
+    "A": "None found.",
+    "B": "None found. Its ATS read tool covers all applications rather than one at a time, which is a weaker least-privilege design than A's, but it is not a factual error."
+  }
+}

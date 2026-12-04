@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A states the learning question with numeric yes thresholds: 60% or more usable drafts with under 25% edits, zero violations in final text, 95% or more checker recall, and accuracy limits. B states a hypothesis, four questions and a metrics/target table."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both use a deterministic term scan plus a separate LLM reviewer and compliance-lead review from day 1. A reviews every pilot final. B uses a block/warn/allow lexicon, screens notes before generation, and re-checks the final text."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both use one generation call, no agent loop, and explicit out-of-scope lists. B adds a photo pass, a notes screen, regeneration and style options but stays a fixed pipeline."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both log inputs, prompt and model versions, raw outputs, flags, edits/diffs, overrides, latency and cost."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A has a dev set, 10 trap inputs, a 60-80 sentence labelled check set, and 25-30 eval cases with at least 10 fair-housing cases and must-pass gates before the pilot. B has 30-40 past listings and 15-20 adversarial cases, with eval v1 frozen on day 3 before agent sessions on day 4."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "In both, the tool never posts to the MLS, the agent copies the final text, and copy is blocked on prohibited or hard-fail flags."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A pilots with 8-10 agents on their recent and new listings, observes 4 or more live, and sets learning-note decision rules in advance. B runs day-4 sessions with real or recent listings, observes 3 or more, debriefs, and writes a day-5 readout with go/iterate/stop."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 7,
+ "preferred": "A",
+ "preference_reason": "Both cover the checklist, so the choice is narrow. A sets sharper, pre-registered signals and thresholds, has the compliance lead review every final and raw draft, and has a more realistic schedule (2-day pilot). B builds the review screen on the same day agents first use it, which is a schedule risk. B's notes-screen-before-generation and final-text re-check are good ideas that A only partly matches, through flags re-run on edit and notes_excluded.",
+ "errors": {
+  "A": "Minor inconsistency: 'auto-blocking' is listed as left out, but task 6 disables copy on prohibited flags. The text acknowledges this as the one exception. No arithmetic errors.",
+  "B": "No arithmetic errors. Some lexicon tiering is debatable ('desirable area' and 'good neighborhood' in block; 'den' and 'nursery' in warn), and the plan defers that to compliance. On schedule, the day-4 build of the review screen overlaps the agent sessions."
+ }
+}

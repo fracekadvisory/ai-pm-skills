@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both report 41% -> 63%, define success as click + no re-search within 2 min, state 50/50 A/B over 8 weeks, and flag the control-vs-baseline assumption."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A covers hybrid vs semantic-only, citations vs none, and the click-based metric with cost and what would change its mind; B gives an explicit decision/alternative/reasoning table (hybrid vs semantic, grounded answers vs free chatbot, results list vs answer-only, A/B vs before/after, behavioral vs survey metric). B is stronger."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Neither invents a failure; both leave a structured placeholder and tell the author it is the biggest gap. B offers candidate categories clearly labeled as prompts, not claims."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both state that thumbs-up is self-selected satisfaction, not accuracy. A leaves an offline-eval placeholder; B flags citation-faithfulness checking and proposes a labeled query set and faithfulness sampling."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both cover citations as a Legal requirement, results shown alongside the answer, feedback, and prompt for no-result behavior; B adds access-control as an interview question."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "No invented metrics in either. B's 54% relative lift is correct (22/41 = 53.7%). B does assert the gain was 'almost certainly' significant without sample sizes and adds narrative detail (users asking colleagues) not in the notes, but no fabricated numbers."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "FAIL",
+      "why": "A opens with an at-a-glance block including role, result and status. B's header has role/company/scope but no result; the headline number first appears in author-facing draft notes and then section 5, so a reader cannot get the result at a glance from the case study itself."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 6,
+  "preferred": "B",
+  "preference_reason": "B is more useful for AI PM interviews: an explicit alternatives table, a ready 90-second spoken version, a concrete eval plan (labeled query set, citation faithfulness), and a fuller list of likely interviewer questions, all without inventing results. A is tighter and has the better at-a-glance summary, but gives the author less to work with on trade-offs and evaluation.",
+  "errors": {
+    "A": "No arithmetic errors; 22-point gain is correct.",
+    "B": "No arithmetic errors (54% relative lift correct). Unsupported assertion that the 22-point gain was 'almost certainly' significant without sample sizes; some invented narrative in the problem section (users giving up and asking colleagues; answers from 'approved' content)."
+  }
+}

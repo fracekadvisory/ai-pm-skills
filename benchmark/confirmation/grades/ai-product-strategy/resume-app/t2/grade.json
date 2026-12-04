@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both state plainly that general assistants do the core feature in one prompt for free and it is not defensible as described."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A's table asks 'What survives better models? Nothing' and covers job platforms bundling; B runs explicit 'better model next year' and 'incumbent copy' stress tests."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both give niche, B2B2C institutional channel, and outcome-data loop with mechanisms (A: advisor dashboard, cohorts, contracts; B: coach review in tool, partners' placement tracking feeding labels)."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A notes outputs don't show whether they worked and only outcome data creates a learning loop (brief). B is explicit: edits/downloads only measure whether the user liked the text, not whether it got an interview."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both cover price, short paid lifetime, LTV vs CAC and trivial model cost; B adds per-application cost, usage caps and route A seat pricing."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A recommends testing one narrow niche (e.g. military transition) plus institutional buyers; B recommends channel-first (sell to career centers/outplacement) and says pick one."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: 6-week validation with concrete go/no-go bars; B: dated kill criteria (blind review vs free assistant, discovery-call/pilot counts, CAC test thresholds)."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 7,
+ "preferred": "B",
+ "preference_reason": "Both are honest and complete. B is slightly more useful: it runs the two stress tests explicitly, explains why the channel route also solves the outcome-label problem, and sets a decisive bar (beat a free assistant in blind review or there is no product) with dated kill criteria. A's concierge plan and go/no-go list are practical but its data-loop reasoning is thinner.",
+ "errors": {
+  "A": "LTV range '$25-75' does not match its own inputs ($15-30 x 1.5-3 months = ~$22-90); minor. CAC figures are flagged as assumptions.",
+  "B": "Claims 60%+ margin 'even at the heavy end' on $24/month, but at 150 applications x $0.08 = $12 plus fees the margin is under 50%; at the low end of cost it holds. LTV ~$40 ($24 x 0.85 x 2) is correct."
+ }
+}

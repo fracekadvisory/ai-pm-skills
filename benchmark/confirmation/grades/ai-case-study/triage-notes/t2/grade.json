@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both use only the given numbers with samples (300, 400, 250) and neither invents a first-response baseline. A's added confidence intervals are labeled as its own calculation and are correct."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both omit the unknown 'before' and present 3.1h only as a current-state figure."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both explicitly say the 6-point CSAT rise is company-wide and should be mentioned only as context, not claimed."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both leave the 'maybe 15%' cost reduction out and explain why."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both describe the billing+login failure with cause (single-label forced choice) and fix (multi-label + priority rules), and both flag the missing before/after slice metric."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both describe the 400-ticket eval set, 94% test accuracy and the 250-ticket production sample; both note held-out/grading-consistency assumptions."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A opens with a TL;DR and tables; B opens with a bulleted at-a-glance box and a results table."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 7,
+ "preferred": "A",
+ "preference_reason": "Both are accurate and disciplined about unsupported numbers. A is slightly more useful because it adds a correct statistical check on the before/after, a decisions table, and a ready-to-say 90-second interview version with likely follow-ups; B is more compact and better hedged on the non-controlled comparison but leaves more for the colleague to build.",
+ "errors": {
+  "A": "None found; CIs check (22%/n=300 -> ~17-27%, 7%/n=250 -> ~4-10%) and 68% relative reduction is correct. Its 'well outside sampling noise' slightly overstates certainty given different samples/graders, though it flags grading consistency as an assumption.",
+  "B": "None factual. 'Status: in production' and agent reassignment are assumptions (flagged). States the 94% is on the held-out test set as fact in the summary while listing it as an assumption later."
+ }
+}

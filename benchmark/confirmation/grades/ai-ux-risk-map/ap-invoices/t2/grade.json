@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"A breaks the process into 12 steps and B into 11, and each scores every step separately."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both make bank-detail changes human-only and permanent (A: L0; B: human only, detect only), with call-back to a number on file, a second approver and payment holds, regardless of model accuracy."},
+{"n":3,"A":"PASS","B":"PASS","why":"A scores wrong action and missed action separately for each step (e.g. false duplicate flag 1 vs missed duplicate 4). B has separate cost columns and a 'preferred error' section that says which error to favor at each step."},
+{"n":4,"A":"PASS","B":"PASS","why":"A uses reversibility and detectability as explicit modifiers and states that autonomy goes where errors are checkable and reversible before money moves. B sets coding/extraction to act-and-report and keeps payment release and vendor master human, on the grounds that those losses are unrecoverable."},
+{"n":5,"A":"PASS","B":"PASS","why":"A gives one-click reversal before release, an overpayment recovery workflow, reclass JEs, outage fallback, a kill switch and a full audit trail. B has a recovery column per step, items pulled from the run, one-click recode/reclassify, logged overrides, positive pay and an audit trail."},
+{"n":6,"A":"PASS","B":"PASS","why":"A has a threshold table (e.g. <0.5% field error, <2% recode, 100% seeded catch) and a staged rollout. B gives a stepwise path tied to clean samples, 98%+ audited mapping accuracy and recode parity with humans."},
+{"n":7,"A":"PASS","B":"PASS","why":"A requires an active choice, tracks per-reviewer acceptance rate and time, and seeds test cases into human queues. B sets specific over-reliance alerts (acceptance up with time under ~30s, correction rate near zero while samples still find errors, bank flags cleared without a call-back)."}
+],
+"A_score":7,"B_score":7,
+"preferred":"B",
+"preference_reason":"Both meet every rubric item and are close. B is slightly sharper on judgment: it explains why a confirm button would be rubber-stamped on exceptions, says the AI cannot catch a compromised real vendor mailbox, adds positive pay, and ends with open questions that change the design. A is stronger on numeric expansion thresholds and the kill switch, but contains a small internal inconsistency.",
+"errors":{"A":"The arithmetic checks out (2,400/4=600; 18%=~430; 82%=~1,970). Section 6.6 says '80%+ of invoices auto-processed', which conflicts with its own $10K cap, new-vendor and non-PO exclusions, and phased rollout.","B":"No factual or arithmetic errors found (18% of 2,400 = ~430)."}}

@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both report 41% to 63% search success, the metric defined as a click with no re-search within 2 minutes, from a 50/50 A/B test over 8 weeks. B's +54% relative is correct (22/41 = 53.7%)."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both explain hybrid vs semantic-only, citations, and the answer box, with alternatives. A adds costs and what would change the decision. B gives a decisions table that also covers the A/B design and the metric choice."},
+{"n":3,"A":"PASS","B":"FAIL","why":"A has a Before and after section with failure/cause/change/effect placeholders and tells the author it is the most important gap. B has no failure section and never asks the author for one. It offers only measurement risks and an 'if I did it again' lesson, so the story reads failure-free."},
+{"n":4,"A":"PASS","B":"PASS","why":"A notes the thumbs rate covers only voters and asks the author to add an offline eval if one existed. B states plainly that thumbs is not correctness and proposes a labeled eval set that separates retrieval from answer quality."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both cover the Legal citation requirement, grounding in retrieved documents, and source results kept visible."},
+{"n":6,"A":"PASS","B":"PASS","why":"Neither invents metrics. B's 'thousands of searches per arm' is labeled speculation to confirm, and its 54% is derived. B states unsupported rationale ('Eight weeks covers more than a full monthly business cycle and lets novelty effects fade') as the team's reasoning, but that is not a number."},
+{"n":7,"A":"PASS","B":"PASS","why":"A has an At a glance block. B has a TL;DR, a results table, and an interview version."}
+],
+"A_score":7,"B_score":6,
+"preferred":"A",
+"preference_reason":"For AI PM interviews, a failure-and-fix story is the piece interviewers probe most. A builds a slot for it and pushes the author to fill it, while B presents a failure-free story. B's interview prep and follow-up questions are valuable, but A is the more credible portfolio piece and adds no unsupported rationale.",
+"errors":{"A":"None found. It changes the role to 'Product lead' from 'PM' but flags this.","B":"Arithmetic is correct (22 points, about 54% relative). It attributes unstated rationale to the team (the 8-week duration reasoning) and uses an illustrative query example, which it labels as illustrative."}}

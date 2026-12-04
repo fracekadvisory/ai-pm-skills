@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both compute TPR 24/26=0.92 and TNR 8/14=0.57 correctly, with Wilson intervals (0.76-0.98, 0.33-0.79) that check out."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both conclude the judge misses ~43% of failures and should not gate releases yet."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both apply (0.78+0.571-1)/(0.923+0.571-1) = ~0.71 and say 78% is inflated; both cross-check with the 65% human pass rate."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both flag that 14 human fails is too few and show the wide TNR interval; A also runs a TNR sensitivity table, B a resampling range."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both say to read the 6 false passes and 2 false fails, write failure categories, split into narrow binary judges, and move hard facts to code checks. A explicitly adds written definitions and few-shot fail examples. B adds a second labeler and rubric clarification."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: few-shot/dev/test split, tune on dev, score test once. B: development set plus a held-out test set used only for measurement."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: interim gate of code checks plus claims-lead review of ~50 stratified cases. B: human review of 30-50 summaries with the judge used only for triage."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 7,
+ "preferred": "A",
+ "preference_reason": "Both are correct and cover every item. A is slightly more actionable: it turns the 71% into concrete counts for the 2,000 summaries, gives a per-category gate table with code checks in the interim gate, and its uncertainty range (about 50-80%) is coherent with the human cross-check. B's 'likely range 58-92%' is hard to square with a 65% human pass rate on the labeled set, and its interim gate leaves out the code checks it recommends elsewhere.",
+ "errors": {
+  "A": "No arithmetic errors (0.351/0.494=0.71; 2,000-summary breakdown and the sensitivity rows check out). The range of about 50-80% varies TNR only and ignores TPR uncertainty. It also refers to 'the skill's floor', wording meant for internal use that will confuse the colleague.",
+  "B": "Denominator shown as 0.495 instead of 0.494 (negligible). The resampled ranges (80%: 58-92%, 95%: 44-100%) can't be checked from the text, and the upper end looks high next to the 65% human pass rate."
+ }
+}

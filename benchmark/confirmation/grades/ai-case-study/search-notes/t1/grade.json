@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both report 41%->63%, the metric definition, the 50/50 split and the 8 weeks, and flag that it should be confirmed as control vs treatment. A adds the correct +22pt / ~54% relative lift."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both explain hybrid vs semantic-only, citations, and the success metric with alternatives. B gives options, cost and what would change the choice for each; A also covers A/B vs straight launch."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Neither invents a failure. A gives a failure-taxonomy table to fill in; B gives a before/after failure placeholder and stresses that it is needed."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both say thumbs are self-selected and not accuracy, and flag the missing offline eval. A proposes an offline eval and citation-faithfulness checks; B uses thumbs-down as the seed eval set and prepares the 'beyond thumbs' interview answer."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both cover mandatory citations as a Legal requirement, results staying visible, and the feedback loop."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Neither adds numbers beyond those in the notes or derived from them (54% relative lift, 22% thumbs-down). Unknowns are left as placeholders."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both have a header or at-a-glance block, a results table and a 60-second interview version."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "B labels what was observed and what was assumed more carefully (for example [observed]/[assumed] tags, and design reasons marked as standard practice to replace), sets out each trade-off as options, cost and what would change it, and lists the interview questions to prepare for. A is also good and gives the relative lift, but it states some unsupported narrative as fact.",
+  "errors": {
+    "A": "No numeric errors (22/41=54% relative is correct). It presents some unsourced narrative as fact: that the A/B result 'convinced stakeholders more than anecdotes', that the PM 'treated citations as a product principle', and that results stay visible under the answer. None of these are in the notes.",
+    "B": "No numeric errors (22% thumbs-down is derived correctly). The design rationale and the 'results stay visible' guardrail are inferred, but they are explicitly flagged for the author to confirm."
+  }
+}

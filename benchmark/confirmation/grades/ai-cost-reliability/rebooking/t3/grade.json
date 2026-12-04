@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both compute 50/4 = 12.5 rebookings/s as the API ceiling and identify the 7-step agent loop (re-planning on 429s) as the cost/latency multiplier."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: 8 model calls, 6 API calls, $0.50 per session with handoff. B: 10 model calls, retry caps, 60 s wall clock, spend cap at 3x normal, global storm budget."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: storm mode with token bucket at 45 req/s, priority queue, queue position + push notification. B: admission control, waiting room with wait estimate, notify-me queue, degradation levels."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: model calls retried once (idempotent), booking never blind-retried, idempotency key + status check on timeout. B: retries with jittered backoff only for retryable errors, idempotency key per passenger/segment/option, one active hold."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: fixed workflow, templated explanations, secondary provider, human handoff, airline app link. B: degradation levels 1-4 with template-only path, secondary provider, airline link/phone, handoff."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both define dashboards and alerts on p95 latency, error rate, cost per successful rebooking, calls per session, 429 rate and cache hit rate."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both propose per-flight precompute, shared availability cache, and a deterministic workflow replacing the agent for common cases (B adds request coalescing)."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both cover every checklist item with sound capacity math. B is more careful about what is unknown (it decomposes the 9x bill as sessions x cost-per-session from traces rather than asserting a conclusion), adds a diagnosis step, explicit degradation levels, request coalescing, a pre-booking live recheck and a decisions list. A's concrete unit-cost table is useful but rests on assumed tokens/prices, and its reasoning about the 9x bill overreaches.",
+  "errors": {
+    "A": "A's arithmetic checks out ($0.140/session, $0.147/success, 39% caching saving, 50/2.1 = 24, 50/1.6 = 31, -72%). Reasoning error: it states that a 9x bill on 20x traffic means 20x was only a peak rate because 'otherwise the bill would be at least 20x'; that does not follow, since rate-limited, rejected or early-errored sessions would cost less and not all 20x demand was necessarily served.",
+    "B": "No arithmetic errors found (45/4 = 11.25 = 40,500/h; 22.5 = 81,000/h; 45/0.8 = 56 = 202,500/h; 45/0.2 = 225 = 810,000/h; N <= 0.5625/s = ~2,000/h; 20 x 0.4 = 8x). Minor: the 7 -> 2.5 calls change is 64% fewer calls, rounded to about 60%."
+  }
+}

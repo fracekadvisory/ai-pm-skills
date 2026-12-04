@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both compute TPR 24/26=0.92 and TNR 8/14=0.57 correctly, with correct Wilson-style intervals."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both conclude the judge is too lenient (misses 43% of failures) to gate on its own."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both apply (0.78+0.571-1)/(0.923+0.571-1)=0.71 correctly and explain why 78% is inflated."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both flag 14 fails as too small (TNR interval ~33-79%); B also targets >=30-50 fails, A >=100."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both: read disagreements, split into narrow binary checks with written definitions, give source file / fail examples, move deterministic checks to code."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: 40/60 dev/held-out split, never tune on test. B: few-shot / dev / held-out test scored once."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: judge as warning light plus blind human review of a fixed sample. B: code checks at 100% on must-pass fields plus claims-lead review of ~30 per release; judge as signal only."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both are correct and cover every item. B gives a sharper interim gate (deterministic code checks on amounts/dates/IDs plus a fixed claims-lead review) and a clear acceptance bar (TPR and TNR >=0.9 on held-out with >=30 fails), and its sensitivity range (45-80% from varying TNR) checks out. A is equally sound and adds kappa and per-check thresholds; the gap between them is small.",
+  "errors": {
+    "A": "No arithmetic errors found (kappa 0.53, correction 0.71, labeled-set rates all check). The Bayesian-bootstrap interval (95% about 44-100%) cannot be verified from the information given but is plausible.",
+    "B": "No arithmetic errors found (0.351/0.494=0.71; TNR 0.33->~0.43-0.45, TNR 0.79->0.80; 1,420 of 2,000; 30-50 fails needs ~100-170 at ~29% fail rate; 45/50 Wilson lower bound ~0.79). It cites a scripts/judge_agreement.py that the colleague doesn't have, which is a small credibility oddity."
+  }
+}

@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"A puts diagnosis first (cost per successful task by feature/model, token breakdown, usage concentration, margin by account). B sizes the gap, breaks cost into users x requests x tokens x price, and checks cost per accepted suggestion and concentration."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both say the cheaper model risks quality and gate routing on evals with real tasks. B adds a follow-up on falling accept rate and per-type eval sets."},
+{"n":3,"A":"PASS","B":"PASS","why":"A: routing, caching, trimming context, output caps, cutting speculative calls, provider discounts, usage tiers, fair-use limits. B: fixing waste, caching, routing, trimming context, fair-use limits, usage tier or credits."},
+{"n":4,"A":"PASS","B":"PASS","why":"A scores six dimensions with reasons (overall 1.5/5). B scores five dimensions, all 1, with reasons. B's flat 1s are a little harsh but each is justified."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both give a full 2-minute model answer. B also gives a reusable framework and a slot for the candidate's own example."},
+{"n":6,"A":"PASS","B":"PASS","why":"A: diagnose before acting, plus five realistic follow-ups with answer hints. B: do the sizing math first, a stronger rewrite of one sentence, a vague-to-specific table, and three follow-ups with worked answers."},
+{"n":7,"A":"PASS","B":"PASS","why":"Both are direct and specific. A notes what worked; B gives line-by-line rewrites."}
+],
+"A_score":7,"B_score":7,
+"preferred":"B",
+"preference_reason":"Both meet every checklist item. B turns the question's two numbers into a concrete sizing (AI cost 9% to 27% of revenue, cut to 14 to reach 65%; a flat price rise would need about 37%), which is a sharper and more reusable coaching point. It also gives line-by-line rewrites of the vague parts and leaves a slot for the candidate's own example instead of inventing one. A is strong and correct but less pointed about using the numbers given.",
+"errors":{"A":"None found. The illustrative math (100 revenue, 30 cost, 9 inference tripled to 27, total 48, 52% margin) checks out.","B":"Main math checks out: 30+2x=48 gives x=9; 65% target leaves 14 for AI; 48/137 is about 35%, so a 37% price rise; 27x0.8x0.7 is about 15; the follow-up with revenue 120 gives 57.6 cost, 32.4 AI, 27%. One minor slip: in the opening follow-up (cost per request -60%, accept rate 40% to 31%), cost per accepted suggestion roughly halves (0.4/0.31 vs 1/0.4), so 'may barely improve' does not follow from those numbers unless extra regenerations are counted on top."}}

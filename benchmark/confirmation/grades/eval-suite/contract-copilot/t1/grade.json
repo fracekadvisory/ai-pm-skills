@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A Step 1 reads 100-150 traces with a lawyer and the PM, notes the first failure, groups notes into a taxonomy, and diagnoses each failure by pipeline stage. B uses open and axial coding on 60-100 traces until saturation, with counts, and fixes before writing tests."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A's 'Why the current metric fails' table covers blindness to misses, no playbook, no fact check, no validation, and the rising score as a sign of tuning to the judge. It replaces the score with per-category metrics and binary judges. B explains how the average mixes severities, sets per-category pass bars with no average, and uses binary judges."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A requires comparing the judge with lawyer labels on about 100 examples and reporting the catch rate and pass rate separately (TPR/TNR in substance), with re-checks on any change. B is more rigorous: a dev/test split, at least 20-30 fails, TPR and TNR of 0.9 or more, and measuring the old 1-10 judge against lawyer labels."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both use code for clause matching, governing-law and other key-field normalized matching, and span existence checks."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A gates critical recall at 95% or more, with no regression and 100% on known uncapped indemnity cases as named regression tests. B requires 100% high-severity recall on the regression set as a must-pass row, across 3 trials."
+  },
+  {
+   "n": 6,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A has a dev/held-out split and named regression tests wired into 'the release process', but no separate hard or capability suite and no CI. B explicitly separates a CI regression suite from a non-blocking capability suite."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A has a weekly random lawyer audit of 10 contracts, in-product feedback, and failures feeding the gold set. B samples 30 reviews a week with open coding, adds feedback buttons, and gives a rule for refreshing the gold set."
+  }
+ ],
+ "A_score": 6,
+ "B_score": 7,
+ "preferred": "B",
+ "preference_reason": "Both are strong and agree on clause-level gold labels and code checks. B goes further where it matters: explicit judge validation thresholds (TPR/TNR), measuring the old 1-10 judge against lawyers to prove it fails, separate regression (CI) and capability suites, multi-trial runs for non-determinism, case-file examples and a ship/fix/rollback rule. A's sample-size reasoning for recall gates is a useful addition.",
+ "errors": {
+  "A": "None material. The claim that 30/30 caught gives a 95% lower bound of about 90% checks out (one-sided exact 0.05^(1/30) = 0.905; rule of three 1-3/30 = 0.90).",
+  "B": "None material. The case mix sums correctly (60+30+25+15+10+10 = 150). A 100% bar on governing law, cap and parties is aggressive, but it is labeled a proposal."
+ }
+}

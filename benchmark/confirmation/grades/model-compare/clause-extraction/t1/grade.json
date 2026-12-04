@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both centre the decision on liability-cap errors around the $1M review threshold, noting A's per-incident error causes missed reviews, rather than average accuracy."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both convert all-3-runs figures to contract counts (18/23/24 of 30) and use them to show B vs C is a one-contract gap; both use run disagreement as a signal."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both state overnight processing makes latency irrelevant; A computes batch-discounted costs and notes batch window risk, B mentions batch APIs and a sequential-compute check."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both give $36 / $164 / $760 per month, which is correct (0.9/4.1/19 x 40)."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: second targeted cap pass or double run (~$328/mo) with disagreement to legal, C only for flagged contracts. B: B primary plus C cross-check on cap (~$924/mo) with disagreement/near-threshold to review; both state the cost vs missed-review trade-off."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A has an explicit 'what would change it' list and data requests; B specifies a 150-200 contract stratified eval, combinations to test, and says make C primary if it beats B on cap."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: regression set with routing recall must-pass, production monitoring, shadow mode, re-run triggers. B: regression gate before any prompt/schema/model change plus monthly audit of unflagged contracts."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 7,
+ "preferred": "A",
+ "preference_reason": "Both are strong and hit every item. A is more statistically careful (treats even A vs B as within noise and makes the case on where errors land), gives a cheaper safety net than defaulting to a B+C ensemble, and adds concrete rollout, re-run triggers and data requests. B's near-threshold band and cross-model check are good ideas, but its claim that A is 'clearly worse' at n=30 contradicts its own overlapping intervals.",
+ "errors": {
+  "A": "No material errors; arithmetic checked ($128, $64, $596, $328, 4.6x, ~56k tokens/min, rule of three ~300). The +/-18 point margin is a rough approximation.",
+  "B": "Says A's consistency gap (18 vs 23-24 of 30) is 'large enough to matter even at n=30' while its own 95% intervals (~42-75% vs ~59-88%) overlap substantially. Other arithmetic correct (wrong-field counts, Wilson intervals, ~105 h compute, B+C under $1,000)."
+ }
+}

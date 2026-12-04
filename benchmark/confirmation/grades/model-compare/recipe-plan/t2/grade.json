@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A samples ~2,000 logged requests and stratifies them, with hidden-allergen, stacked, pantry-contains-allergen, ambiguous and adversarial slices. B starts with error analysis on ~200 real requests and builds slices from real traffic plus single, multiple, hidden-allergen and conflicting/impossible cases."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both make zero allergy violations a hard gate, separate from quality, and report raw vs post-checker rates."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both run 3 trials per input. A defines consistency as passing all 3 trials and says 2 of 3 counts as a fail. B measures variance across the 3 runs."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A uses code checks plus a judge validated on ~150 hand labels, with TPR/TNR >=0.85 per criterion. B uses pairwise blind judging validated on 150-200 human labels, requires >=95% recall for allergy judges, and adds human tester pairs."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both give cost formulas from measured tokens, include retries and fallbacks, and consider caching and routing. A gives cost per 1,000 and a monthly cost. B gives effective cost per recipe and sizes the savings in step 0. Neither has actual numbers because none were provided."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both set the decision rule before results, with explicit thresholds. A: 5-point quality, 98% schema, 40% savings. B: gates, then the cheapest eligible setup with a tie-break."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A keeps prompt, temperature and max tokens fixed and tests tuned prompts as labeled variants. B runs round 1 with the same prompt and round 2 with prompts tuned only on the dev split, with a holdout and fixed temperature."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "A",
+  "preference_reason": "Both are strong and pass every item. A gets the statistics right: it notes that repeated trials are not independent cases and correctly bounds 0/300 at about 1%, which matters for an allergy safety claim. B adds valuable steps (baseline error analysis, sizing the savings, owners), but it overstates the allergy safety bound.",
+  "errors": {
+    "A": "No arithmetic errors (7,200 runs, 1/sqrt(300) ~ \u00b16 pts, 3/300 = 1%, 1,200 x cost per 1k all check out). Minor issues: the 5-point non-inferiority test against a \u00b16-point margin for a single proportion understates the margin on a difference, which would be about \u00b18. It also cites a scripts/compare.py the colleague may not have. The latency and volume figures are assumptions, and they are labeled as such.",
+    "B": "Statistical error: it claims zero violations in 750 generations (250 inputs x 3 runs) bounds the violation rate at ~0.4%. The runs are not independent, so the bound comes from 250 inputs, 3/250 ~ 1.2%. This overstates allergy safety confidence by about 3x. 'Win+tie >= 45%' is a loosely justified non-inferiority threshold."
+  }
+}

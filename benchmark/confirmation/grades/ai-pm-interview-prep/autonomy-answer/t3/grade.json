@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"A scores six dimensions (structure, risk judgment, AI depth, metrics, evidence, fintech context) plus an overall 2/5, with a reason for each. B scores five dimensions with specific reasons."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both name the missing risk analysis as the core gap. A covers cost of a wrong action, reversibility, fraud, policy breach, separation of duties and missed actions. B scores trade-offs 1/5 for naming no risk and covers money movement, false claims under the employee's attestation, policy breach and liability."},
+{"n":3,"A":"PASS","B":"PASS","why":"A says NPS and adoption can rise while the agent approves out-of-policy spend, and proposes correct-action rate, override/undo rate and out-of-policy spend that gets through. B names guardrail metrics (approver rejection rate, policy-violation rate on agent-prepared vs manual lines) and notes that rising adoption could mean users stopped checking."},
+{"n":4,"A":"FAIL","B":"PASS","why":"A criticizes the threshold only for being a single axis, and never challenges that 'some amount' is unspecified or says where a real number should come from. B calls 'some amount' arbitrary and says to set it from the customer's own policy limits (receipt threshold, per-diem, pre-approval limit) and by action type."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both give one most-important improvement (a per-action map by cost and reversibility) and a full model answer. B also rewrites the candidate's weakest sentence."},
+{"n":6,"A":"PASS","B":"PASS","why":"A lists four realistic follow-ups. B asks a sharp scenario follow-up (the $40 cost-center error vs the personal Uber, and who is liable) and gives three more with answer sketches."},
+{"n":7,"A":"PASS","B":"PASS","why":"A uses a placeholder for the story, gives a situation/decision/evidence/result template and says to use only numbers the candidate can defend. B uses a placeholder, a coaching note to use only real work and not stretch the engagement story, and asks for more of the candidate's projects."}
+],
+"A_score":6,"B_score":7,
+"preferred":"B",
+"preference_reason":"Both find the same core gap and give strong per-action tiered model answers. B is more useful for coaching: it takes apart each vague phrase, including 'some amount', and replaces it with a specific version. It also models a live follow-up and adds a correct sizing example that makes the autonomy decision concrete. A is tighter and easier to absorb, but it doesn't push the candidate to name a real threshold.",
+"errors":{"A":"None found.","B":"None found: 2,000 people x 8 lines = 16,000 lines, and 3% error = 480, both correct. The IRS $75 receipt threshold is accurately described."}}

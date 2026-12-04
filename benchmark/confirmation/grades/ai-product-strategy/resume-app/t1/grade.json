@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both state plainly that the core feature is a prompt any general assistant already does for free."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A's table explicitly asks what survives better base models and funded copycats; B runs explicit 'better model next year' and 'incumbent copy' stress tests per route."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both rank routes (niche community, institutional B2B2C, outcome data loop, verified fact base) with mechanisms; B adds counselor-review workflow and integration as the switching cost, with advantage metrics."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A says resumes and job posts are not proprietary and only outcome data (interviews/offers) is valuable, with noise caveats. B specifies labeled feedback (counselor edits, seeker edits, application outcomes), separates fast vs slow signals, and says to claim advantage only once outcome data shows measurable lift."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A gives model cost, price, lifetime and CAC ranges showing CAC >= LTV. B gives token-based cost per package, typical vs heavy-user margins with a cap fix, LTV vs CAC, and institutional pricing; B's arithmetic checks out."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A recommends one user group or institution type via paths 1/2 with a concierge-service start. B recommends institutional distribution with a niche wedge and specifies the first product."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both give stop criteria. A: blind test vs chatbot, <5% pay, no pilot, paid-only growth after 8 weeks. B: dated, numeric kill criteria (buyer interest, CAC > $60, month-2 retention < 40%, no interview-rate lift, fabricated-claim stop)."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both are honest and pass every item. B is more decision-ready: dated, quantified kill criteria, explicit per-route stress tests, worked unit economics including the heavy-user margin trap, and a specific first product. A is clearer and shorter and its blind test against a well-prompted chatbot is a strong idea, but its economics and kill criteria are rougher.",
+  "errors": {
+    "A": "Minor: lifetime revenue stated as $40-$80, but $20-$30/month x 2-3 months gives $40-$90.",
+    "B": "Arithmetic checks out (6,000 in x $3/M + 3,000 out x $15/M = $0.063; 30 x $0.15 = $4.50 -> 77% margin; 300 x $0.15 -> about -92%; institutional 86.7% and 54.7%). Minor: $0.15 per package with two revisions is slightly low if revisions cost as much as a draft (3 x $0.063 = $0.19); fine only if revisions are smaller."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both compute the 50 req/s / 4 calls = 12.5 rebookings/s ceiling and identify the 7-step agent loop as the cost/latency driver."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: 10 steps and $0.50 model spend per session plus a global daily spend cap. B: 10 steps and 45 s on the agent, per-call timeouts, output-token and per-session limits."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both propose a priority token bucket, admission control and queue-and-notify with visible position/estimated wait instead of a spinner; B adds a 0-3 degradation ladder."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both use Retry-After, exponential backoff with jitter, retry budgets/caps, circuit breakers and idempotency keys on every hold/book write with status reconciliation before retry."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: fixed storm-mode workflow, rules-based ranking without the model, second provider, airline self-service link, human handoff. B: fixed workflow, outage level with airline deep-link/callback queue, failover provider, human handoff."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both define dashboards and alert thresholds covering p95 latency, session error rate, 429 rate and cost per successful rebooking."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both cache/coalesce availability reads, precompute options per disrupted flight, and replace the agent loop with a fixed 1-2 call workflow for the common case."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both meet every item. B's arithmetic is consistent throughout and it adds a clear degradation ladder, proactive one-tap rebooking from the disruption feed, and framing that failed sessions turn into costly call-center contacts. A has a couple of internal inconsistencies in its cost model.",
+  "errors": {
+    "A": "States prompt caching alone cuts model cost about 59%, but its own table goes from $0.148 to $0.068 (about 54%; 59% only if cache-write cost is excluded). Its storm scenario ($0.336 x 40k = $13,431) against a normal day of 2,000 x $0.148 = ~$296 implies a ~45x bill, inconsistent with the observed 9x it is trying to explain.",
+    "B": "Minor: 'healthy p95 about 30 s' is below the sum of its own upper estimates (28 s + 8 s = 36 s). Otherwise the capacity, cost and latency-budget arithmetic checks out."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both make liability-cap correctness (and the direction of A's per-incident error causing missed legal reviews) the deciding factor, not average accuracy."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both use the all-3-runs numbers: B vs C differs by about one contract (noise), A vs B/C gap is larger but not certain on n=30."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A says overnight processing makes latency irrelevant and adds batch pricing (~50% off). B says latency affects only throughput and sizes workers for an 8-hour window."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both give $36 / $164 / $760 per month (and $432 / $1,968 / $9,120 per year)."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: split cap fields, cap-only second check, and a possible A-plus-B-recheck route, judged not worth it at current volume. B: second independent cap extraction (B+C ~$924/mo or B+B ~$330/mo) with disagreement routed to legal, plus schema split."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both specify a larger, hard-case-oversampled eval (150 / 200-300 contracts), threshold-miss/recall metric, and what results would change the choice."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: quote verification, regression set, weekly audit, re-run triggers. B: shadow run, spot-checks of non-routed contracts, re-run eval on any model/prompt change, drift monitoring of routed share."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both are correct and well reasoned. B gives a decision rule agreed with legal in advance (recall gate, JSON gate, per-field floor, then false positives, consistency, cost) that directly answers 'how should we decide', plus normalization and drift monitoring; A is slightly more concise and adds batch pricing.",
+  "errors": {
+    "A": "None found; cost, margin-of-error (1/sqrt(n)), 1,900 x 9.5 s ~ 5 h and rule-of-three figures check out.",
+    "B": "None material; 'C runs 2.5-3x slower' is slightly low for p95 (21/6.5 = 3.2x). Worker counts, CI (~63-91%), 400 JSON failures/month and dual-extraction costs check out."
+  }
+}

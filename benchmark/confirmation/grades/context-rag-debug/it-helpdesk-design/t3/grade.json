@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A gives a per-turn layer table and source table with roles and reasons; B explicitly separates system prompt, examples, retrieved, pre-fetched per request, and tools with rationale."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both dedupe to canonical articles, triage stale content with owners, add last_verified/status/OS/audience metadata and filter on it; B notes age alone isn't wrongness."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both refuse to index raw tickets: filter, PII-scrub, cluster into summarized patterns, recency weight, rank below KB; B also drops security tickets and recasts admin-only fixes as hand-offs."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A budgets ~6-7k tokens with top 4 chunks, max 2 per article; B budgets ~7,900 with top 4 KB and top 3 tickets plus compaction. Sums check."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both have a small read-only set scoped to the session user with no user-ID parameter, one create_ticket write, and no MFA/unlock capability or Okta scope, plus a handoff flow."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: 300-question retrieval set with recall@4/MRR by system, release gates, failure-layer taxonomy; B: labeled set with recall@5/hit rate/MRR before vs after cleanup, per-category runs, separate answer grading."
+  },
+  {
+   "n": 7,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A escalates on failed steps, hardware, MFA etc., but never tells the model to say it doesn't know or escalate when sources don't cover the issue, and allows falling back to general knowledge. B states 'If the sources do not cover the issue, say so and offer a ticket' and lists 'no source covering the issue' as an escalation trigger."
+  }
+ ],
+ "A_score": 6,
+ "B_score": 7,
+ "preferred": "B",
+ "preference_reason": "Both designs are strong and close. B is preferred because it explicitly handles the no-coverage case, adds an incident/outage feed that short-circuits diagnosis, and measures retrieval before vs after cleanup with seeded failure cases; A has a useful rollout plan and scenario walkthroughs but is weaker on what the bot does when sources run out.",
+ "errors": {
+  "A": "No arithmetic errors (layers sum to ~6,150 tokens, consistent with 'about 6-7k'). The 900 -> 500-650 post-dedupe estimate and 1,500-3,000 monthly contacts are guesses, labeled as expectations/assumptions.",
+  "B": "No arithmetic errors (budget sums to 7,900). References a 'scripts/retrieval_metrics.py' script that is not part of the task context."
+ }
+}

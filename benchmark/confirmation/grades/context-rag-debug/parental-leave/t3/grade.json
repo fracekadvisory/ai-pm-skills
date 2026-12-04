@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both say the correct policy was retrieved at rank 2 and the root cause is the stale, never-archived 2025 overview, with the prompt's missing precedence rule as a contributing factor. A labels the stale content a 'coverage' failure, which is an odd label, but the diagnosis is right."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both recommend archiving or de-indexing the old document, adding status/effective_date/superseded_by metadata, a hard status filter, and a publishing rule. Both treat prompt edits as secondary."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both classify 401k as retrieval (with a coverage check first), salary as escalation/authorization, and location loss as context/history management."},
+{"n":4,"A":"PASS","B":"PASS","why":"A gives a baseline recall@5/hit rate/MRR on the one case (MRR 0.50 for rank 2 is correct), plans a 40-200 question labeled set with gold docs, and scores faithfulness and correctness separately. B proposes 100-200 labeled questions with recall@5 and MRR tracked separately from answer quality."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both explicitly identify the unpaid FMLA 12-week chunk as a different benefit that acted as false corroboration. Both add prompt rules and examples to tell the two apart."},
+{"n":6,"A":"PASS","B":"PASS","why":"A defines named eval cases for each of the four fixes, including must_not_include on the old figure and a 100% release gate on refusals. B has an eval table that covers each failure (superseded-doc hygiene, refusal, jurisdiction at turn 10+, recall@5), a seeded superseded test document, and release gating, though the cases are less specific per fix."},
+{"n":7,"A":"PASS","B":"PASS","why":"Both say a prompt instruction is not access control. Both call for removing compensation records from the index, permission-aware retrieval by role, and a server-side HRIS tool limited to the requester's own record. Both treat the salary answer as a possible privacy incident."}
+],
+"A_score":7,"B_score":7,
+"preferred":"B",
+"preference_reason":"Both are strong and meet the full checklist. B wins narrowly because it adds steps the HR team will need: find and correct employees who were told 12 weeks since January, add a ranking authority boost, and a dated owner-by-week sequence. A's eval cases are more concrete for each fix, which nearly evens it out.",
+"errors":{"A":"No arithmetic errors (MRR 0.50 for a rank-2 hit is correct). Calling the stale document a 'coverage' failure is a loose use of the term.","B":"No arithmetic errors. It says the bot 'answered with confidence and no citation' and that chunks 'most likely' lacked titles. Neither is shown in the log, but B frames both as inferences."}}

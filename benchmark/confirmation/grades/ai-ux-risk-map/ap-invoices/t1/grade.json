@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A maps 13 steps and scores each; B maps 11 steps, each with its own cost, autonomy and recovery."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both give the AI no write access to the vendor master, enforced through permissions, and make bank changes human-only with call-back and dual control, whatever the model's accuracy."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A scores wrong-action vs missed-action separately for every step (e.g. flags a legit invoice as a duplicate vs misses a duplicate). B has separate columns plus an explicit 'preferred error' section (false alarms over misses for bank details, duplicates and matching)."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both tie autonomy to cost and recoverability: coding and matching get autonomy, payment release and vendor master changes stay human-only."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: reopen before the payment run, an overpayment recovery workflow, full decision logging, a kill switch and a monthly duplicate audit. B: a recovery column per step, holds, an audit log of AI actions and overrides, and fraud-flag clearing that needs evidence."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: move to L2 when approve-without-edit is 98%+ over 200+ invoices, per vendor. B: expand when the auto-processed error rate is no higher than the human rate for 4 consecutive weeks, with vendor-history conditions."
+  },
+  {
+   "n": 7,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A has no explicit monitoring for staff rubber-stamping. It even uses approve-without-edit rate as the signal to expand autonomy, which rubber-stamping would inflate. B has a dedicated over-reliance section: time-to-clear per clerk, flags cleared without call-back evidence, and an alert when acceptance rises while review time falls."
+  }
+ ],
+ "A_score": 6,
+ "B_score": 7,
+ "preferred": "B",
+ "preference_reason": "Both are strong. A has a richer fraud-signal list and a workload model. B covers every item, states which error to prefer at each step, and handles the human-factors risk A misses: it watches for clerks waving through flags and requires a different person to clear fraud holds. B is also tighter and easier for an AP lead to act on.",
+ "errors": {
+  "A": "The workload table double counts: ~1,800-1,900 clean auto-matches plus ~430 exceptions plus ~360 non-PO invoices is more than 2,400 a month, and it conflicts with its own assumption that ~85% of invoices have a PO. 2,400/4 people = ~30 per person per day is correct.",
+  "B": "None found (2,400/22 = ~110 a day, 18% = ~430 a month = ~20 a day, ~82% clean all check out)."
+ }
+}

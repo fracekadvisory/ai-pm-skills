@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both say the core feature is one prompt in a free general assistant and not defensible as described."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A states better base models improve the free alternatives and incumbents are adding the feature (plus a kill criterion on a job board shipping it); B runs explicit 'better model next year' and 'incumbent copy' tests and says what users would still need."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: outcome loop, B2B2C, vertical, career record, each with mechanism and needs; B: niche, workflow extension/tracker, institutional channel, with mechanisms and outcome-data pipeline."
+  },
+  {
+   "n": 4,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A says the app never sees outcomes and an outcome loop is the moat, but never separates outcome-linked data from data merely collected. B states the only data worth having is outcomes tied to the version sent, explains confounding, and says no data moat should be claimed until lift is measured."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: LTV ~$42 vs $20-60 CAC, model cost, institutional pricing and margin. B: detailed per-application cost, margin table showing the need for a cap, LTV ~$47 vs required CAC."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A recommends one vertical sold through an institutional buyer (B+C); B recommends a high-stakes niche (e.g. federal, clinical) with workflow features for retention."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A gives a 6-8 week plan and kill criteria (callback lift, paid pilots, unsupported-claim rate). B gives dated kill criteria with numeric bars (blind preference, second-use retention, CAC, pilots)."
+  }
+ ],
+ "A_score": 6,
+ "B_score": 7,
+ "preferred": "B",
+ "preference_reason": "B is more rigorous where it matters: explicit stress tests, a clear account of which data could become a moat and when it can be claimed, and a cost table that correctly shows uncapped heavy users go margin-negative. A is honest and its institutional-vertical recommendation is practical, but it is thinner on the data question and its economics are rougher.",
+ "errors": {
+  "A": "No arithmetic errors found (LTV $25 x 2 x 0.85 = ~$42.5). The 'free chatbot gets about 80% of the way' figure is presented as fact but is an unsupported estimate.",
+  "B": "Arithmetic in the cost/margin table checks out (~$0.063/pass, $3.60/$10.80/$36, ~79%/~49%/~-56%, ~$47 LTV). Minor inconsistency: says paid CAC must be under ~$20-25 to work, but the kill criterion only triggers above $40; also says 'pick one path' while recommending Path A plus Path B features."
+ }
+}

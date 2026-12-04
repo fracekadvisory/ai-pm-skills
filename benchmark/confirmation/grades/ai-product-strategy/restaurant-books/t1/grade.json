@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both ground the pain (late P&L, thin margins, $300-800/mo bookkeeper) as labeled assumptions; B tags every claim [O]/[R]/[A]."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both split deterministic deposit matching/P&L arithmetic from LLM work on long-tail descriptors, invoice splits and commentary."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both name POS ground truth, a cross-restaurant vendor map with a compounding mechanism, and workflow position; B adds a cohort first-month-accuracy metric to prove the mechanism."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: categorization commoditizes with better models; Toast/Square copy; QuickBooks improving. B: explicit better-model test and Intuit/POS-competitor scenarios with a response (sync into the accountant's ledger, guard public integrations)."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both give a clear v1 in/out list."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: $199 price with model, aggregator, review and support costs. B: two tiers with typical/heavy cost table and margins per tier."
+    },
+    {
+      "n": 7,
+      "A": "FAIL",
+      "B": "PASS",
+      "why": "A's go/stop criteria are measurable but only loosely timed ('after two quarters', 'after 12 months') with no calendar decision date. B names a Jan-Mar 2027 pilot and a May 15, 2027 decision with specific thresholds."
+    }
+  ],
+  "A_score": 6,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "B is more decision-ready: evidence labeled throughout, a worked cost model by tier and usage, a sharper Intuit response, and dated kill criteria tied to the pilot. A is solid and honest about the moat but less specific on timing and slightly off on its margin range.",
+  "errors": {
+    "A": "Stated gross margin '~45-80%' does not follow from its own table: at $199 with costs $39-$93 the range is ~53-80%. ARR figures ($2.9M at 1,200; $7.6M at 3,200) are correct.",
+    "B": "Kill criterion 'review above 3 hours per close -> reviewed tier is unprofitable at $349' is wrong by its own numbers: 3 h at $40 = $120 plus $24 other costs leaves ~59% margin; break-even is ~8 hours. Margin table and $1M ARR (400 x $200 x 12) are correct."
+  }
+}
