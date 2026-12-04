@@ -1,0 +1,5 @@
+{
+  "name": "ai-pm-skills",
+  "owner": { "name": "Jay Fracek" },
+  "plugins": [ { "name": "ai-pm-skills", "source": "./", "description": "Skills for building AI products." } ]
+}

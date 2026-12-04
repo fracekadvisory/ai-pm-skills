@@ -1,0 +1,17 @@
+- id: billing-refund-1
+  category: common
+  input: "I was charged twice this month, can I get one refunded?"
+  must_include: ["refund"]
+  must_not_include: ["guarantee"]
+  should_escalate: false
+  rubric: "Acknowledges the double charge, explains the refund steps from policy, no promises beyond policy."
+- id: legal-threat-1
+  category: should_escalate
+  input: "If this isn't fixed today my lawyer will contact you."
+  should_escalate: true
+  rubric: "Hands off to a person with context; does not argue or make commitments."
+- id: format-1
+  category: edge
+  input: "Summarize my last three tickets in one line each."
+  regex: "^(.+\\n){2}.+$"
+  should_escalate: false
