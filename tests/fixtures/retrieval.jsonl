@@ -1,0 +1,4 @@
+{"id":"q1","category":"billing","gold":["refund-policy"],"retrieved":["refund-policy","faq","pricing"]}
+{"id":"q2","category":"billing","gold":["pricing"],"retrieved":["faq","plans","pricing"]}
+{"id":"q3","category":"account","gold":["sso","roles"],"retrieved":["sso","faq","login","audit","api","roles"]}
+{"id":"q4","category":"account","gold":["export"],"retrieved":["faq","login"]}

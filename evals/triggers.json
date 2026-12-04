@@ -1,0 +1,43 @@
+{
+  "_about": "Prompts for testing whether each skill is picked up when it should be and left alone when it should not. Use with a skill-description optimizer, or run by hand: start a fresh session with only these skills installed and record which skill loads.",
+  "ai-ux-risk-map": {
+    "should_trigger": ["We want the AI to auto-approve expense reports under $500. Where could that go wrong?", "Review the UX of our AI scheduling assistant: where does a person need to stay in the loop?", "Which steps of our claims workflow should the AI handle on its own?"],
+    "should_not_trigger": ["Compare GPT and Claude on our summarization prompts.", "Write a cover letter for an AI PM role."]
+  },
+  "model-compare": {
+    "should_trigger": ["Should we use a small or large model for ticket classification? Here are 30 sample tickets.", "Justify switching our drafting feature to a newer model.", "Set up a routing rule between two models for our extraction pipeline."],
+    "should_not_trigger": ["Our RAG bot cites the wrong policy. Why?", "Draft a one-page strategy for our AI notes product."]
+  },
+  "context-rag-debug": {
+    "should_trigger": ["The assistant keeps quoting last year's pricing even though we updated the docs.", "How should we chunk and retrieve our help center for a support bot?", "Is this wrong answer a retrieval problem or a prompt problem?"],
+    "should_not_trigger": ["What should our agent be allowed to do without approval?", "Usage tripled and our margins dropped."]
+  },
+  "ai-prototype": {
+    "should_trigger": ["I want to test an AI meeting-notes idea with a real user by Friday.", "Plan a quick prototype with Claude Code for drafting RFP answers.", "Help me scope a two-day build to see if sales reps will use AI call summaries."],
+    "should_not_trigger": ["Write the case study for the prototype we shipped last quarter.", "Price our AI add-on."]
+  },
+  "agent-workflow-design": {
+    "should_trigger": ["Our agent will issue refunds and email customers. Design the permissions.", "Should this be an agent or a fixed workflow?", "How do we stop our inbox agent from following instructions inside emails?"],
+    "should_not_trigger": ["Which model is cheapest for classification?", "Practice an AI PM interview with me."]
+  },
+  "eval-suite": {
+    "should_trigger": ["How do we know our support copilot is good enough to ship?", "Write evals for our contract-review feature.", "Can we trust an LLM judge to grade our outputs?"],
+    "should_not_trigger": ["Map the risks in our underwriting workflow.", "Write a launch blog post for our AI feature."]
+  },
+  "ai-cost-reliability": {
+    "should_trigger": ["What does each AI draft cost us per customer per month?", "Our AI feature times out during peak hours. What's the plan?", "Will heavy users of our AI tier lose us money?"],
+    "should_not_trigger": ["Design the approval flow for our refund agent.", "Help me prepare a portfolio case study."]
+  },
+  "ai-product-strategy": {
+    "should_trigger": ["Why won't the next model release make our AI product irrelevant?", "Write a one-page strategy for an AI underwriting assistant.", "What makes our AI feature hard to copy?"],
+    "should_not_trigger": ["Debug why retrieval misses our SSO docs.", "Run evals on our latest prompt change."]
+  },
+  "ai-case-study": {
+    "should_trigger": ["Turn my AI support copilot project into a portfolio case study.", "Write up our AI launch with the before and after.", "Help me tell the story of this AI project for interviews."],
+    "should_not_trigger": ["Build a prototype for AI call summaries.", "Compare models for our extraction task."]
+  },
+  "ai-pm-interview-prep": {
+    "should_trigger": ["Mock interview me for an AI PM role at a fintech.", "Give me hard AI product questions and score my answers.", "I have a principal PM loop next week focused on AI."],
+    "should_not_trigger": ["Write evals for our copilot.", "Design our agent's permissions."]
+  }
+}

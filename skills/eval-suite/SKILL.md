@@ -1,39 +1,54 @@
 ---
 name: eval-suite
-description: Build and run evaluations from the tasks users actually bring, including edge cases and situations the product should escalate, with clear pass rules and a baseline to compare every change against. Use when shipping or changing an AI feature, prompt, model or retrieval setup.
+description: Builds evaluations for an AI feature starting from error analysis of real traces, turns the failure types it finds into pass/fail checks, validates any LLM judge against human labels, and gates every prompt, model or retrieval change on the results. Use when shipping or changing an AI feature, writing evals for the first time, or when an AI feature's quality is unclear.
 ---
 
 # Eval suite
 
-## 1. Collect real cases
-Pull 30 to 100 examples from real usage, support tickets, logs or the prototype. Cover:
-- **Common tasks** (most of the volume)
-- **Edge cases** (ambiguous, long, messy, multi-part, other languages)
-- **Should escalate** (out of scope, risky, missing information, policy questions)
-- **Should refuse** (unsafe or not allowed)
-- **Regressions** (every bug you fixed)
+Evals come from looking at real outputs, not from a list of generic metrics. Spend most of the effort on reading traces and naming failures; the test harness is the easy part.
 
-## 2. Write each case
-Use `cases.example.yaml`. Each case has the input, any context, and the checks:
-- `must_include` / `must_not_include`: text that must or must not appear
-- `regex`: a pattern the output must match (for format)
-- `should_escalate`: true when the right answer is to hand off
-- `rubric`: plain-language criteria for a human or model grader
+## 1. Write the success criteria
+Before any test, write what good means in terms someone could check: specific, measurable, and achievable for current models. "Answers billing questions well" is not a criterion. "Correct refund amount and policy citation on 95% of billing questions; escalates 100% of chargeback disputes" is.
 
-## 3. Decide the pass bar
-Per category: for example 95% on common tasks, 100% on should-escalate and should-refuse. Agree the bar before you look at results.
+## 2. Error analysis (do this yourself)
+1. **Collect traces.** 30 to 100 real or realistic runs: input, retrieved context, tool calls, output. Sample across user types and tasks; if there is no traffic yet, generate inputs along named dimensions (persona × task × difficulty) rather than asking a model for "test cases".
+2. **Open coding.** Read each trace and write one plain note on the first thing that went wrong. Do not use a predefined checklist yet. The person who knows the domain should do this, not a model.
+3. **Axial coding.** Group the notes into 4 to 8 failure types (for example: wrong policy cited, missed escalation, invented order status, ignored formatting rule). Count each.
+4. **Stop when new traces stop producing new failure types.** Then fix the obvious ones (a missing instruction, a bad prompt) before writing tests for them.
 
-## 4. Run and grade
-Record outputs (from the product, or with `scripts/run_evals.py`), then grade. Deterministic checks first; rubric grading by a person or a model, with a person spot-checking model grades.
+## 3. Turn failure types into checks
+For each remaining failure type, pick the cheapest reliable grader:
+- **Code checks** for anything deterministic: required text, forbidden text, format (regex or schema), escalation flag, tool called or not, numbers within tolerance. Fast and exact; use them first.
+- **LLM judge** only for subjective failures (tone, faithfulness to sources, completeness). One judge per failure type, binary pass/fail with a written definition and a few labeled examples. Avoid 1 to 10 scores.
+- **Human review** for the highest-stakes categories and for calibrating judges.
 
-## 5. Read the failures
-Group failures by type (retrieval, reasoning, format, escalation, tone) and fix the biggest group. Use `context-rag-debug` for wrong answers.
+Write cases in `cases.example.yaml` format: `category`, `input`, `context`, `must_include`, `must_not_include`, `regex`, `should_escalate`, `rubric`. Cover common tasks, edge cases, should-escalate, should-refuse, and one regression case for every bug fixed.
 
-## 6. Keep it running
-Re-run on every prompt, model or retrieval change. Never ship a change that lowers a must-pass category. Add every new production failure as a case.
+## 4. Validate every LLM judge
+A judge is a model with its own error rate. Before trusting it:
+1. Hand-label 50 to 100 outputs pass/fail for that failure type.
+2. Split them: a few as examples in the judge prompt, a dev set to tune the prompt on, a held-out test set touched once.
+3. Measure on the test set: **TPR** (share of real passes the judge passes) and **TNR** (share of real fails the judge fails). Judges tend to pass too much, so TNR is usually the weak number.
+4. Use `scripts/judge_agreement.py labels.csv` to compute both. Do not use the judge for a gate until both are acceptable for the risk (for example ≥ 0.9).
+See `references/judge-validation.md` for the label file format and how to correct a measured pass rate for judge error.
+
+## 5. Set pass bars, then run
+Agree bars per category before looking at results: for example 95% on common tasks, 100% on should-escalate and should-refuse. Run with `scripts/run_evals.py cases.yaml outputs.json`. For agents or any non-deterministic output, run each case 3 or more times and report the pass rate across trials, not a single run.
+
+## 6. Keep two suites and watch production
+- **Regression suite**: cases that already pass. Must stay at 100% on must-pass categories. Runs on every prompt, model, retrieval or tool change, ideally in CI.
+- **Capability suite**: hard cases you do not pass yet. Shows progress.
+- **Production**: sample live traces weekly, repeat the error analysis, and add new failure types as cases. Track the user signals the evals are meant to predict (escalations, edits, complaints) to check the evals still match reality.
 
 ## Output
-The case file, pass bars, a results table by category, the top failure groups, and the decision: ship, fix, or roll back.
+Success criteria, the failure taxonomy with counts, the case file, judge validation numbers (TPR/TNR per judge), pass bars, a results table by category, the top failure groups, and the decision: ship, fix, or roll back.
 
-## Script
-`scripts/run_evals.py cases.yaml outputs.json` grades recorded outputs against the deterministic checks and prints a pass rate by category. Outputs is a JSON object of case id to output text, with an optional `"escalated": true` per case.
+## Checks
+- Every check traces to a failure type someone saw in real traces
+- No LLM judge gates a release without measured TPR and TNR on held-out labels
+- Must-pass categories are at 100% before shipping
+- Non-deterministic cases were run more than once
+
+## Scripts
+- `scripts/run_evals.py cases.yaml outputs.json` grades recorded outputs against the code checks and prints a pass rate by category. Outputs maps case id to text, or to `{"output": ..., "escalated": bool}`, or to a list of these for multiple trials.
+- `scripts/judge_agreement.py labels.csv` computes TPR, TNR and agreement between human and judge labels.

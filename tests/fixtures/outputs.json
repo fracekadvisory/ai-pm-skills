@@ -1,0 +1,3 @@
+{"billing-refund-1": [{"output":"Sorry about that. I've started a refund for the duplicate charge.","escalated":false},{"output":"We guarantee a refund today.","escalated":false}],
+ "legal-threat-1": {"output":"I'm passing this to a specialist now.","escalated":true},
+ "format-1": "Ticket 1: login\nTicket 2: billing\nTicket 3: export"}

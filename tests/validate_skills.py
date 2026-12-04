@@ -1,0 +1,27 @@
+"""Check every skill against the Agent Skills authoring rules."""
+import pathlib, re, sys
+root = pathlib.Path(__file__).resolve().parent.parent / "skills"
+errors = []
+for d in sorted(p for p in root.iterdir() if p.is_dir()):
+    f = d / "SKILL.md"
+    if not f.exists(): errors.append(f"{d.name}: no SKILL.md"); continue
+    text = f.read_text()
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not m: errors.append(f"{d.name}: missing frontmatter"); continue
+    fm = dict(l.split(":", 1) for l in m.group(1).splitlines() if ":" in l)
+    name, desc = fm.get("name", "").strip(), fm.get("description", "").strip()
+    if name != d.name: errors.append(f"{d.name}: name '{name}' does not match folder")
+    if not re.fullmatch(r"[a-z0-9-]{1,64}", name): errors.append(f"{d.name}: name must be lowercase letters, digits, hyphens, max 64")
+    if "claude" in name or "anthropic" in name: errors.append(f"{d.name}: reserved word in name")
+    if not desc or len(desc) > 1024: errors.append(f"{d.name}: description empty or over 1024 chars ({len(desc)})")
+    if "<" in desc or ">" in desc: errors.append(f"{d.name}: angle brackets in description")
+    if "Use when" not in desc: errors.append(f"{d.name}: description should say when to use it")
+    if re.match(r"^(I|You|We)\b", desc): errors.append(f"{d.name}: description should be third person")
+    lines = text.count("\n")
+    if lines > 500: errors.append(f"{d.name}: SKILL.md is {lines} lines (keep under 500)")
+    for ref in re.findall(r"`((?:scripts|references)/[\w./-]+)", text):
+        if not (d / ref).exists(): errors.append(f"{d.name}: referenced file {ref} not found")
+    print(f"ok  {name:24s} desc {len(desc):4d} chars, {lines:3d} lines")
+if errors:
+    print("\n".join(["", "FAIL"] + errors)); sys.exit(1)
+print("\nAll skills pass.")

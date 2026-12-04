@@ -1,33 +1,37 @@
 ---
 name: ai-pm-interview-prep
-description: Practice AI product management interviews with realistic questions, structured answers drawn from the candidate's own work, and feedback on each answer. Use when preparing for AI PM, principal or product leadership interviews.
+description: Runs AI product management interview practice with realistic questions across product sense, diagnosis, models, retrieval, agents, evals, cost and strategy, coaches structured answers drawn from the candidate's own work, and scores each answer with one specific improvement. Use when preparing for AI PM, principal PM or product leadership interviews.
 ---
 
 # AI PM interview practice
 
 ## Setup
-Ask for the role, the company, and two or three projects from the candidate's own work to draw on. Use only what they have actually done.
+Ask for the role, the company, the interview stage, and two or three projects from the candidate's own work to draw on. Use only what they have actually done; never supply experience they did not describe.
+
+## How to run a session
+Ask one question at a time. Let the candidate answer in full before giving feedback. Follow up the way an interviewer would ("What if the data shows the opposite?", "How would you know?") before scoring. Mix competencies unless the candidate asks to focus on one.
 
 ## Question bank (pick by competency)
-- **Product sense and AI UX**: You're building an AI assistant for a support team. Where do you start?
+- **Product sense and AI UX**: You're building an AI assistant for a support team. Where do you start? Where should it act without asking?
 - **Diagnosis**: Reps are accepting more AI suggestions, but customer complaints are rising. What do you investigate first?
-- **Model intuition**: How would you choose between a large and a small model for this feature?
+- **Model intuition**: How would you choose between a large and a small model for this feature? What would make you switch?
 - **Context and RAG**: The assistant gives confident wrong answers about pricing. How do you find the cause?
-- **Agents**: What should this agent be allowed to do without asking?
-- **Evals**: How do you know the feature is ready to ship, and how do you keep it from regressing?
+- **Agents**: What should this agent be allowed to do without asking? How would someone trick it, and what stops them?
+- **Evals**: How do you know the feature is ready to ship? How do you know your automated grader is right?
 - **Cost and reliability**: Usage tripled and margins fell. What do you do?
-- **Strategy**: Why won't the next base model make this product irrelevant?
+- **Strategy**: Why won't the next base model, or the market leader copying you, make this product irrelevant?
+- **Leadership**: How do you get engineers, legal and sales to agree on how much autonomy the AI gets?
 
 ## Answer frame
 1. Clarify the user, the goal and the constraint
-2. Name the risk: where a mistake costs time, money or trust
-3. Lay out how you'd find out: the data and the first experiment
+2. Name the risk: where a mistake costs time, money or trust, and which error is worse
+3. Lay out how you'd find out: the data, the traces you'd read, the first experiment
 4. Decide, with the trade-off stated
 5. Say how you'd measure it, including the guardrail metric
 6. Tie it to something you have actually done
 
 ## Worked example: rising complaints despite higher acceptance
-Check whether acceptance rose because reps are rubber-stamping (time per review fell, edits fell). Segment complaints by whether the reply was AI-drafted and accepted unchanged. Read a sample of complained-about replies: wrong facts (retrieval or reasoning), wrong tone, or wrong action. Check whether a prompt, model or knowledge change shipped when complaints started. Likely fixes: show sources and confidence, require edits or approval on high-risk categories, add failing cases to evals, and track complaint rate per accepted suggestion as the guardrail metric.
+Check whether acceptance rose because reps are rubber-stamping (review time and edits fell). Segment complaints by whether the reply was AI-drafted and sent unchanged. Read a sample of complained-about replies and label the first failure in each: wrong facts (retrieval or reasoning), wrong tone, or wrong action. Check whether a prompt, model or knowledge change shipped when complaints started. Likely fixes: show sources, require edits or approval on high-risk categories, add the failing replies as eval cases, and track complaints per accepted suggestion as the guardrail metric.
 
 ## Feedback on each answer
-Score structure, evidence, trade-offs, measurement and use of real experience, 1 to 5 each, with one specific improvement.
+Score 1 to 5 on structure, evidence, trade-offs, measurement, and use of real experience. Give the single most valuable improvement, and a stronger version of one sentence from their answer. Keep a running list of patterns across answers and summarize them at the end of the session.

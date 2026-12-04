@@ -1,28 +1,35 @@
 ---
 name: model-compare
-description: Compare language models on the tasks a product actually needs, measuring instruction following, quality, tokens, latency and cost, and recommend which model to use where. Use when choosing a model, routing between models, or justifying a model change.
+description: Compares language models on the tasks a product actually needs, running the same prompts several times per model and measuring instruction following, quality, consistency, tokens, latency and cost, then recommends a model or a routing rule. Use when choosing a model, routing between models, or justifying a model change.
 ---
 
 # Model comparison
 
-Choose models by evidence from your own tasks, not leaderboards.
+Choose models by evidence from your own tasks, not leaderboards. Public benchmarks rarely match a product's inputs, format rules or failure costs.
 
 ## Inputs
-- 10 to 30 representative prompts from the real product, including hard and edge cases (use the evals skill's case file if one exists)
-- The candidate models and their current per-token prices (look them up; prices change)
-- What "good" means for this task: format, accuracy, tone, refusal or escalation behavior
+- 20 to 50 representative prompts from the real product, including hard and edge cases (reuse the `eval-suite` case file if one exists)
+- The candidate models and their current per-token prices, including cached-input and batch prices (look them up; prices change)
+- What "good" means for this task: format, accuracy, tone, refusal or escalation behavior, and the latency users will tolerate
 
 ## Steps
-1. **Fix the prompt and settings.** Same system prompt, same temperature, same max tokens for every model. Change one thing at a time.
-2. **Run every prompt on every model** with `scripts/compare.py` (or record outputs by hand into `results.csv`). Capture input tokens, output tokens, latency to first token if available, total latency and the output.
-3. **Score instruction following** per output: did it follow format, length, required fields and constraints? Pass or fail, with the reason.
-4. **Score quality** against the task's definition of good. Use a rubric of 3 to 5 criteria. If a model grades outputs, spot-check at least a fifth by hand.
-5. **Compute cost** per call and per 1,000 calls from tokens and price.
-6. **Look at the failures**, not just the averages. Which model fails on the cases that matter most?
-7. **Recommend.** One model, or a routing rule (for example a small model for classification and a large one for drafting), with the trade-off stated.
+1. **Fix the prompt and settings.** Same system prompt, temperature and max tokens for every model. Change one thing at a time. If a model needs a different prompt to do well, test that as a separate variant and say so.
+2. **Run every prompt on every model, 3 or more times** with `scripts/compare.py prompts.jsonl --trials 3 model-a model-b`. Outputs vary between runs; one run per prompt hides that.
+3. **Score instruction following** per output: format, length, required fields, constraints. Pass or fail, with the reason. Prefer code checks.
+4. **Score quality** against the task's definition of good, as pass/fail per criterion (3 to 5 criteria). If a model grades, validate it against your own labels first (see `eval-suite`, judge validation) and do not let a model grade its own outputs without that check.
+5. **Measure consistency**: for each prompt, did all trials pass? A model that passes 90% on average but flips on the same prompt is riskier than its average suggests.
+6. **Compute cost** per call and per 1,000 calls from real token counts. Note how prompt caching (repeated system prompts and documents) and batch processing (work that can wait) would change it; these often matter more than the list price gap between models.
+7. **Look at the failures**, not just the averages. Which model fails on the cases that matter most?
+8. **Recommend** one model, or a routing rule (a small model for classification or extraction, a larger one for hard reasoning or drafting), with the trade-off stated and the eval that will guard it.
 
 ## Output
-A table per model: pass rate on instructions, quality score, median and slowest latency, average tokens, cost per 1,000 calls, notable failures. Then the recommendation and what would change it.
+A table per model: instruction pass rate, quality pass rate, consistency (share of prompts passing on every trial), p50 and p95 latency, average tokens, cost per 1,000 calls (list and with caching or batch where relevant), notable failures. Then the recommendation, what would change it, and when to re-run (a new model release or price change).
+
+## Checks
+- Every model ran the same prompts, settings and number of trials
+- Any model grader was checked against human labels
+- Costs use measured tokens and current prices
+- The recommendation names the failure cases that decided it
 
 ## Script
-`scripts/compare.py` runs a prompt file against models through the Anthropic API when `ANTHROPIC_API_KEY` is set, and writes `results.csv`. Edit `PRICES` with current prices. Other providers: add a function with the same signature.
+`scripts/compare.py prompts.jsonl --trials 3 model-a model-b` runs prompts through the Anthropic API when `ANTHROPIC_API_KEY` is set and writes `results.csv` (one row per trial). Fill `PRICES` with current prices. After scoring the `instructions_pass` and `quality_pass` columns (1 or 0), run `scripts/compare.py --summarize results.csv` for the per-model table. Other providers: add a function with the same signature as `call_anthropic`.

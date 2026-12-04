@@ -2,6 +2,7 @@
 
 Usage: python run_evals.py cases.yaml outputs.json
 outputs.json: {"case-id": {"output": "...", "escalated": false}, ...}  or  {"case-id": "text"}
+A case may map to a list of records (one per trial); it is reported as passes/trials.
 Requires PyYAML (pip install pyyaml).
 """
 import json, re, sys
@@ -27,12 +28,17 @@ def main():
     outs = json.load(open(sys.argv[2]))
     by = defaultdict(lambda: [0, 0]); fails = []
     for c in cases:
-        cat = c.get("category", "uncategorized"); by[cat][1] += 1
+        cat = c.get("category", "uncategorized")
         if c["id"] not in outs:
+            by[cat][1] += 1
             fails.append((c["id"], ["no output recorded"])); continue
-        ok, why = grade(c, outs[c["id"]])
-        if ok: by[cat][0] += 1
-        else: fails.append((c["id"], why))
+        recs = outs[c["id"]] if isinstance(outs[c["id"]], list) else [outs[c["id"]]]
+        for i, rec in enumerate(recs):
+            by[cat][1] += 1
+            ok, why = grade(c, rec)
+            if ok: by[cat][0] += 1
+            else: fails.append((c["id"] + (f" (trial {i+1})" if len(recs) > 1 else ""), why))
+    print("category           passed/runs")
     for cat, (p, n) in sorted(by.items()):
         print(f"{cat:18s} {p}/{n}  {100*p/n:.0f}%")
     if fails:

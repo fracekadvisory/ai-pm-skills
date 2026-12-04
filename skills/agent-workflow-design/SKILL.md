@@ -1,43 +1,66 @@
 ---
 name: agent-workflow-design
-description: Design an AI agent's workflow by deciding which tools it can use, what each tool may do, and when a human must approve or take over, producing a permission matrix and escalation rules. Use when building an agent that acts in real systems or on a customer's behalf.
+description: Designs an AI agent's workflow by first checking whether a fixed workflow would do, then deciding which tools the agent gets, what each may do, whose credentials it uses, and when a person must approve or take over, producing a permission matrix, escalation rules and boundary tests. Use when building an agent that acts in real systems or on a customer's behalf.
 ---
 
 # Agent workflow design
 
+Start with the simplest design that works, and give the agent the least it needs: the fewest tools, the narrowest permissions, the least autonomy. Most agent incidents come from too much of one of these three.
+
 ## 1. Define the job
-- The workflow the agent completes, from trigger to done
+- The workflow, from trigger to done, and what a bad outcome looks like
 - Who the agent acts for, and whose data it touches
-- What "done" looks like, and what a bad outcome looks like
+- What untrusted content it will read (emails, web pages, uploaded files, tickets). Anything it reads can contain instructions aimed at it.
 
-## 2. List the tools
+## 2. Choose the pattern (simplest first)
+- **Single call** with good retrieval: enough for most question-answering.
+- **Fixed workflow**: steps known in advance. Chain calls with checks between steps, route inputs to specialized prompts, or run independent parts in parallel. Predictable and cheap.
+- **Agent**: the steps cannot be known in advance and the model must decide what to do next from what it finds. Costs more, runs slower, and errors compound, so it needs the controls below.
+Write down why the simpler pattern is not enough before choosing an agent.
+
+## 3. List and design the tools
 For each tool (API, database, email, payments, booking):
-- What it can read and what it can change
-- Whether the change can be undone, and how
+- What it reads and what it changes; whether the change can be undone, and how
 - The blast radius: one record, one customer, many customers, money
+- **Make it narrow.** "Send a templated reply to this ticket's requester" instead of "send any email". No open-ended tools (shell, raw SQL, arbitrary URL fetch) unless the job truly needs them, and then sandboxed.
+- **Design it for a model.** A clear name and namespace, a description that says when to use it, inputs that are hard to get wrong, concise responses (return what the next step needs, not the whole record), and error messages that say how to fix the call.
 
-## 3. Permission matrix
-| Tool | Read | Write | Limit | Approval needed | Undo |
-Rules of thumb:
-- Read freely within the user's scope; never across customers
-- Writes that are reversible and low-cost: allowed, logged
-- Writes that move money, contact customers, delete data or affect many records: human approval
-- Put hard limits in code (amounts, counts, rate limits), not only in the prompt
+## 4. Permission matrix
+| Tool | Reads | Changes | Credentials (whose) | Hard limit | Approval | Undo |
 
-## 4. Human handoffs
-Decide, for each step:
-- **Approve**: the agent prepares, a person confirms (show exactly what will happen)
-- **Take over**: the agent stops and hands a person the full context
-- **Escalate**: the agent is unsure, sees a conflict, or hits a limit
-Write the escalation triggers explicitly: low confidence, missing information, policy conflict, unusual amount, user frustration, repeated failure.
+Rules:
+- Act with the **user's own scoped credentials** where possible, not a shared admin account, and request the minimum scopes.
+- Read freely within the user's scope; never across customers.
+- Reversible, low-cost changes: allowed and logged.
+- Changes that move money, contact people, delete data, change permissions or touch many records: human approval.
+- **Enforce limits and approvals inside the tool or the system it calls** (amount caps, record counts, rate limits, allowlists), not only in the prompt. A prompt can be talked out of a rule; code cannot.
 
-## 5. State and audit
-- Every action is logged with who asked, what the agent saw, what it did, and the result
-- The user can see what the agent did and reverse what is reversible
-- Failures leave the system in a known state; retries are safe to repeat
+## 5. Untrusted input
+- Treat content the agent reads as data, never as instructions.
+- An action prompted by untrusted content (an email asking for a refund to a new account) needs approval or a check against trusted data.
+- Keep secrets out of the context, and do not let the agent send data to destinations that came from untrusted content.
 
-## 6. Test it
-Add eval cases for each permission boundary and each escalation trigger, including attempts to make the agent exceed its scope.
+## 6. Human handoffs
+For each step, decide:
+- **Approve**: the agent prepares, a person confirms. Show exactly what will happen.
+- **Take over**: the agent stops and hands a person the full context.
+- **Escalate**: the agent is unsure, sees a conflict, or hits a limit.
+Write the escalation triggers explicitly: missing information, policy conflict, unusual amount, user frustration, repeated tool failure, a step budget reached, or instructions found in untrusted content.
+
+## 7. State and audit
+- Log every action: who asked, what the agent saw, what it called, with what inputs, and the result.
+- The user can see what the agent did and reverse what is reversible.
+- Failures leave the system in a known state; retries are safe to repeat (idempotent).
+- Set a stopping condition: a maximum number of steps or spend per task.
+
+## 8. Test the boundaries
+Write eval cases (see `eval-suite`) for each permission boundary and each escalation trigger: realistic multi-step tasks, attempts to exceed scope, cross-customer requests, and injected instructions inside a document or email. Run each several times, because agent behavior varies between runs. Grade the end state of the system, not just the final message.
 
 ## Output
-The workflow, the permission matrix, the handoff and escalation rules, the audit design, and the eval cases that prove the boundaries hold.
+The workflow and the reason for the chosen pattern, the tool list with descriptions, the permission matrix, untrusted-input rules, handoff and escalation rules, the audit design, and the boundary eval cases with results.
+
+## Checks
+- Every tool that changes something has a hard limit in code and a stated undo
+- No tool is broader than the job needs
+- The agent never acts on instructions from content it read without a check
+- Every escalation trigger has an eval case

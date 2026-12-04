@@ -1,11 +1,11 @@
 ---
 name: ai-ux-risk-map
-description: Map a user's real workflow and find where an AI mistake would cost them time, money or trust, then set how much autonomy the AI gets at each step. Use when scoping an AI feature, reviewing an AI UX, or deciding where a human must stay in the loop.
+description: Maps a user's real workflow, scores where an AI mistake would cost time, money or trust (separately for wrong actions and missed actions), sets how much autonomy the AI gets at each step, and designs how the product shows confidence, limits and recovery so users trust it the right amount. Use when scoping an AI feature, reviewing an AI UX, or deciding where a human must stay in the loop.
 ---
 
 # AI UX risk map
 
-Start from the user's workflow, not from the model. The output is a step-by-step map that says, for every step, what the AI does, what a mistake costs, and how much autonomy the AI is allowed.
+Start from the user's workflow, not from the model. The goal is not maximum trust; it is calibrated trust: users rely on the AI where it is reliable and check it where it is not.
 
 ## Inputs to gather
 - Who the user is and the job they are trying to get done
@@ -17,24 +17,32 @@ If the user gives only a feature idea, ask for one real example of the work befo
 
 ## Steps
 1. **Write the workflow as steps.** One line per step: actor, action, input, output. Mark the steps the AI would touch.
-2. **Score each AI step on three costs of a mistake**, using Low / Medium / High:
-   - *Time*: how long to notice and fix it
-   - *Money*: direct cost or lost revenue
-   - *Trust*: damage to the user's confidence, their customer's, or the brand
-   Note how a mistake would be *noticed*. A silent, costly mistake is the worst case.
-3. **Set an autonomy level per step:**
+2. **Score both kinds of mistake for each AI step**, Low / Medium / High on time, money and trust:
+   - *Wrong action* (false positive): the AI does or says something it should not have.
+   - *Missed action* (false negative): the AI fails to catch, flag or do something it should have.
+   These usually differ. A fraud flag that fires wrongly costs a little friction; one that misses costs money. Decide which error the product should prefer, and say so.
+3. **Note how each mistake is noticed.** A silent, costly mistake is the worst case.
+4. **Set an autonomy level per step:**
    - **Suggest**: AI drafts, the person decides
    - **Act with confirmation**: AI acts after an explicit yes
    - **Act and report**: AI acts, the person can undo
    - **Act silently**: only for low-cost, easily reversed steps
-   Rule of thumb: any High cost, or any mistake that is hard to notice, is at most *Act with confirmation*.
-4. **Design the recovery.** For each AI step: how the user sees what the AI did, how they undo it, and what the AI does when unsure (ask, escalate, or refuse).
-5. **Name the trust moments.** The two or three places where the user decides whether to rely on the product. Say what the UX shows there (sources, confidence, a preview, a diff).
+   Rule: any High cost, or any mistake that is hard to notice, is at most *Act with confirmation*. Autonomy can increase later, step by step, as eval and production data show the error rate is low.
+5. **Design the recovery.** For each AI step: how the user sees what the AI did, how they undo it, and what the AI does when unsure (ask, escalate, or refuse).
+6. **Design for calibrated trust.**
+   - *Set expectations up front*: say what the AI does well and what it cannot do, in the product, at the point of use.
+   - *Show the basis* where stakes are high: sources, the data used, or a short reason. Skip explanations where they add friction and no decision depends on them.
+   - *Show uncertainty* only in a form that changes what the user does (for example "check these two fields"), not a raw confidence number.
+   - *Make errors cheap*: easy correction, and the correction feeds back into the product.
+7. **Name the trust moments.** The two or three places where the user decides whether to rely on the product. Say what the UX shows there (sources, a preview, a diff, a limit statement).
+8. **Watch for over-reliance.** Pick the signal that would show users rubber-stamping (acceptance rising while edit time falls and downstream errors rise) and how it will be measured.
 
 ## Output
-A table: Step | Actor | AI role | Time / Money / Trust cost | How a mistake is noticed | Autonomy level | Recovery. Then a short list of the trust moments and the open questions.
+A table: Step | Actor | AI role | Wrong-action cost | Missed-action cost | How noticed | Autonomy | Recovery. Then the trust moments with what each shows, the stated limits, the over-reliance signal, and open questions.
 
-## Checks before finishing
+## Checks
 - Every High-cost step has a human checkpoint or a cheap undo
 - Every AI step has a visible "what happened" and a way back
+- Both error types were scored, and the preferred error is stated
+- The product tells users what it cannot do
 - No autonomy level is set without a cost score behind it

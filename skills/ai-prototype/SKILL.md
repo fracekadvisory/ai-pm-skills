@@ -1,43 +1,49 @@
 ---
 name: ai-prototype
-description: Scope and build a small, working AI prototype with coding agents that a real user can try and that the team can inspect, with logging and a first set of evals. Use when turning an AI idea into something testable in days.
+description: Scopes and builds a small, working AI prototype with coding agents that a real user can try and the team can inspect, starting with the simplest design that could work, logging every trace, and running error analysis and a first eval set before and after the first user test. Use when turning an AI idea into something testable in days.
 ---
 
 # AI prototype with coding agents
 
-A prototype is for learning. It should be small, real enough for a user to try, and easy to inspect when it fails.
+A prototype is for learning. It should answer one question, be real enough for a user to try on their own work, and be easy to inspect when it fails.
 
 ## 1. Scope (one page)
 - One user, one specific problem, one workflow
-- What the prototype does end to end, in five steps or fewer
-- What it deliberately leaves out
-- The question it must answer ("Will support agents accept drafted replies for billing questions?")
-- How you will know: the 2 or 3 signals you will watch
+- The question it must answer ("Will support agents send drafted replies for billing questions with light edits?")
+- The 2 or 3 signals that answer it, and the threshold that would mean yes
+- What it does end to end, in five steps or fewer, and what it deliberately leaves out
+- **The simplest design that could work**: one model call with good context before a chain, and a chain before an agent. Note why anything more complex is needed.
 
 ## 2. Plan the build for agents
-Break it into independent tasks an agent can do and verify alone, for example:
-1. Data and retrieval setup
-2. The model call with prompt, context and output schema
+Break it into tasks a coding agent can do and verify alone, for example:
+1. Data and retrieval setup, with a few known questions to check retrieval works
+2. The model call: prompt, context, output schema, and schema validation
 3. A minimal interface the user can actually use
-4. Logging of every input, retrieved source, output, latency and cost
+4. Trace logging: input, retrieved sources, prompt version, model, tool calls, output, latency, tokens
 5. An escalation path ("I'm not sure, sending to a person")
-Give each task acceptance criteria and a test. Keep secrets out of prompts and code.
+Give each task acceptance criteria and a test. Keep secrets out of prompts, code and logs; use test data or redact personal data.
 
 ## 3. Build
-- Start from the model call and the eval cases, then the interface
+- Start from the model call and 10 to 20 example inputs, then the interface
 - Review every agent change before merging; run the tests
-- Keep a decision log of anything you chose not to do
+- Keep a short decision log: what you chose, what you left out, why
 
 ## 4. Make it inspectable
-- Log traces so any answer can be explained: input, sources, prompt version, model, output
-- Add a feedback control (thumbs up or down with a reason)
-- Show sources in the interface when the answer depends on them
+- Every answer can be traced to its input, sources, prompt version and model
+- A feedback control (thumbs up or down with a reason), stored with the trace
+- Sources shown in the interface when the answer depends on them
 
-## 5. First evals
-Create 15 to 30 cases from real examples, including edge cases and ones that should escalate (use the `eval-suite` skill). Run them before the first user sees it.
+## 5. Error analysis, then first evals
+Run the prototype on 30 or more realistic inputs and read the traces yourself. Note the first failure in each, group the notes into failure types, and fix the obvious ones. Then turn the remaining failure types into 15 to 30 eval cases, including ones that should escalate (follow `eval-suite`). Run them before the first user sees it.
 
 ## 6. Put it in front of a user
-Watch them use it on their own work. Note where they hesitate, override or stop trusting it. Fix the failures that matter most, and record one trade-off you made.
+Watch them use it on their own work. Note where they hesitate, edit, override or stop trusting it. Read the traces from the session afterwards; the failures users do not mention are in there. Add each new failure as an eval case.
 
 ## Output
-The scope page, the task plan with acceptance criteria, the running prototype, the trace log, the eval results, and a short learning note: what we learned, what changes, what we will test next.
+The scope page, the task plan with acceptance criteria, the running prototype, the trace log, the failure taxonomy, the eval results, and a learning note: the answer to the question, what changes, and what to test next.
+
+## Checks
+- The prototype answers the question in the scope page, with the signals measured
+- Every output is traceable
+- Evals exist and were run before the user test
+- No real personal data or secrets in prompts, code or logs without a reason and protection
