@@ -1,0 +1,1 @@
+I'm a PM at a B2B SaaS company. Sales reps hate updating Salesforce after calls. I have 3 days and Claude Code. I want a prototype that takes a Gong call transcript and fills opportunity fields (next step, close date, competitors, pain points, MEDDICC fields) for 5 reps to try. Plan it.

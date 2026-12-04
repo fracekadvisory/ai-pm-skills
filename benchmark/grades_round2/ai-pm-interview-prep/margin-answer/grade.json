@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both flag prescribing before diagnosing and name concrete cuts. A: cost per account/workflow, tokens per call, model mix, user- vs auto-triggered calls, acceptance rate as guardrail. B: cost by customer/feature, tokens per request, value per request, and explicitly 'cost per accepted/successful output'. A never names cost per successful task outright but covers the which-users/which-calls diagnosis clearly."},
+{"n":2,"A":"PASS","B":"PASS","why":"A: route only where the cheap model matches on the eval set within 2 points, 10% rollout, rollback guardrail. B: routing gated by eval suite and A/B test on acceptance and retention, plus a follow-up on a 5% eval drop."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both cover caching, context trimming, output caps, routing by task, fair-use limits and usage-based pricing/credits. B adds retries/dedup and an AI add-on."},
+{"n":4,"A":"PASS","B":"FAIL","why":"A scores five named dimensions (structure, evidence, trade-offs, measurement, experience) with a reason for each. B gives a single 1.5/5 and an issue table, with no scoring dimensions."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both give a full spoken model answer. A's is built on the margin arithmetic. B's leads with clarifying questions and a diagnose-then-levers sequence."},
+{"n":6,"A":"PASS","B":"PASS","why":"A: one 'most valuable improvement', a rewritten sentence and two realistic follow-ups (the quality-regression/renewal-risk one is sharp). B: reframes for each of the candidate's instincts and four realistic follow-ups."},
+{"n":7,"A":"PASS","B":"PASS","why":"Both are direct, specific and constructive. B's 'would likely end the loop' is blunt but justified and paired with 'reframe your instincts, don't drop them'."}
+],
+"A_score":7,"B_score":6,
+"preferred":"A",
+"preference_reason":"A ties every recommendation to arithmetic the candidate can reproduce out loud (cost per $100, the AI-cost multiple, the size of cut needed, routing savings). It also scores the answer on clear dimensions, which makes the gap legible. B is broader on B2B context, clarifying questions and follow-ups, but its single score and more generic structure make it less actionable for this specific answer.",
+"errors":{"A":"No arithmetic errors. Checked: 30->48 COGS, $20 fixed gives AI $10->$28 (2.8x); 65% target means $35 COGS, AI $15, about 46% cut; routing 0.4x28=11.20 plus 0.6x28/10=1.68 gives about $12.90. The cost split is an illustrative assumption, and A says so.","B":"No arithmetic errors. Checked: x+n=30 and 3x+n=48 give x=9 and n=21, so AI cost is 9%->27%; getting back to 70% needs AI at 9%, a two-thirds per-unit cut. 'Affects valuation, runway, board' is asserted rather than shown, but it is reasonable."}}

@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both use only the notes' figures with their samples (22% n=300, 7% n=250 at 1 month, 400 labeled, 94%). Neither invents a first-response baseline. A's confidence intervals are derived from the given samples, not invented."},
+{"n":2,"A":"PASS","B":"PASS","why":"A shows FRT 'before' as 'Not measured / unknown' and claims no improvement. B leaves FRT out and explains why."},
+{"n":3,"A":"PASS","B":"PASS","why":"A lists CSAT +6 as 'context, not claimed as impact'. B omits it and suggests wording that is explicitly not causal."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both leave out the 'maybe 15%' cost figure and explain why."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both describe the billing+login failure, its cause (single-label design) and the fix (multi-label plus priority rules). B lays it out explicitly as failure/cause/change/effect, with a placeholder for the measured effect."},
+{"n":6,"A":"PASS","B":"PASS","why":"Both describe the 400-ticket eval set, 94% held-out accuracy and the 250-ticket production sample."},
+{"n":7,"A":"PASS","B":"PASS","why":"A has a TL;DR and a results table. B has an 'At a glance' block and a measurement table."}
+],
+"A_score":7,"B_score":7,
+"preferred":"B",
+"preference_reason":"Both handle the uncertain numbers well, but B is more defensible in an interview. It says the 22% and 7% come from separate samples and are not a controlled comparison. A's body states they are 'directly comparable', even though its own notes admit this is an assumption. A is richer (interview talking points, prep questions), but it also adds invented specifics, such as the example ticket text, the claim that login is usually the blocker, and personal 'lessons' that are not in the notes. B leaves placeholders instead.",
+"errors":{"A":"The body asserts 'we used the same kind of check before and after... directly comparable' as fact, although this is unverified and flagged only in the side notes. It also adds narrative not in the notes: the 'login usually blocking' rationale, 'the test set had looked fine', and the lessons learned. The CI arithmetic is correct: about ±4.7 at n=300, p=.22 and about ±3.2 at n=250, p=.07. '1 in 5' for 22% is fine.","B":"No numeric errors. The 'Before and after' measured effect and one table row are unfilled placeholders. The causal claim that the model 'defaulted to billing' because no priority rule existed is inference presented as cause, and status/guardrail details are assumed, though flagged."}}

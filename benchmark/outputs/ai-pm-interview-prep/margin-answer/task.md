@@ -1,0 +1,1 @@
+Coach this answer. Role: Senior PM, AI, at a B2B writing-assistant company. Question: "Usage of our AI feature tripled and gross margin fell from 70% to 52%. What do you do?" Answer: "First I'd celebrate, usage is great. Then I'd switch to a cheaper model to cut costs, maybe raise prices. I'd also look at the data."

@@ -8,7 +8,7 @@ Version 1.0 of these skills was written from working practice and structured aro
 3. **Testing.** Every script runs on fixtures in `tests/` with known answers (`python tests/test_scripts.py`). `tests/validate_skills.py` checks every skill's frontmatter and that every file a skill points to exists. Both run in CI on each push.
 4. **Trigger tests.** `evals/triggers.json` lists prompts that should and should not load each skill, for checking that descriptions route correctly.
 
-What has not been done yet: a with-skill versus without-skill benchmark on real tasks, and use on live projects by other PMs. Those are the next step (see the end of this file).
+A blind with-versus-without benchmark across 20 tasks is in [BENCHMARK.md](BENCHMARK.md).
 
 ## Sources
 - Anthropic, *Skill authoring best practices* (Agent Skills docs)
@@ -84,7 +84,10 @@ A checklist says what to do; an example shows what good looks like, and agents f
 - **An output template per skill** in `assets/template.md`.
 - **Common mistakes** in every skill: the specific ways this work goes wrong.
 
+## v1.3: fixes from the benchmark
+The blind benchmark found six tasks where the skill-backed answer lost. Each loss became a specific change: sample-size checks and recomputing figures in `model-compare`, source precedence and audience filtering in `context-rag-debug`, finished drafts instead of templates in `ai-case-study`, and rehearsable model answers with sizing math in `ai-pm-interview-prep`. Details in BENCHMARK.md.
+
 ## Next steps
-1. **Benchmark.** For each skill, run 3 or more realistic tasks with and without the skill and grade the outputs blind against the skill's own checks.
+1. **Human grading.** Have experienced AI PMs grade a subset of the benchmark blind, and run each task several times.
 2. **Real use.** Apply `eval-suite`, `context-rag-debug` and `ai-cost-reliability` to a live feature and record what the skill missed.
 3. **Trigger tuning.** Run `evals/triggers.json` and adjust descriptions where skills load for the wrong request or fail to load for the right one.

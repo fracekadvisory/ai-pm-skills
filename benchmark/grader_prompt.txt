@@ -1,0 +1,13 @@
+You are a senior AI product leader acting as a blind reviewer. For each task folder listed below, a colleague's request is in task.md, two candidate deliverables are in A.md and B.md, and a checklist of what an expert answer should contain is in rubric.md.
+
+Task folders:
+{folders}
+
+For each folder:
+1. Read task.md, rubric.md, A.md and B.md. Read nothing else.
+2. For each checklist item, decide PASS or FAIL separately for A and for B. PASS only if the deliverable clearly and correctly does what the item says. Check any arithmetic yourself. Do not reward length, formatting or confident tone; reward correctness, judgment and usefulness to the colleague.
+3. Then decide which deliverable you would rather receive as the colleague (A, B, or tie) and say why in two or three sentences. Also note any factual or arithmetic errors in either.
+4. Write grade.json in that folder:
+{{"items":[{{"n":1,"A":"PASS","B":"FAIL","why":"..."}}, ...],"A_score":n,"B_score":n,"preferred":"A|B|tie","preference_reason":"...","errors":{{"A":"...","B":"..."}}}}
+
+Do not try to work out how A and B were produced. Return a one-line confirmation when all grade.json files are written.

@@ -1,0 +1,298 @@
+[
+ {
+  "skill": "ai-ux-risk-map",
+  "task": "clinic-sms",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "differing_items": [
+   "7:W"
+  ],
+  "reason": "B gives the colleague the analysis they asked for in a tighter form: per-step wrong-action vs missed-action costs, autonomy tied to those costs, explicit 'cannot do' statements and measurable over-reliance alerts. A has richer patient-facing scripts, staff-inbox design and a rollout plan, which are ",
+  "errors": {
+   "A": "No arithmetic errors. One minor internal inconsistency: A's rule says a pain-related cancellation is completed only if the patient insists and that the clinical path runs first, yet the mixed-message example has the AI cancel Thursday immediately. The visits-exhausted example promises a hold that A itself notes may not be supported.",
+   "B": "No factual or arithmetic errors found. The '>80% cleared as not clinical' alert may fire routinely, since B deliberately tunes the detector for false alarms. That is a threshold judgment, not an error."
+  }
+ },
+ {
+  "skill": "ai-ux-risk-map",
+  "task": "ap-invoices",
+  "with_score": 7,
+  "without_score": 5,
+  "preferred": "with",
+  "differing_items": [
+   "3:W",
+   "7:W"
+  ],
+  "reason": "A covers every item, frames each step by wrong vs missed cost, and gives concrete expansion gates and a rubber-stamping alert with seeded test invoices. B is strong on fraud controls, exception types and system permissions, and adds useful detail (straight-through caps, restricted accounts, regressi",
+  "errors": {
+   "A": "No errors found. 2,400/month is about 110 per business day and 18% of 2,400 is about 430, both correct. The $312 discount figure is illustrative.",
+   "B": "Arithmetic is right (18% is about 430; 25-30% of 2,400 is 600-720, given as ~600-700; 2/10 net 30 is about 36-37% annualized). Minor issues: B states that the two fraud attempts came from bank-change requests at that step, but this rests only on its own assumption. 'Often six figures' is unsupported. The '2-3% or 50/week, whichever is larger' sample rule always resolves to 50, since straight-through volume is about 400/week."
+  }
+ },
+ {
+  "skill": "model-compare",
+  "task": "clause-extraction",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "without",
+  "differing_items": [],
+  "reason": "Both reach the same sound recommendation (B plus a cap guardrail, rule out A, B vs C not separable on 30 contracts). A edges ahead with pre-committed decision gates, a properly sized and stratified test plan with threshold oversampling, a capacity check for the overnight window and shadow-mode rollo",
+  "errors": {
+   "A": "No arithmetic errors found (checked $36/$164/$760, $725 gap, 105 h serial run, ~15 and ~6 parallel, $128 saving, ~8 fields of 810, ~+/-1.5 pt CI). Minor imprecision: it treats the all-3-runs failure rate (20-40%) as roughly 8k/9k/16k contracts with errors per month, which overstates single-run error counts, since that metric counts a contract wrong if any one of three runs failed.",
+   "B": "It says A has '13 percentage points fewer contracts fully correct'; the actual gap is 17 points vs B (77-60) and 20 vs C (80-60). The assumptions contradict each other: they say 'no caching or batch discount' and then assume a ~50% batch discount. Other figures check out: 18/23/24 of 30, $7,100/$3,600 annual gap, 4.5x and 4.6x ratios, 400 contracts/month at 1%, $300-600 extra for C."
+  }
+ },
+ {
+  "skill": "model-compare",
+  "task": "recipe-plan",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "without",
+  "differing_items": [
+   "7:W"
+  ],
+  "reason": "B is the stronger plan for a safety-sensitive decision. Its allergy set is large enough to make 'zero violations' meaningful, and its human expert review comes with explicit judge-agreement thresholds and pairwise comparison, with owners and a rollout that includes complaint-rate guardrails. A is ti",
+  "errors": {
+   "A": "Arithmetic checks out (2.4M calls x $1/1k = $2,400/month; 3/n gives ~2% at 150 and ~10% at 30; (50+150)x3 = 600 runs). Judgment issue: with 50 core prompts, sampling noise (~+/-7 points on a pass rate) exceeds its 2-5 point gate tolerances. Its 3/n bound also counts 3 trials of the same prompt as independent.",
+   "B": "Arithmetic checks out (3/n: 300 -> ~1%, 1,000 -> 0.3%, 3,000 -> 0.1%). Judgment issues: the pairwise gate passes a candidate that wins or ties only 45% of the time, i.e. it loses 55%, which is very lenient for 'not worse'. Prompt-tuning only the candidates breaks the like-for-like comparison."
+  }
+ },
+ {
+  "skill": "context-rag-debug",
+  "task": "parental-leave",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "with",
+  "differing_items": [],
+  "reason": "Both pass every item. A is more disciplined: it records a failure type for each complaint, computes a real retrieval baseline from the logged cases, names what to check in each trace (including whether the salary figure was retrieved or made up), and writes a concrete regression case for every fix. ",
+  "errors": {
+   "A": "Baseline arithmetic is correct: recall@5 (1.0+0)/2=0.50, hit rate 0.50, MRR (0.5+0)/2=0.25. The token budget sums correctly to 4,750. It calls 4,750 'a little more' than today's ~3,000, but that is about 58% more, and the 3,000 figure covered retrieval only, not history. No factual errors.",
+   "B": "No arithmetic to check. Several inferences are stated as fact: that the overview ranked first because its wording matched the query more closely, and that the model 'went with the majority'. The summary calls the three other complaints 'the same kind of thing', which conflicts with its own classification into different types. It says FMLA 'typically runs concurrently' with paid leave, though it does tell HR to confirm that wording."
+  }
+ },
+ {
+  "skill": "context-rag-debug",
+  "task": "it-helpdesk-design",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "without",
+  "differing_items": [],
+  "reason": "Both pass every item. A is the more complete design: it adds a live incident/outage layer that short-circuits troubleshooting, explicit source-priority rules, audience filtering so the admin MFA runbook never reaches employees, scenario walkthroughs and a phased rollout. B is tighter, with clearer d",
+  "errors": {
+   "A": "No arithmetic errors. Its layer ranges total about 3.8k-8.2k, consistent with the 5-8k target. It describes Okta scopes as limited to 'the requesting user only', but Okta API scopes cannot restrict a token to one user. That restriction has to be the server-side binding that A describes elsewhere. The 20-30% dedupe reduction is flagged as an estimate.",
+   "B": "Budget arithmetic is correct (6,250), and the eval-set counts sum to 50. There is a small inconsistency: the budget table says ticket summaries are retrieved 'only in diagnosis flows', while section 4 says they are retrieved only when the KB has no strong match. No factual errors."
+  }
+ },
+ {
+  "skill": "ai-prototype",
+  "task": "call-to-crm",
+  "with_score": 7,
+  "without_score": 4,
+  "preferred": "with",
+  "differing_items": [
+   "1:W",
+   "4:W",
+   "5:W"
+  ],
+  "reason": "A frames one decision question with hard thresholds and a real Salesforce-history baseline, breaks the build into testable tasks, and traces prompt versions end to end, so the PM can run it and judge the outcome. B is sensible and has good field-level detail (append vs overwrite, relative-date resol",
+  "errors": {
+   "A": "A lists Paper process as part of MEDDICC. That 8-element list is MEDDPICC; MEDDICC has 7 elements and no Paper process. The eval-set count checks out (4+3+3+3+2+2+2+2+1=22). The 15k-token estimate for a 60-minute call is a reasonable rough figure. The Day 2 workload (tasks 3-7 plus error analysis on 40 transcripts plus writing and running the eval set) is very ambitious but is not an error.",
+   "B": "No arithmetic errors found. B correctly treats Paper Process as MEDDPICC-only. It labels the MEDDICC C as 'Competition' and gives it a separate long-text field from Competitors, which may duplicate data, but this is a design choice, not an error. The 'under 2 minutes' effort target is measured against a self-reported baseline, which weakens the comparison."
+  }
+ },
+ {
+  "skill": "ai-prototype",
+  "task": "listing-writer",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "differing_items": [
+   "3:W"
+  ],
+  "reason": "B gets the brokerage to a defensible answer inside the actual week. It has one drafting call plus a two-tier checker, per-task acceptance tests, versioned traces, and a learning note tied to a fair-housing gate. It also handles the realistic constraint that few new listings will appear by having age",
+  "errors": {
+   "A": "No arithmetic errors found. The fair-housing guidance is broadly consistent with HUD advertising guidance. Treating 'walking distance' as generally acceptable and 'mother-in-law suite' as a term to avoid are policy calls A correctly leaves to compliance. One inconsistency: the plan is framed as one week, but the learning readout depends on a 2-3 week pilot.",
+   "B": "Eval-set category counts do not match the cases listed. '6 facts' lists only 4 cases, and '10 fair housing' lists about 8 distinct cases unless each example note counts separately. The stated total (10+6+4+3+3+2=28) adds up correctly. The 1,000-character default is labelled as a configurable assumption, not a factual claim."
+  }
+ },
+ {
+  "skill": "agent-workflow-design",
+  "task": "recruiting-agent",
+  "with_score": 7,
+  "without_score": 4,
+  "preferred": "with",
+  "differing_items": [
+   "1:W",
+   "6:W",
+   "7:W"
+  ],
+  "reason": "A is the safer, more buildable design: tools are scoped so the risky actions are impossible in code, the permission matrix has an undo for every tool, and there is a launch-blocking eval suite covering injection and out-of-scope requests. B has good recruiting-ops judgment (criteria sign-off, post-o",
+  "errors": {
+   "A": "None material. Volume math is correct: 40 x 100-200 = 4,000-8,000 resumes a month.",
+   "B": "Volume math is correct: 40 x 100-300 = 4,000-12,000. Technical inaccuracies: Google domain-wide delegation cannot natively be scoped to a group, and the calendar.events scope cannot be limited to events the agent creates; both restrictions would have to be enforced in code. It also puts tentative HOLD events directly on interviewer calendars. 'Never rank or score' sits awkwardly with the recommendation buckets it produces."
+  }
+ },
+ {
+  "skill": "agent-workflow-design",
+  "task": "finance-recon",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "differing_items": [
+   "7:W"
+  ],
+  "reason": "B covers everything A does and adds the test plan A lacks. It is also tighter on the key control: the model can only propose, code recomputes the amount and re-runs the checks, and credits are issued under the approver's identity. A's answer to 'up to what?' is clearer and its calibration advice is ",
+  "errors": {
+   "A": "A contradicts itself: section 5.2 has the agent submit issue_credit to the Credits Service, while section 6 says the model that reads untrusted text cannot call the Credits Service. Tier ranges overlap at the boundaries ($50-$500, $500-$5,000). The limits arithmetic is consistent ($25,000/month is below 30 x $2,500).",
+   "B": "None material. The case 3 numbers are consistent: a 0.6% overcharge of $61.20 implies $10,200 in sales, and $61.20 correctly falls in tier B. The case 13 total of $560 does exceed the $500 cap."
+  }
+ },
+ {
+  "skill": "eval-suite",
+  "task": "contract-copilot",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "differing_items": [
+   "1:W"
+  ],
+  "reason": "A starts from lawyer-led error analysis of real traces, makes critical misses a true zero-tolerance gate across repeated trials, and gives ready-to-run regression cases for all three reported bugs. B is a strong metrics design, but it skips trace-based error analysis and allows a 5% critical-miss ra",
+  "errors": {
+   "A": "No arithmetic errors: the case-set counts sum to 150 and the 6/44/50 label split sums to 100. All targets and counts are marked as placeholders, which is appropriate.",
+   "B": "No factual or arithmetic errors. The critical-recall target of at least 95% conflicts somewhat with its own statement that a single critical miss is a serious failure."
+  }
+ },
+ {
+  "skill": "eval-suite",
+  "task": "judge-gate",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "with",
+  "differing_items": [],
+  "reason": "Both are correct and complete. B answers the three questions most directly: it leads with the rubric-standard 71% correction, shows how much the estimate moves with TPR/TNR uncertainty, translates it into about 250 bad summaries that passed last week, and gives a concrete interim gate. A adds valuab",
+  "errors": {
+   "A": "Small error: it says a 100/100 stratified sample would give about 3-4x more human-FAIL examples than the current 14. Using its own predictive values (about 20 fails from judge passes and 80 from judge fails), it would be about 100 fails, roughly 7x. All other figures are correct, including kappa 0.53, 0.668, the Rogan-Gladen 0.71 and the \u00b11.8-point error from the n = 2,000 sample.",
+   "B": "All arithmetic checks out (Wilson intervals, 0.71 correction, ~1,420/580/250/110/1,560 breakdown, the sensitivity table, and the 65% human pass rate with its 50-78% interval). It says the figures were 'computed with scripts/judge_agreement.py', which cannot be verified here and may not exist for the colleague. The 40-89% range comes from corner combinations of TPR and TNR, not a formal interval."
+  }
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "meeting-notes",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "with",
+  "differing_items": [],
+  "reason": "Both get the economics right and reach the same core conclusions, but B adds an operational failure plan, latency budget and concrete alerts that A lacks, and its pooled-hours pricing is metered on the actual cost driver with worked margins at each usage level. A's strengths (blended 90/10 view, de-",
+  "errors": {
+   "A": "No arithmetic errors found; all cost, margin, break-even, blended and scenario figures check out. The $0.004 and $0.0025/min transcription rates and the smaller-model price are labeled assumptions.",
+   "B": "No material arithmetic errors; caching saving ($0.008), lever margins, overage and team-of-10 figures verify. Minor: claim that 'every usage level is profitable' under the 25-hour allowance holds only after levers 1-2 (at baseline cost 25 hours = $12.26 > $12). References to cost_model.py, model-compare and eval-suite assume tools the colleague may not have."
+  }
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "rebooking",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "differing_items": [
+   "6:W"
+  ],
+  "reason": "A is more complete and actionable: it quantifies cost per successful rebooking across designs, ties the 429 handling to the loop-inflation mechanism, and gives a detailed failure table and alert set including the non-idempotent booking commit. B has a better diagnose-first phase and a useful risks s",
+  "errors": {
+   "A": "Path B cost of $0.077 does not reconcile with A's own per-step assumptions (5 large calls at 9,000 input, 60% cached, 250 output = ~$0.081 before the router). The 20x-day figure computed as 20 x $0.029 / $0.222 is ~2.6x, not 2.7x (2.7x only on a per-successful basis). Path A $0.0036 rests on unstated token sizes. Token counts are invented but labeled as assumptions.",
+   "B": "Capacity after caching (25-33 rebookings/s) uses 50 req/s although B sets the limiter at 45 req/s (should be ~22.5-30/s). Summary attributes the 9x bill to retries, while B's own assumptions attribute most of it to volume (~7.3x) with only ~20-25% per-session inflation. Other arithmetic (12.5/s, 7.33x, 0.625 sessions/s, 3.5 calls) is correct."
+  }
+ },
+ {
+  "skill": "ai-product-strategy",
+  "task": "restaurant-books",
+  "with_score": 7,
+  "without_score": 3,
+  "preferred": "with",
+  "differing_items": [
+   "1:W",
+   "4:W",
+   "6:W",
+   "7:W"
+  ],
+  "reason": "B does the strategic work the colleague needs: it labels assumptions, stress-tests against better models and Intuit/Toast copying, proves margin with a correct cost table, and sets dated numeric kill criteria. A is a thorough, sensible product plan with good architecture choices (own ledger plus QBO",
+  "errors": {
+   "A": "No arithmetic errors (800 x $175 x 12 = $1.68M ARR; 2,000 x $175 x 12 = $4.2M ARR both check). No margin analysis despite a human-reviewed tier, whose cost is the main economic risk A itself names.",
+   "B": "Arithmetic checks out (cost table, 87%/46%/13% margins, 20% x 8,000 x $149 x 12 = $2.86M ARR). Internal inconsistencies: invoice capture is listed as Phase 2, yet the $149 Phase 1 price includes 300 invoice pages and the cost model includes invoice reading; the accountant multi-client view is Phase 2 though Phase 1 relies on accountant approval of the close."
+  }
+ },
+ {
+  "skill": "ai-product-strategy",
+  "task": "resume-app",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "differing_items": [
+   "5:W"
+  ],
+  "reason": "Both reach the same honest verdict and similar wedge (vertical plus institutional buyer, grounded 'nothing invented' generation). A is more useful to the founders because it quantifies why consumer economics fail and what sponsored seats must cost, and its kill criteria are dated and numeric. B is c",
+  "errors": {
+   "A": "No arithmetic errors found (76% and -113% margins, $48 lifetime revenue, $75 heavy and $12 typical seat costs, 85-90% margin at $100, 12 weeks from early January to 31 March 2027 all check). Minor: at the low end of the sponsored range ($60), a heavy seat ($75 model cost) is negative margin; A covers this only by saying to cap usage.",
+   "B": "No factual or arithmetic errors found; it contains almost no numbers to check. The kill rule ('no institution will pay and consumer CAC exceeds what a single user pays') has no measured threshold for the consumer test."
+  }
+ },
+ {
+  "skill": "ai-case-study",
+  "task": "triage-notes",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "without",
+  "differing_items": [],
+  "reason": "Both are honest about the CSAT, cost and first-response figures, but A is a finished, usable case study that already includes the failure story, a lesson learned and correct sample-size confidence intervals. B is largely a template with more than a dozen placeholders, including in core sections like",
+  "errors": {
+   "A": "No arithmetic errors: \u00b14.7 pts for 22% at n=300 and \u00b13.2 pts for 7% at n=250 check out, and the intervals do not overlap. The body states as fact that the before and after samples used 'the same kind of check' and are 'directly comparable', which the notes do not establish; this is flagged only in the assumptions. The '94% offline vs 93% in production' comparison sets classifier test accuracy against an end-to-end misroute rate, so it is loosely framed. The example billing+login ticket is invented but labeled illustrative in the notes.",
+   "B": "No arithmetic errors. Its suggested CSAT wording says 'support CSAT', but the notes say company CSAT (minor mislabel). 'LLM judge: none' is inferred, not stated in the notes."
+  }
+ },
+ {
+  "skill": "ai-case-study",
+  "task": "search-notes",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "differing_items": [
+   "3:W"
+  ],
+  "reason": "B reads more polished, but it gives no failure story and adds unsupported first-person narrative ('ended debates', 'treated this as a requirement from day one', 'hybrid beats pure semantic') that an interviewer could probe and break. It also states causal attribution firmly in the body while the arm",
+  "errors": {
+   "A": "None found. The 22-point gain is correct, and A explicitly notes the test changed both components together.",
+   "B": "Arithmetic is correct (22 pts; 22/41 = 53.7%, about 54%; 'about half again as often' is roughly right at 1.54x). The body asserts the lift is causally attributable while the notes' wording ('went 41% -> 63% over 8 weeks') is ambiguous; this is flagged only in the back notes. The 'What I learned' bullets and the 'from day one' statements are invented narrative presented as the author's experience."
+  }
+ },
+ {
+  "skill": "ai-pm-interview-prep",
+  "task": "autonomy-answer",
+  "with_score": 6,
+  "without_score": 7,
+  "preferred": "without",
+  "differing_items": [
+   "4:O"
+  ],
+  "reason": "Both diagnose the same core gap correctly, but A gives the candidate more to practise with: a full spoken model answer, a concrete action map with autonomy tiers, and prepared follow-ups including how to set the threshold. B is tighter and its rubber-stamp guardrail is a sharp point, but it never ad",
+  "errors": {
+   "A": "No factual or arithmetic errors found ($40 x 500 = $20,000 > $2,000 checks out). The 98% precision bar is illustrative and labelled as such.",
+   "B": "No arithmetic errors. Minor overstatement: NPS does not necessarily rise when the agent does more wrong; adoption/engagement do, NPS may fall."
+  }
+ },
+ {
+  "skill": "ai-pm-interview-prep",
+  "task": "margin-answer",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "without",
+  "differing_items": [
+   "4:W"
+  ],
+  "reason": "B's sizing math (AI cost going from about 9% to 27% of revenue, so per-unit cost must fall by about two-thirds to restore 70% at flat revenue) exposes the structural seat-vs-usage pricing mismatch, and its model answer sequences levers by speed and risk, with B2B renewal and contract handling. A has",
+  "errors": {
+   "A": "None found; 70% to 52% is correctly an 18-point drop.",
+   "B": "Arithmetic verified: n+a=30, n+3a=48 gives a=9, n=21, and AI cost must fall from 27 to 9 points (about two-thirds) for 70% at flat revenue. This depends on the stated assumptions (flat revenue, fixed non-AI COGS, AI cost proportional to usage), which B discloses. 'Usually meaningful savings with no quality impact' for quick wins is stated more confidently than it can be known."
+  }
+ }
+]

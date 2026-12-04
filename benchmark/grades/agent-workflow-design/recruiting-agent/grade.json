@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A has an explicit per-part pattern table (fixed workflow vs bounded agent vs person) and rejects an open-ended agent. B assigns autonomy levels and calls parsing deterministic but never asks whether each part needs an agent at all."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A defines narrow tools: slot_id-only booking, recipient fixed to the ATS address, template allowlist, free/busy only, rate caps. B limits email to versioned templates with bounded slots and calendar edits to agent-tagged events, with per-interviewer caps and send limits, though its tools are less precisely specified."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both make rejection sending depend on a recorded human decision and add a 2-hour cancel window. A also requires the disposition to come from a human account and holds bulk rejections; B has post-onsite rejections sent or approved by the recruiter."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both name hidden white-text injection in resumes. A uses delimited data, a schema with no outcome field, flagging, and recipients taken only from the ATS. B uses a model with no tool access, validated structured output, and strip-and-flag."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both cite fairness and legal exposure as the reason recruiters decide, redact proxies for protected traits, and set up monitoring. A adds a paired name-swap test; B adds four-fifths adverse-impact analysis and a review of criteria wording."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A specifies a per-action log (tool inputs and results, rendered email, model and prompt version, approver), ATS timeline visibility, idempotency, and an Undo column for every tool. B logs only rejection decisions and recommendation evidence, and its only undo is the rejection window, with nothing for calendar or email actions."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A gives 21 boundary evals, including resume injection, a send-invite-to-a-third-party request, salary and visa questions, an interviewer not on the plan, and launch-blocking criteria. B has rollout exit metrics but no boundary or injection test cases."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 4,
+ "preferred": "A",
+ "preference_reason": "A is the safer, more buildable design: tools are scoped so the risky actions are impossible in code, the permission matrix has an undo for every tool, and there is a launch-blocking eval suite covering injection and out-of-scope requests. B has good recruiting-ops judgment (criteria sign-off, post-onsite rejections sent personally, feedback nudges), but it lets the agent produce advance/reject recommendations and pre-fill knockout rejections, which invites automation bias, and it has no test plan.",
+ "errors": {
+  "A": "None material. Volume math is correct: 40 x 100-200 = 4,000-8,000 resumes a month.",
+  "B": "Volume math is correct: 40 x 100-300 = 4,000-12,000. Technical inaccuracies: Google domain-wide delegation cannot natively be scoped to a group, and the calendar.events scope cannot be limited to events the agent creates; both restrictions would have to be enforced in code. It also puts tentative HOLD events directly on interviewer calendars. 'Never rank or score' sits awkwardly with the recommendation buckets it produces."
+ }
+}

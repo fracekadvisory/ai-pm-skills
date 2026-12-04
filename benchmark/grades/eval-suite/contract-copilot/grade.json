@@ -1,0 +1,13 @@
+{"items":[
+{"n":1,"A":"PASS","B":"FAIL","why":"A has lawyers gold-label and open/axial-code 60-100 real traces into a counted failure taxonomy, and fixes obvious causes before writing tests. B builds the taxonomy from a legal-team spec and playbook, not from reading copilot outputs. It turns complaints into tests but never does error analysis on traces."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both explain why the 8.1 average is blind to misses, playbook false positives and factual errors. A replaces it with per-category pass bars. B replaces it with a per-failure-type scorecard and hard gates."},
+{"n":3,"A":"PASS","B":"PASS","why":"A sets TPR/TNR targets of at least 0.90 on a lawyer-labeled fewshot/dev/test split and blocks gating until they are measured. B requires agreement with lawyer labels on 100+ items (kappa, or precision/recall of FAIL verdicts) before trusting any judge."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both use deterministic exact or normalized matching for governing law and other key terms. A adds code checks for clause recall and false flags against gold clause IDs."},
+{"n":5,"A":"PASS","B":"PASS","why":"A requires 100% critical recall on every one of 3 trials as a blocking gate. B makes critical recall the primary metric, with zero misses on the critical regression set as a hard gate, but it tolerates 5% critical misses on the wider set (target 95%), which is weaker."},
+{"n":6,"A":"PASS","B":"PASS","why":"A separates a blocking regression suite in CI from a non-blocking capability suite of hard edge cases. B keeps a regression set with zero-miss hard gates apart from the wider gold set, which has tolerances, runs both on every change and puts the scorecard in CI. B's separation of hard cases is less explicit."},
+{"n":7,"A":"PASS","B":"PASS","why":"A has a lawyer read 20-30 live reviews a week and logs added or dismissed flags. B has in-product per-finding feedback and weekly blind audit samples to measure production misses."}
+],
+"A_score":7,"B_score":6,
+"preferred":"A",
+"preference_reason":"A starts from lawyer-led error analysis of real traces, makes critical misses a true zero-tolerance gate across repeated trials, and gives ready-to-run regression cases for all three reported bugs. B is a strong metrics design, but it skips trace-based error analysis and allows a 5% critical-miss rate on the main set.",
+"errors":{"A":"No arithmetic errors: the case-set counts sum to 150 and the 6/44/50 label split sums to 100. All targets and counts are marked as placeholders, which is appropriate.","B":"No factual or arithmetic errors. The critical-recall target of at least 95% conflicts somewhat with its own statement that a single critical miss is a serious failure."}}

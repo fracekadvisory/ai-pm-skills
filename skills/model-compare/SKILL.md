@@ -22,8 +22,9 @@ See `references/example.md` for a complete worked example, and use `assets/templ
 4. **Score quality** against the task's definition of good, as pass/fail per criterion (3 to 5 criteria). If a model grades, validate it against your own labels first (see `eval-suite`, judge validation) and do not let a model grade its own outputs without that check.
 5. **Measure consistency**: for each prompt, did all trials pass? A model that passes 90% on average but flips on the same prompt is riskier than its average suggests.
 6. **Compute cost** per call and per 1,000 calls from real token counts. Note how prompt caching (repeated system prompts and documents) and batch processing (work that can wait) would change it; these often matter more than the list price gap between models.
-7. **Look at the failures**, not just the averages. Which model fails on the cases that matter most?
-8. **Recommend** one model, or a routing rule (a small model for classification or extraction, a larger one for hard reasoning or drafting), with the trade-off stated and the eval that will guard it.
+7. **Check the sample can answer the question.** With n prompts, a pass rate has a margin of error of roughly ±1/√n (50 prompts ≈ ±14 points, 400 ≈ ±5). If the gap you care about is smaller than that, the comparison cannot decide it: add prompts, or say the models are not distinguishable yet. Trials on the same prompt are not independent prompts. For must-pass categories (safety, allergies, money), size the set so zero failures means something: zero failures in n cases bounds the true rate at about 3/n.
+8. **Look at the failures**, not just the averages. Which model fails on the cases that matter most?
+9. **Recommend** one model, or a routing rule (a small model for classification or extraction, a larger one for hard reasoning or drafting), with the trade-off stated and the eval that will guard it. Say how it rolls out (shadow mode or a small share of traffic first) and whether the volume fits the time window and rate limits.
 
 ## Common mistakes
 - Choosing from public leaderboards instead of the product's own tasks
@@ -38,7 +39,8 @@ A table per model: instruction pass rate, quality pass rate, consistency (share 
 ## Checks
 - Every model ran the same prompts, settings and number of trials
 - Any model grader was checked against human labels
-- Costs use measured tokens and current prices
+- Costs use measured tokens and current prices, and every figure in the write-up has been recomputed once; cost assumptions (caching, batch) are stated once and used consistently
+- The sample size can detect the differences the decision depends on
 - The recommendation names the failure cases that decided it
 
 ## Script

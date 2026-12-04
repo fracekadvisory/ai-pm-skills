@@ -37,10 +37,12 @@ Ask one question at a time. Let the candidate answer in full before giving feedb
 Check whether acceptance rose because reps are rubber-stamping (review time and edits fell). Segment complaints by whether the reply was AI-drafted and sent unchanged. Read a sample of complained-about replies and label the first failure in each: wrong facts (retrieval or reasoning), wrong tone, or wrong action. Check whether a prompt, model or knowledge change shipped when complaints started. Likely fixes: show sources, require edits or approval on high-risk categories, add the failing replies as eval cases, and track complaints per accepted suggestion as the guardrail metric.
 
 ## Feedback on each answer
-Score 1 to 5 on structure, evidence, trade-offs, measurement, and use of real experience. Give the single most valuable improvement, and a stronger version of one sentence from their answer. Keep a running list of patterns across answers and summarize them at the end of the session.
+Score 1 to 5 on structure, evidence, trade-offs, measurement, and use of real experience. Give the single most valuable improvement, and a stronger version of one sentence from their answer. Then give a **model answer the candidate can say out loud** (about 2 minutes), not just an outline. Point at every vague part of their answer ("some amount", "look at the data") and show how to make it specific. When the question has numbers, do the sizing math in the model answer; interviewers reward it. Keep a running list of patterns across answers and summarize them at the end of the session.
 
 ## Common mistakes
 - Giving feedback before the candidate finishes, or without a follow-up question
 - Praising generally instead of naming one specific improvement
 - Supplying experience the candidate did not describe
 - Accepting averages and generic frameworks without asking how they would know
+- Coaching with an outline when the candidate needs an answer they can rehearse
+- Skipping the arithmetic in questions about cost, margin or volume

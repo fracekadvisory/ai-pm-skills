@@ -1,0 +1,16 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"A samples a 50-prompt core set from production logs, stratified by restriction type, plus a 100-150 adversarial allergy set (hidden allergens, synonyms, conflicts, impossible pantries, injection). B uses a ~500 stratified production sample plus a 1,000+ allergy stress set, a food-safety set, and production failures."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both make allergy and restriction safety a separate hard gate (A: 0 violations raw and after guardrail; B: zero confirmed severe violations plus not worse than baseline) and use deterministic checks plus a judge."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both run 3 trials per prompt per model. A adds a consistency gate."},
+{"n":4,"A":"PASS","B":"PASS","why":"A defines code checks plus 4 pass/fail judge criteria and validates the judge against two human labelers on ~100 outputs (no agreement threshold given). B defines a 1-5 rubric, pairwise comparison, ~300 human expert reviews per candidate, and a kappa >= 0.6 / 85-90% agreement threshold for trusting the judge."},
+{"n":5,"A":"PASS","B":"PASS","why":"A gives cost per call from measured input and output tokens, $ per 1,000, cached vs uncached reporting, output-length effects, and a routing savings formula. B measures average tokens and cost per recipe, notes output length, and covers caching and restriction-based routing tied to traffic share."},
+{"n":6,"A":"PASS","B":"PASS","why":"A sets ordered gates with thresholds and 'cheapest passing' before running. B has a decision-rule table to 'agree on before running'."},
+{"n":7,"A":"PASS","B":"FAIL","why":"A fixes the prompt, temperature and max tokens across models, and any stronger-prompt variant is also run on the large model. B starts with production settings but then prompt-tunes only the leading cheaper candidates, not the baseline, which confounds model and prompt in the comparison."}
+],
+"A_score":7,"B_score":6,
+"preferred":"B",
+"preference_reason":"B is the stronger plan for a safety-sensitive decision. Its allergy set is large enough to make 'zero violations' meaningful, and its human expert review comes with explicit judge-agreement thresholds and pairwise comparison, with owners and a rollout that includes complaint-rate guardrails. A is tighter and better controlled, but its 50-prompt core set is too small to detect the 2-5 point quality differences its gates depend on. B needs two fixes: tune the baseline prompt too, and set a stricter pairwise threshold.",
+"errors":{
+"A":"Arithmetic checks out (2.4M calls x $1/1k = $2,400/month; 3/n gives ~2% at 150 and ~10% at 30; (50+150)x3 = 600 runs). Judgment issue: with 50 core prompts, sampling noise (~+/-7 points on a pass rate) exceeds its 2-5 point gate tolerances. Its 3/n bound also counts 3 trials of the same prompt as independent.",
+"B":"Arithmetic checks out (3/n: 300 -> ~1%, 1,000 -> 0.3%, 3,000 -> 0.1%). Judgment issues: the pairwise gate passes a candidate that wins or ties only 45% of the time, i.e. it loses 55%, which is very lenient for 'not worse'. Prompt-tuning only the candidates breaks the like-for-like comparison."}
+}

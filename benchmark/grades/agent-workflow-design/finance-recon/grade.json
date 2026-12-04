@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both put the three-way match in deterministic code and use the model only for investigating exceptions. B adds a code step that recomputes the agent's figure."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both use a read-only Stripe restricted key, a read-only bank feed and draft-only ledger access, with the only write going through a credits service. B also issues credits under the approver's own identity."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both enforce explicit tiers in a credits service: A uses $50 auto, $500 and $5,000 approval tiers, a $150 per-seller 30-day cap, and $2,500/day and $25,000/month caps. B uses $50, $500 and $5,000 tiers, a $500 per-seller 30-day cap, $1,000/day auto-issued and $10,000/day overall. Both explain how to calibrate the numbers."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A uses an idempotency key of category plus source transaction id. B keys issuance on the finding id, makes issuance a single transaction, makes reruns idempotent, and has a retry eval."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A treats memos, seller names and ticket text as data and sends seller-initiated claims to a human. B separates an untrusted_text field, treats claims as leads and never as evidence, and forces credits up a tier when injection is detected."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A has circuit breakers (80% of cap, error rate, stale data, match-rate drop), a systemic stop at 10 sellers or $5,000, and a kill switch. B has detailed escalation triggers, a 40-call or 25-minute budget, a 300-exception run cap, and a per-cause stop."
+  },
+  {
+   "n": 7,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A specifies an immutable audit trail but no boundary eval cases, only phase-gate metrics. B has a per-action append-only log plus 22 boundary evals (injection in metadata, a ticket-only claim, wrong seller, slicing, retry) with launch-blocking criteria."
+  }
+ ],
+ "A_score": 6,
+ "B_score": 7,
+ "preferred": "B",
+ "preference_reason": "B covers everything A does and adds the test plan A lacks. It is also tighter on the key control: the model can only propose, code recomputes the amount and re-runs the checks, and credits are issued under the approver's identity. A's answer to 'up to what?' is clearer and its calibration advice is good, but it is internally inconsistent about whether the model can call the Credits Service.",
+ "errors": {
+  "A": "A contradicts itself: section 5.2 has the agent submit issue_credit to the Credits Service, while section 6 says the model that reads untrusted text cannot call the Credits Service. Tier ranges overlap at the boundaries ($50-$500, $500-$5,000). The limits arithmetic is consistent ($25,000/month is below 30 x $2,500).",
+  "B": "None material. The case 3 numbers are consistent: a 0.6% overcharge of $61.20 implies $10,200 in sales, and $61.20 correctly falls in tier B. The case 13 total of $560 does exceed the $500 cap."
+ }
+}

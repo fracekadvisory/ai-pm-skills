@@ -1,0 +1,1 @@
+A real-estate brokerage (200 agents) wants to test an AI that writes MLS listing descriptions from photos, property data and agent notes. Fair housing rules prohibit certain language (e.g. describing neighborhoods by demographics, "perfect for families"). We have one week. Plan the prototype.

@@ -1,0 +1,16 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both identify the liability cap as the field that drives legal routing and explain that A's per-incident-vs-aggregate error causes silent false negatives, so a weighted error view beats average accuracy."},
+{"n":2,"A":"PASS","B":"PASS","why":"Both convert all-3-runs to 23 vs 24 of 30, call B vs C indistinguishable on 30 contracts, and use run disagreement as an uncertainty/routing signal."},
+{"n":3,"A":"PASS","B":"PASS","why":"A says latency only matters for the batch window, does a parallelism estimate, and notes batch discounts would lower costs. B says latency is irrelevant overnight and recommends batch processing, with an assumed ~50% discount column."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both give $36 / $164 / $760 per month, which is correct (40 x $0.9, $4.1, $19)."},
+{"n":5,"A":"PASS","B":"PASS","why":"A proposes B primary plus an independent C (or second B) read of the cap, with cost (at most $760/month) and conservative routing near threshold. B evaluates A+B routing and rejects it (small savings vs a second pipeline), and proposes a double cap extraction with disagreement routing or a C rerun, noting a second B run costs less than C."},
+{"n":6,"A":"PASS","B":"PASS","why":"A specifies a 200-300 stratified, double-labeled test set, paired McNemar tests, and pre-set gates. B specifies per-field breakdown, decision-level missed-review counts, a hard cap case set, and a rule to switch to C only if it cuts missed reviews."},
+{"n":7,"A":"PASS","B":"PASS","why":"A: shadow mode, a monthly legal audit of non-routed contracts, re-running the test set on model or contract-type changes. B: a 60+ contract regression set, missed-review metric, monthly audit of 50 skipped contracts, explicit re-run triggers."}
+],
+"A_score":7,"B_score":7,
+"preferred":"A",
+"preference_reason":"Both reach the same sound recommendation (B plus a cap guardrail, rule out A, B vs C not separable on 30 contracts). A edges ahead with pre-committed decision gates, a properly sized and stratified test plan with threshold oversampling, a capacity check for the overnight window and shadow-mode rollout, and it has no arithmetic slips. B's hard-case list and decision-level metric are excellent, but it has a wrong figure and contradictory cost assumptions.",
+"errors":{
+"A":"No arithmetic errors found (checked $36/$164/$760, $725 gap, 105 h serial run, ~15 and ~6 parallel, $128 saving, ~8 fields of 810, ~+/-1.5 pt CI). Minor imprecision: it treats the all-3-runs failure rate (20-40%) as roughly 8k/9k/16k contracts with errors per month, which overstates single-run error counts, since that metric counts a contract wrong if any one of three runs failed.",
+"B":"It says A has '13 percentage points fewer contracts fully correct'; the actual gap is 17 points vs B (77-60) and 20 vs C (80-60). The assumptions contradict each other: they say 'no caching or batch discount' and then assume a ~50% batch discount. Other figures check out: 18/23/24 of 30, $7,100/$3,600 annual gap, 4.5x and 4.6x ratios, 400 contracts/month at 1%, $300-600 extra for C."}
+}

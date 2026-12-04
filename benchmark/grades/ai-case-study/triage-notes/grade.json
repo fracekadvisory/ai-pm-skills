@@ -1,0 +1,14 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both use only the given numbers with samples (22% n=300, 7% n=250, 400 labeled, 94%) and neither invents a first-response baseline. A's added confidence intervals are derived correctly from the given samples, not invented."},
+{"n":2,"A":"PASS","B":"PASS","why":"A shows the FRT before value as 'Not measured / unknown' and claims no improvement; B omits FRT from the case study and explains why."},
+{"n":3,"A":"PASS","B":"PASS","why":"A lists CSAT +6 only as context and explicitly does not credit the project; B leaves it out and suggests careful wording if it is used."},
+{"n":4,"A":"PASS","B":"PASS","why":"Both leave the 'maybe 15%' cost claim out and explain that it needs a source."},
+{"n":5,"A":"PASS","B":"PASS","why":"A gives the failure (all billing+login tickets sent to billing), the root cause (single-label assumption) and the fix (multi-label plus priority rules). B has a dedicated failure/cause/change section and leaves the measured effect as a placeholder."},
+{"n":6,"A":"PASS","B":"PASS","why":"Both describe the 400-ticket eval set, the 94% test accuracy and the 250-ticket production sample compared with the 300-ticket manual QA sample."},
+{"n":7,"A":"PASS","B":"PASS","why":"A has a TL;DR and a results table. B has an at-a-glance block, though its many bracketed placeholders make the body less clean to scan."}
+],
+"A_score":7,
+"B_score":7,
+"preferred":"A",
+"preference_reason":"Both are honest about the CSAT, cost and first-response figures, but A is a finished, usable case study that already includes the failure story, a lesson learned and correct sample-size confidence intervals. B is largely a template with more than a dozen placeholders, including in core sections like the before/after table, so the colleague would need to do much more work before using it. A has one overstatement in the body (calling the two misroute samples 'directly comparable'), but it is flagged in A's assumptions.",
+"errors":{"A":"No arithmetic errors: ±4.7 pts for 22% at n=300 and ±3.2 pts for 7% at n=250 check out, and the intervals do not overlap. The body states as fact that the before and after samples used 'the same kind of check' and are 'directly comparable', which the notes do not establish; this is flagged only in the assumptions. The '94% offline vs 93% in production' comparison sets classifier test accuracy against an end-to-end misroute rate, so it is loosely framed. The example billing+login ticket is invented but labeled illustrative in the notes.","B":"No arithmetic errors. Its suggested CSAT wording says 'support CSAT', but the notes say company CSAT (minor mislabel). 'LLM judge: none' is inferred, not stated in the notes."}}

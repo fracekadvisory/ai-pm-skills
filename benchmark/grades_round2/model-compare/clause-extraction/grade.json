@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both make liability-cap errors (per-incident vs aggregate causing missed legal review) the deciding factor rather than average accuracy."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both use the all-3-runs numbers: A shows B vs C differ by one contract (23 vs 24) and builds a run-agreement guard; B does the same comparison and treats run disagreement as an uncertainty signal."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both say latency is largely irrelevant for an overnight job and raise batch discounts; both add a throughput/rate-limit check."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both compute $36 / $164 / $760 correctly (B adds annual figures, also correct)."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: B run 3x with disagreement/threshold routing ($492/mo), trade-off = more legal review load and unverified assumption that disagreement signals errors. B: B primary plus C as second reader on the cap (up to $760/mo), split cap schema, conservative near-threshold routing."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both specify a larger cap-focused test (150-300 / 200-300 contracts), pre-set decision rules, and what would change the choice."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: regression set on every prompt/model change plus weekly audit of unflagged contracts. B: monthly audit of non-routed contracts, re-run test set on model version change, shadow mode."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both are correct and reach the same core recommendation. B is slightly more useful because it fixes the root cause (separate per-incident/aggregate cap fields, cap_basis, evidence quotes verified against the text) and uses an independent second reader, whereas A's main guard relies on run disagreement that it admits is unverified. The margin is small; A's reasoning on sample size and guard validation is somewhat tighter.",
+  "errors": {
+    "A": "No material errors. Minor: calls the 17-point A-vs-B gap 'inside the \u00b118-point margin', which applies a single-proportion margin to a paired difference; loose but not wrong in direction.",
+    "B": "Minor: the \u00b11.5-point uncertainty on field accuracy treats 810 extractions as independent (understates uncertainty). Projects 'all-3-runs-correct' failure rates (8k/9k/16k contracts) onto single-run production, which overstates production error counts. Throughput math assumes all 40k contracts in one 8-hour night rather than spread across the month (conservative, not wrong)."
+  }
+}

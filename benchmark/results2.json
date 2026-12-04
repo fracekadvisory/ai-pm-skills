@@ -1,0 +1,44 @@
+[
+ {
+  "key": "model-compare/clause-extraction",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "without",
+  "reason": "Both are correct and reach the same core recommendation. B is slightly more useful because it fixes the root cause (separate per-incident/aggregate cap fields, cap_basis, evidence quotes verified against the text) and uses an independent second reader, whereas A's main guard relies on run disagreement that it admits is unverified. The margin is small; A's reasoning on sample size and guard validation is somewhat tighter."
+ },
+ {
+  "key": "model-compare/recipe-plan",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "with",
+  "reason": "Both cover the rubric. A is tighter and easier to act on: it starts by checking whether caching and output trimming close the gap, gives a concrete cost formula and sample-size reasoning, and sets crisp numeric gates. B has a richer stress set and a food-safety layer, but its pairwise gate (win-or-tie at least 45%) would pass a model that loses most comparisons, and its eval/human-review scope is heavier than needed to decide."
+ },
+ {
+  "key": "ai-pm-interview-prep/autonomy-answer",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "without",
+  "reason": "Both are accurate and full-coverage. B is a bit more useful for prep: its action map and autonomy tiers give the candidate a reusable framework, and its four follow-ups come with answer sketches. A is tighter, with a sharper sizing example, and would also serve the candidate well."
+ },
+ {
+  "key": "ai-pm-interview-prep/margin-answer",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "reason": "A ties every recommendation to arithmetic the candidate can reproduce out loud (cost per $100, the AI-cost multiple, the size of cut needed, routing savings). It also scores the answer on clear dimensions, which makes the gap legible. B is broader on B2B context, clarifying questions and follow-ups, but its single score and more generic structure make it less actionable for this specific answer."
+ },
+ {
+  "key": "ai-case-study/triage-notes",
+  "with_score": 7,
+  "without_score": 7,
+  "preferred": "with",
+  "reason": "Both handle the uncertain numbers well, but B is more defensible in an interview. It says the 22% and 7% come from separate samples and are not a controlled comparison. A's body states they are 'directly comparable', even though its own notes admit this is an assumption. A is richer (interview talking points, prep questions), but it also adds invented specifics, such as the example ticket text, the claim that login is usually the blocker, and personal 'lessons' that are not in the notes. B leaves placeholders instead."
+ },
+ {
+  "key": "context-rag-debug/it-helpdesk-design",
+  "with_score": 7,
+  "without_score": 6,
+  "preferred": "with",
+  "reason": "A makes the placement decisions explicit and costs them exactly. It ties the MFA guarantee to architecture, and it turns predicted failure modes into named eval cases with a before/after retrieval baseline, which makes it more directly buildable. B is strong on security (untrusted retrieved text, output filtering, secrets scrubbing) and ticket processing, but it is looser on budget and on no-answer behavior."
+ }
+]

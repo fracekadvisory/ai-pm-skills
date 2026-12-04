@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: 'this is a prompt on a public model... Do not build the generic consumer app.' B section 3.1: 'Tailoring a resume to a job post is a prompt' that any user can do in a free chatbot."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A has an explicit stress-test section (better model next year; incumbent copy by LinkedIn/job boards/chatbots) listing what survives. B applies the same test in 3.1-3.2 (model improvements erode any quality lead; job platforms building it into the apply flow) and in the risk table, though less as a labeled test."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both name distribution (outplacement, career centers, transition programs), workflow (tracker/career record), domain assets, trust, and outcome data, each with a mechanism. A adds a metric per route; B orders paths by achievability and states each path's limit."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A says interview-outcome data is sparse, delayed, self-reported and confounded, so not an advantage, and names edit accept/reject signals as the data that does improve drafts. B's Path D makes the same distinction and says outcome data is only an asset at volume with reliable capture (email/calendar detection)."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A computes consumer unit economics ($24/mo: 76% margin typical, about -113% heavy; ~$48 lifetime revenue vs costly CAC) and sponsored-seat economics; arithmetic checks. B discusses episodic churn, CAC and billing trust qualitatively and proposes pricing structures (one-time pass, per seat) but gives no price points, model cost or margin, so it does not do unit economics."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A recommends one wedge with a bulk buyer (military-to-civilian or outplacement) and an 8-week build scope with a not-building list. B recommends one vertical with institutional buyers and the career record as the core object."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A gives dated kill criteria (31 March 2027) with numeric thresholds: 60% blind recruiter preference, 2 signed pilots after 30 conversations, 40% seat activation, zero invented claims, CAC under 1.5x 60-day revenue. B gives a 12-week validation table with a pass signal per step and a kill/pivot rule, less quantified but clear tests."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 6,
+ "preferred": "A",
+ "preference_reason": "Both reach the same honest verdict and similar wedge (vertical plus institutional buyer, grounded 'nothing invented' generation). A is more useful to the founders because it quantifies why consumer economics fail and what sponsored seats must cost, and its kill criteria are dated and numeric. B is clearer prose with good 'honest expectations' framing, but its economics and kill thresholds stay qualitative.",
+ "errors": {
+  "A": "No arithmetic errors found (76% and -113% margins, $48 lifetime revenue, $75 heavy and $12 typical seat costs, 85-90% margin at $100, 12 weeks from early January to 31 March 2027 all check). Minor: at the low end of the sponsored range ($60), a heavy seat ($75 model cost) is negative margin; A covers this only by saying to cap usage.",
+  "B": "No factual or arithmetic errors found; it contains almost no numbers to check. The kill rule ('no institution will pay and consumer CAC exceeds what a single user pays') has no measured threshold for the consumer test."
+ }
+}

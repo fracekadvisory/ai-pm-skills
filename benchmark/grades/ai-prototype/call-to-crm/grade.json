@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A states a single question (will reps accept AI-proposed updates with light edits, same day, without wrong forecast values) with three explicit thresholds (>=70% acceptance, zero fabricated values, >=80% reviewed in 24h with median <=3 min) and a field-history baseline. B splits into three separate questions (accuracy, effort, adoption); thresholds exist only as later decision criteria and the effort baseline is self-reported."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both exclude automatic writes without rep approval and list out-of-scope items. A also excludes stage/amount, internal calls and non-English calls; B excludes forecasting, deal scoring, email and manager dashboards."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A explicitly chooses one structured-output call, no agent or retrieval, with plain-code checks and a stated condition for adding a second call. B also uses one call per transcript with structured JSON and code validation, though it does not explicitly argue against agents."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A has a numbered task table with acceptance criteria and a test for each task (e.g. 10 planted bad outputs all caught; rebuild 5 random traces). B gives a day-by-day activity list with only one end-of-day check per day, not per-task acceptance criteria or tests."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A's trace log covers call/opportunity IDs, transcript hash, prompt version, model and parameters, raw output, check results, rep action and write result, with a traceability test. B logs proposals, decisions and edit diffs to SQLite plus an audit Note, but never logs prompt version, model, or raw inputs/outputs."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A runs 40 historical transcripts, the PM reads every trace, groups first failures into types, and builds a 22-case eval set that must pass before reps use it. B builds a 15-20 call labelled golden set with per-field precision, recall and false-update targets and iterates prompts against it on Day 2, before reps. B has less explicit reading of outputs and failure categorisation, but it does have eval cases before reps."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A plans watched screen-share sessions on Day 3 (hesitation, Gong-link checks, blind accepting under 30s), then per-field acceptance, edit distance, reject reasons and a daily trace read. B has a dry run with one rep, instrumented per-field accept/edit/reject and time-to-write, a survey and a completeness comparison. B's observation of rep behaviour is thinner but present."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 4,
+ "preferred": "A",
+ "preference_reason": "A frames one decision question with hard thresholds and a real Salesforce-history baseline, breaks the build into testable tasks, and traces prompt versions end to end, so the PM can run it and judge the outcome. B is sensible and has good field-level detail (append vs overwrite, relative-date resolution, the 255-character Next Step limit, risk table). But its questions are diffuse, its baseline is self-reported, it does not version prompts in logs, and it squeezes UI, write-back and onboarding of all 5 reps into Day 3.",
+ "errors": {
+  "A": "A lists Paper process as part of MEDDICC. That 8-element list is MEDDPICC; MEDDICC has 7 elements and no Paper process. The eval-set count checks out (4+3+3+3+2+2+2+2+1=22). The 15k-token estimate for a 60-minute call is a reasonable rough figure. The Day 2 workload (tasks 3-7 plus error analysis on 40 transcripts plus writing and running the eval set) is very ambitious but is not an error.",
+  "B": "No arithmetic errors found. B correctly treats Paper Process as MEDDPICC-only. It labels the MEDDICC C as 'Competition' and gives it a separate long-text field from Competitors, which may duplicate data, but this is a design choice, not an error. The 'under 2 minutes' effort target is measured against a self-reported baseline, which weakens the comparison."
+ }
+}

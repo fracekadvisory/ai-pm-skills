@@ -1,0 +1,1 @@
+Finance ops at a marketplace. We want an agent that reconciles daily Stripe payouts against bank deposits and the ledger, investigates mismatches, and can issue account credits (up to what?) to sellers when we owe them. Design the agent workflow and permissions.

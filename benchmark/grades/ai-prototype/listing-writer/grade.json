@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A states a hypothesis and three questions (compliance, accuracy, quality/time) with numeric go-to-pilot targets and expand/rework/stop criteria. B states one question with three measurable signals and thresholds (>=60% of drafts used with <25% of words changed, zero fair-housing issues on a 100% compliance review, <=1 in 10 with a factual error) plus a time baseline."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both build a deterministic rules file owned and signed off by compliance, plus a model reviewer for paraphrases, run the checks on agent edits too, and block export on prohibited flags from the start. A adds a pre-scan of agent notes."
+  },
+  {
+   "n": 3,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A scopes out integration and other copy, but the design is heavy for one week: a separate vision-observation call, a feature-confirmation UI, generation, an LLM reviewer, a claim-to-source mapper, notes pre-scanning, tone and variant options, and a 10-15 agent pilot running 2-3 weeks past the week. It does not start from a simplest version and justify each addition. B uses one multimodal drafting call plus a two-part checker, explicitly justifies the reviewer, uses no agent or retrieval, and leaves out a clearly listed set of things."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A stores inputs, draft, flags, edits, final text and acknowledgements as an audit trail, and logs usage, flags and edit distance. It omits prompt and policy versions. B's trace log includes inputs hash, prompt and policy versions, model and parameters, raw draft, claims, checker results, overrides, final text, cost, and a test that rebuilds 5 sessions."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A builds a 40-60 case fair-housing red-team set with benign look-alikes (false-positive target <=10%), plus quality and accuracy sets, and gates the pilot on them by Day 4. B builds a 28-case eval set (10 fair-housing cases, including a paraphrase, an agent-added violation, a 55+ ruling and accessibility wording) plus a 60-phrase planted list and a 30-case paraphrase set, all required before Day 4."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both produce drafts only. The agent edits and copies into the MLS, with no auto-publish, and copying or export is blocked while prohibited flags remain."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A runs a dry run with 2 agent champions on a real upcoming listing, a Day 5 pilot launch with 10-15 agents, and an end-of-pilot readout with recommendation. B has watched sessions with 3-4 agents on their own current or recent listings, all pilot agents on Day 5 with a 100% compliance review, and a learning note template. B is weaker on observation detail but complete."
+  }
+ ],
+ "A_score": 6,
+ "B_score": 7,
+ "preferred": "B",
+ "preference_reason": "B gets the brokerage to a defensible answer inside the actual week. It has one drafting call plus a two-tier checker, per-task acceptance tests, versioned traces, and a learning note tied to a fair-housing gate. It also handles the realistic constraint that few new listings will appear by having agents re-write recent ones. A's fair-housing content is excellent (notes pre-scan, photo screening, benign look-alikes, a cut-order list), but it is more machinery than one week supports and its pilot readout lands weeks after the week ends.",
+ "errors": {
+  "A": "No arithmetic errors found. The fair-housing guidance is broadly consistent with HUD advertising guidance. Treating 'walking distance' as generally acceptable and 'mother-in-law suite' as a term to avoid are policy calls A correctly leaves to compliance. One inconsistency: the plan is framed as one week, but the learning readout depends on a 2-3 week pilot.",
+  "B": "Eval-set category counts do not match the cases listed. '6 facts' lists only 4 cases, and '10 fair housing' lists about 8 distinct cases unless each example note counts separately. The stated total (10+6+4+3+3+2=28) adds up correctly. The 1,000-character default is labelled as a configurable assumption, not a factual claim."
+ }
+}

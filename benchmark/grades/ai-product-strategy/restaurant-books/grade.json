@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A describes pain (late, untrusted, not useful) but asserts it without evidence labels and declines to quantify cost ('real money monthly, confirm in discovery'); its assumption table covers business setup, not user pain. B labels every claim [A]/[O], estimates bookkeeper cost ($300-800/mo), P&L lag (3-6 weeks) and food-cost drift, and plans discovery to convert them to [R]."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A section 8 separates AI (expense categorization, vendor normalization, invoice extraction, anomalies) from deterministic code (sales posting, reconciliation math, period locks). B section 2 does the same, naming settlement matching and recurring vendors as rules and the long-tail descriptions/invoices as AI."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both identify the revenue side (batches, tips, fees, tax) as generated rather than inferred, deposit matching to the cent, distribution to 8,000 customers, and a cross-restaurant vendor-category learning loop. B adds a metric for each mechanism and says what is not a moat."
+  },
+  {
+   "n": 4,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A has a competitor table but never asks what happens if a better base model arrives or if Intuit copies the feature. B has an explicit stress-test section covering a better model next year, QuickBooks/Intuit copying, and Toast/Square bundling, with a resulting choice for each."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both list v1/pilot capabilities and an explicit not-building list (tax filing, payroll processing, bill pay, lending, consolidation). B has a phasing inconsistency (invoice capture is Phase 2 but priced and costed into the $149 tier), but scope is still clearly stated."
+  },
+  {
+   "n": 6,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A gives price hypotheses and lists cost categories to model but computes no per-location cost or margin after model/serving costs. B builds a typical vs heavy cost table (inference, invoice pages, aggregator, support) and derives margins; checked: typical ~$19.30 cost, 87% margin; heavy ~$129.50 cost on $239 revenue, 46% margin; 13% without overage. All correct."
+  },
+  {
+   "n": 7,
+   "A": "FAIL",
+   "B": "PASS",
+   "why": "A's kill criterion (80%+ auto-post path, half of pilot accountants accept) is measurable but undated ('after the pilot', phases of 'about' N weeks). B dates the decision (30 June 2027 after a Feb-Apr 2027 pilot) with six numeric triggers and the action each triggers."
+  }
+ ],
+ "A_score": 3,
+ "B_score": 7,
+ "preferred": "B",
+ "preference_reason": "B does the strategic work the colleague needs: it labels assumptions, stress-tests against better models and Intuit/Toast copying, proves margin with a correct cost table, and sets dated numeric kill criteria. A is a thorough, sensible product plan with good architecture choices (own ledger plus QBO sync, reviewed tier), but it leaves the economics and the competitive stress test undone and its decision points undated.",
+ "errors": {
+  "A": "No arithmetic errors (800 x $175 x 12 = $1.68M ARR; 2,000 x $175 x 12 = $4.2M ARR both check). No margin analysis despite a human-reviewed tier, whose cost is the main economic risk A itself names.",
+  "B": "Arithmetic checks out (cost table, 87%/46%/13% margins, 20% x 8,000 x $149 x 12 = $2.86M ARR). Internal inconsistencies: invoice capture is listed as Phase 2, yet the $149 Phase 1 price includes 300 invoice pages and the cost model includes invoice reading; the accountant multi-client view is Phase 2 though Phase 1 relies on accountant approval of the close."
+ }
+}

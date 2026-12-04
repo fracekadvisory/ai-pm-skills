@@ -1,0 +1,42 @@
+{
+ "ai-case-study": {
+  "triage-notes": "A=without",
+  "search-notes": "A=with"
+ },
+ "model-compare": {
+  "clause-extraction": "A=without",
+  "recipe-plan": "A=with"
+ },
+ "context-rag-debug": {
+  "parental-leave": "A=with",
+  "it-helpdesk-design": "A=without"
+ },
+ "eval-suite": {
+  "contract-copilot": "A=with",
+  "judge-gate": "A=without"
+ },
+ "ai-pm-interview-prep": {
+  "autonomy-answer": "A=without",
+  "margin-answer": "A=with"
+ },
+ "ai-ux-risk-map": {
+  "clinic-sms": "A=without",
+  "ap-invoices": "A=with"
+ },
+ "ai-prototype": {
+  "call-to-crm": "A=with",
+  "listing-writer": "A=without"
+ },
+ "agent-workflow-design": {
+  "recruiting-agent": "A=with",
+  "finance-recon": "A=without"
+ },
+ "ai-product-strategy": {
+  "restaurant-books": "A=without",
+  "resume-app": "A=with"
+ },
+ "ai-cost-reliability": {
+  "meeting-notes": "A=without",
+  "rebooking": "A=with"
+ }
+}

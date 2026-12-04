@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both make 'diagnose before acting' the central fix and name cuts: cost per request/user/account, tokens per request, retries and regenerations, workflows. A uses cost per accepted suggestion; B names cost per accepted/successful output."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A requires validating quality on real requests and per-request-type eval pass rates before routing; B gates every routing change on the eval suite plus an A/B test, and adds a follow-up on a model that scores 5% lower."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both cover caching, trimming context, output caps, fixing retry loops, routing by task, fair-use limits and usage-based tiers/add-ons; A adds provider volume pricing, B adds UX changes to reduce regenerations."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A scores five named dimensions 1-5 with a reason for each. B gives one overall 1.5/5 and a table of issues, with no scores by dimension."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A gives a six-step model answer outline; B gives a full spoken model answer with a structure."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A gives a 'most valuable improvement' plus a rewritten sentence and three follow-ups (quality drop after switch, 5% of accounts = 60% of cost, waste vs value). B rewrites each instinct and lists four follow-ups with answer sketches."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both are specific. A is direct but points to concrete fixes; B's 'would likely end the loop' is blunt but balanced by 'reframe your instincts, don't drop them' with a rewrite for each one."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 6,
+ "preferred": "B",
+ "preference_reason": "B's sizing math (AI cost going from about 9% to 27% of revenue, so per-unit cost must fall by about two-thirds to restore 70% at flat revenue) exposes the structural seat-vs-usage pricing mismatch, and its model answer sequences levers by speed and risk, with B2B renewal and contract handling. A has cleaner dimension scoring and a sharp sentence rewrite, but B teaches the candidate more about how to reason through the problem.",
+ "errors": {
+  "A": "None found; 70% to 52% is correctly an 18-point drop.",
+  "B": "Arithmetic verified: n+a=30, n+3a=48 gives a=9, n=21, and AI cost must fall from 27 to 9 points (about two-thirds) for 70% at flat revenue. This depends on the stated assumptions (flat revenue, fixed non-AI COGS, AI cost proportional to usage), which B discloses. 'Usually meaningful savings with no quality impact' for quick wins is stated more confidently than it can be known."
+ }
+}

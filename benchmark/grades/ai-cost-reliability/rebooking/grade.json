@@ -1,0 +1,14 @@
+{"items":[
+{"n":1,"A":"PASS","B":"PASS","why":"Both identify the 50 req/s airline API cap as the hard ceiling (A: ~11/s at 45 usable; B: 12.5/s) and the 7-call agent loop as the cost/latency driver."},
+{"n":2,"A":"PASS","B":"PASS","why":"A: max 10 model steps, 6 API calls, $0.50 spend per session with handoff. B: hard 10-call step cap, per-session token budget, plus hourly spend breaker that degrades to the fixed workflow."},
+{"n":3,"A":"PASS","B":"PASS","why":"Both propose admission control/waiting room with queue position, estimated wait and notify-me, rather than hanging sessions; B adds urgency prioritization and session de-duplication."},
+{"n":4,"A":"PASS","B":"PASS","why":"A: retry budget with jittered backoff on availability reads only, idempotency key and status check before any commit retry. B: backoff with jitter, retry budget, circuit breaker, idempotency keys on every booking/modify call."},
+{"n":5,"A":"PASS","B":"PASS","why":"Both provide a deterministic precomputed-offer/fixed-list flow, second-provider fallback and human handoff when degraded."},
+{"n":6,"A":"PASS","B":"FAIL","why":"A defines a dashboard and explicit alerts on p95 latency, session error rate, 429 rate, cost per successful rebooking and calls per session. B only defines alerts on cost per successful rebooking; p95 and error rate appear as targets, not monitored alerts."},
+{"n":7,"A":"PASS","B":"PASS","why":"Both propose availability caching with single-flight, per-flight precompute, and a fixed workflow / small-model route for simple cases instead of the full agent loop."}
+],
+"A_score":7,"B_score":6,
+"preferred":"A",
+"preference_reason":"A is more complete and actionable: it quantifies cost per successful rebooking across designs, ties the 429 handling to the loop-inflation mechanism, and gives a detailed failure table and alert set including the non-idempotent booking commit. B has a better diagnose-first phase and a useful risks section, but it is thinner on monitoring and alerting and leaves cost largely unquantified.",
+"errors":{"A":"Path B cost of $0.077 does not reconcile with A's own per-step assumptions (5 large calls at 9,000 input, 60% cached, 250 output = ~$0.081 before the router). The 20x-day figure computed as 20 x $0.029 / $0.222 is ~2.6x, not 2.7x (2.7x only on a per-successful basis). Path A $0.0036 rests on unstated token sizes. Token counts are invented but labeled as assumptions.","B":"Capacity after caching (25-33 rebookings/s) uses 50 req/s although B sets the limiter at 45 req/s (should be ~22.5-30/s). Summary attributes the 9x bill to retries, while B's own assumptions attribute most of it to volume (~7.3x) with only ~20-25% per-session inflation. Other arithmetic (12.5/s, 7.33x, 0.625 sessions/s, 3.5 calls) is correct."}
+}

@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A scores seven named dimensions (1-5) each with a reason; B scores five named dimensions (Structure, Evidence, Trade-offs, Measurement, Real experience) each with a reason."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both make the missing risk analysis the core gap: A's 'which mistakes are we willing to let the agent make' plus reversibility, blast radius, policy, fraud/injection; B's Trade-offs row and 'most valuable improvement' centre on cost of error, reversibility, compliance and fraud."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "Both reject NPS/adoption as primary and give guardrails (override/undo rate, policy violations that got through, duplicate payments, audit exceptions). B adds a sharp rubber-stamp check on confirmations."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "FAIL",
+   "why": "A says amount alone is too blunt, shows a combined threshold rule, and prepares the follow-up 'How would you set the dollar threshold?' with an answer (admin-set range, defaulted from historical error data). B questions whether a dollar threshold is enough (the $40 duplicate scenario) but never pushes on the fact that 'some amount' was left unspecified or how to set it."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A names the core problem in one sentence and gives a full ~2-minute sample answer. B gives an explicit 'most valuable improvement' and a before/after rewrite of the key sentence."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A lists four realistic follow-ups with answer sketches (annoying confirmations, threshold setting, 10k miscategorizations, prompt injection). B gives three probing follow-ups to run live (duplicate $40 dinner, audit finding, rubber-stamping)."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A leaves a bracketed slot for a real example and says to drop the +20% story if it isn't relevant; B explicitly refuses to invent details and tells the candidate to retell the real project or pick another real one."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 6,
+ "preferred": "A",
+ "preference_reason": "Both diagnose the same core gap correctly, but A gives the candidate more to practise with: a full spoken model answer, a concrete action map with autonomy tiers, and prepared follow-ups including how to set the threshold. B is tighter and its rubber-stamp guardrail is a sharp point, but it never addresses the unspecified threshold and gives an outline rather than an answer the candidate can rehearse.",
+ "errors": {
+  "A": "No factual or arithmetic errors found ($40 x 500 = $20,000 > $2,000 checks out). The 98% precision bar is illustrative and labelled as such.",
+  "B": "No arithmetic errors. Minor overstatement: NPS does not necessarily rise when the agent does more wrong; adoption/engagement do, NPS may fall."
+ }
+}

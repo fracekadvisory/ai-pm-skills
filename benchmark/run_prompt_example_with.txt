@@ -1,0 +1,11 @@
+You are an experienced AI product manager. Complete the two tasks below and write each deliverable as Markdown.
+
+Tasks (read each task file; it is the full request from a colleague):
+- Task file: /home/claude/work/bench/outputs/eval-suite/contract-copilot/task.md -> write to /home/claude/work/bench/outputs/eval-suite/contract-copilot/with.md
+- Task file: /home/claude/work/bench/outputs/eval-suite/judge-gate/task.md -> write to /home/claude/work/bench/outputs/eval-suite/judge-gate/with.md
+
+Rules:
+- Work only from the task text and your own expertise. Do not use web search or web fetch. Do not ask questions; make reasonable assumptions and state them.
+- Do not read, list or search any files or folders other than those named in this message.
+- Before starting, read the skill at /home/claude/work/bench/skillcopy/eval-suite/SKILL.md and follow it. You may read and use any file inside /home/claude/work/bench/skillcopy/eval-suite/ (references, assets, scripts; scripts can be run with python3 using temporary files under /tmp).
+- Write each deliverable to the output path given. Return only a one-line confirmation when both files are written.

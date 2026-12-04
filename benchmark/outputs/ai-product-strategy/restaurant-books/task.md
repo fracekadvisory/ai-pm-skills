@@ -1,0 +1,1 @@
+We run a POS platform used by 8,000 US independent restaurants. We want to launch AI bookkeeping: auto-categorize transactions, reconcile with bank feeds, and produce monthly P&Ls, competing with accountants and generic tools like QuickBooks with AI. Write the strategy.

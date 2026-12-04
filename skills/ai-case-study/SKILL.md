@@ -11,7 +11,7 @@ The convincing part of an AI case study is not that it works; it is how you foun
 See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
 
 ## Inputs
-Ask for: the project, the person's role and team, the demo or screenshots, eval results, any production metrics, and one thing that went wrong. Use only what the person provides. If a number is missing, leave a visible placeholder for them to fill rather than estimating.
+Ask for: the project, the person's role and team, the demo or screenshots, eval results, any production metrics, and one thing that went wrong. Use only what the person provides. Write a finished, usable draft from what they gave you. Where a number is missing, either write around it honestly ("first response time fell to 3.1 hours") or, only if the story needs it, leave one visible placeholder. Never estimate. More than three placeholders means the draft is a template, not a case study; ask for the missing facts instead.
 
 ## Structure
 1. **At a glance**: role, team, the problem, what you did, the result, in six short lines.
@@ -26,7 +26,8 @@ Ask for: the project, the person's role and team, the demo or screenshots, eval 
 ## Rules
 - Real numbers only, each with its baseline, sample size and period. If a number is a company outcome, say what your part was.
 - Show the eval table, not just a success claim.
-- Include at least one failure.
+- Include at least one failure. If the notes have none, ask for one rather than inventing it.
+- State only what the notes establish: do not call two measurements comparable, or a result causal, unless the notes say so.
 - Keep it scannable: the first screen should tell the story.
 - No confidential customer data or internal figures without permission; generalize names where needed.
 

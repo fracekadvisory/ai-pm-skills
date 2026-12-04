@@ -1,0 +1,1 @@
+Consumer meal-planning app, 300k MAU. Our recipe generator (takes pantry items + dietary restrictions, returns a recipe) runs on one large model and costs too much. We want to evaluate cheaper models without hurting quality, especially for allergy restrictions. We have no eval set yet. Write the plan for how to compare models and decide.

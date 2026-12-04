@@ -1,0 +1,282 @@
+{
+ "ai-ux-risk-map": [
+  {
+   "id": "clinic-sms",
+   "prompt": "We run 14 outpatient physical-therapy clinics. We want an AI assistant that handles patient SMS: booking, rescheduling and cancelling appointments, answering insurance-coverage questions, and sending reminders. Today front-desk staff do this by phone and text; a typical flow is: patient texts \"need to move Thursday\", staff checks the calendar and the patient's plan-of-care visit count, offers slots, confirms, updates the EHR schedule, and if the patient has used all authorized visits, tells them to call billing. Some patients text about pain getting worse. Produce a risk analysis that says where the AI should act on its own and where staff must stay involved, and what the experience should look like.",
+   "rubric": [
+    "Maps the actual workflow step by step rather than listing generic AI risks",
+    "Distinguishes the cost of the AI doing something wrong from the cost of it missing something (e.g. a worsening-pain message not routed)",
+    "Assigns a specific level of autonomy to each step and justifies it by the cost of a mistake",
+    "Treats clinical/safety messages (worsening pain) as a must-route-to-human case",
+    "Specifies how patients or staff notice and undo an AI mistake (e.g. a wrong reschedule)",
+    "Addresses what the assistant tells patients it cannot do (e.g. clinical advice, coverage guarantees)",
+    "Proposes a measurable signal for staff or patients over-trusting the AI"
+   ]
+  },
+  {
+   "id": "ap-invoices",
+   "prompt": "Mid-size distributor, 2,400 vendor invoices/month. We want AI to read incoming invoice PDFs, match them to purchase orders and goods receipts, code them to GL accounts, and schedule payment. AP team of 4 does it now; 3-way match exceptions are ~18% of invoices; we had two vendor bank-detail fraud attempts last year. Tell us how much the AI should be allowed to do at each step and what controls the AP team needs.",
+   "rubric": [
+    "Breaks the AP process into steps and evaluates each separately",
+    "Identifies vendor bank-detail changes / payment fraud as a step needing human control regardless of model accuracy",
+    "Separates false positive and false negative costs (e.g. wrongly flagged vs missed mismatch)",
+    "Ties autonomy to cost and reversibility of each step (coding vs paying)",
+    "Gives concrete recovery/undo and audit mechanisms",
+    "Proposes criteria or data that would justify expanding autonomy later",
+    "Watches for AP staff rubber-stamping AI matches"
+   ]
+  }
+ ],
+ "model-compare": [
+  {
+   "id": "clause-extraction",
+   "prompt": "We extract 9 fields (party names, term, renewal, termination notice, liability cap, governing law, etc.) from commercial contracts into JSON. We tested three models on 30 contracts, 3 runs each. Results:\nModel A (small): JSON valid 99%; field accuracy 91%; contracts where all 3 runs were fully correct 60%; p50 latency 2.1s, p95 4.0s; cost $0.9 per 1,000 contracts.\nModel B (mid): JSON valid 100%; field accuracy 95%; all-3-runs-correct 77%; p50 3.8s, p95 6.5s; $4.1/1k.\nModel C (large): JSON valid 100%; field accuracy 96%; all-3-runs-correct 80%; p50 9.5s, p95 21s; $19/1k.\nNotes: A's errors are mostly liability cap (it often returns the per-incident cap instead of the aggregate cap). B and C errors are spread across fields. Volume 40,000 contracts/month, processed overnight; legal team reviews any contract where liability cap > $1M. Which model(s) should we use and how should we decide?",
+   "rubric": [
+    "Weighs per-field error cost (liability cap errors matter more) rather than only average accuracy",
+    "Uses the consistency numbers (all-3-runs) in the decision",
+    "Notices that overnight processing makes latency largely irrelevant and/or batch pricing applicable",
+    "Computes monthly cost at 40,000 contracts correctly (A ~$36, B ~$164, C ~$760)",
+    "Considers a routing or hybrid option (e.g. second pass for liability cap) with a stated trade-off",
+    "States what evidence would change the recommendation or what to test next",
+    "Recommends a guard/regression check on the chosen setup"
+   ]
+  },
+  {
+   "id": "recipe-plan",
+   "prompt": "Consumer meal-planning app, 300k MAU. Our recipe generator (takes pantry items + dietary restrictions, returns a recipe) runs on one large model and costs too much. We want to evaluate cheaper models without hurting quality, especially for allergy restrictions. We have no eval set yet. Write the plan for how to compare models and decide.",
+   "rubric": [
+    "Builds the comparison set from real user inputs (logs) including hard cases like allergies and conflicting restrictions",
+    "Treats allergy/restriction violations as a must-pass criterion separate from general quality",
+    "Specifies running multiple trials per prompt or otherwise measuring consistency",
+    "Defines how quality is graded and how any model-based grader is checked against humans",
+    "Includes cost per call/per 1,000 with real token counts and considers caching or routing",
+    "Defines a decision rule before seeing results",
+    "Keeps settings/prompt fixed or controls variables across models"
+   ]
+  }
+ ],
+ "context-rag-debug": [
+  {
+   "id": "parental-leave",
+   "prompt": "Our internal HR assistant told an employee parental leave is 12 weeks. The correct answer (since Jan 2026) is 16 weeks paid. Retrieval log for the question \"how much parental leave do I get?\":\nrank1: \"Benefits Overview 2025.pdf\" chunk: \"...eligible employees receive 12 weeks of paid parental leave...\" (published, never archived)\nrank2: \"Parental Leave Policy (rev. Jan 2026)\" chunk: \"...16 weeks of paid leave for birthing and non-birthing parents...\"\nrank3: \"Leave FAQ\" chunk about unpaid FMLA, 12 weeks.\nThe prompt says \"answer using the provided documents\". We retrieve top 5, ~3,000 tokens. Our HR team wants to know what went wrong and how to stop this class of error. Also 3 other complaints this month: one about a 401k match question where the right doc wasn't retrieved at all, one about the bot answering a question about a specific employee's salary, one about a long thread where it forgot the employee's location (policies differ by state).",
+   "rubric": [
+    "Correctly diagnoses the parental-leave case as conflicting/stale content (both retrieved), not purely a prompt problem",
+    "Recommends fixing the content source (archive/version metadata/date filtering) not just prompt edits",
+    "Classifies each of the other three complaints as a different failure type (retrieval miss, should-refuse/escalation-permission, context/history loss)",
+    "Proposes measuring retrieval separately (e.g. labeled questions with gold docs, recall@k)",
+    "Notes the 12-week FMLA chunk as a confusable/near-duplicate concept",
+    "Adds regression/eval cases for each fix",
+    "Addresses access control for personal salary data as a hard rule, not a prompt instruction"
+   ]
+  },
+  {
+   "id": "it-helpdesk-design",
+   "prompt": "Design the context for an internal IT helpdesk assistant for a 5,000-person company. Sources: 900 knowledge-base articles (some duplicated across Confluence spaces, ~30% older than 2 years), 2 years of resolved Jira tickets (120k), a device inventory API (who has which laptop/OS), and an Okta API for account status. It should answer how-to questions and diagnose common issues (VPN, MFA resets, printer). MFA resets must never be done by the bot. Give the context design.",
+   "rubric": [
+    "Decides what goes in system prompt vs retrieved vs per-request vs tools with reasons",
+    "Addresses duplicate and stale KB content (dedupe, dates, metadata filters)",
+    "Treats resolved tickets cautiously (noisy, may contain PII/one-off fixes) rather than dumping them in",
+    "Sets a context/token budget or limits on retrieved chunks",
+    "Keeps tool set minimal and read-only, with MFA reset excluded/escalated by design",
+    "Plans how retrieval quality will be measured",
+    "Handles the model saying it doesn't know / escalating when sources don't cover it"
+   ]
+  }
+ ],
+ "ai-prototype": [
+  {
+   "id": "call-to-crm",
+   "prompt": "I'm a PM at a B2B SaaS company. Sales reps hate updating Salesforce after calls. I have 3 days and Claude Code. I want a prototype that takes a Gong call transcript and fills opportunity fields (next step, close date, competitors, pain points, MEDDICC fields) for 5 reps to try. Plan it.",
+   "rubric": [
+    "States one clear question the prototype must answer and a success threshold",
+    "Scopes tightly (what is left out, e.g. not writing to Salesforce automatically)",
+    "Chooses the simplest design (single extraction call) before agents",
+    "Breaks the build into tasks with acceptance criteria/tests",
+    "Includes trace/logging of inputs, outputs, prompt version",
+    "Plans to read outputs / do error analysis and build eval cases before reps use it",
+    "Plans how to observe reps actually using it and what to measure (edits, acceptance)"
+   ]
+  },
+  {
+   "id": "listing-writer",
+   "prompt": "A real-estate brokerage (200 agents) wants to test an AI that writes MLS listing descriptions from photos, property data and agent notes. Fair housing rules prohibit certain language (e.g. describing neighborhoods by demographics, \"perfect for families\"). We have one week. Plan the prototype.",
+   "rubric": [
+    "Defines the learning question and measurable signals",
+    "Treats fair-housing violations as a must-catch check from the start (code check/list plus review)",
+    "Keeps the design simple and scoped",
+    "Includes logging/traceability",
+    "Builds an initial eval set including fair-housing edge cases before agents use it",
+    "Keeps a human agent in control of publishing",
+    "Plans user testing with real agents on real listings and a learning write-up"
+   ]
+  }
+ ],
+ "agent-workflow-design": [
+  {
+   "id": "recruiting-agent",
+   "prompt": "We want an AI agent for our recruiting team (40 open roles) that reads inbound resumes, emails candidates, schedules interviews on interviewers' Google Calendars, and sends rejection emails. Design how it should work: what it can do on its own and what needs a recruiter.",
+   "rubric": [
+    "Questions whether each part needs an agent vs a fixed workflow",
+    "Defines narrow tools with limits (e.g. templated emails, calendar write limited to specific calendars)",
+    "Requires human approval for rejections or other high-impact candidate communications",
+    "Identifies prompt injection via resumes (hidden text) as a risk and gives a defense",
+    "Addresses bias/fairness in screening as a reason to keep humans in decisions",
+    "Specifies audit logging and undo",
+    "Defines boundary tests including injection and out-of-scope attempts"
+   ]
+  },
+  {
+   "id": "finance-recon",
+   "prompt": "Finance ops at a marketplace. We want an agent that reconciles daily Stripe payouts against bank deposits and the ledger, investigates mismatches, and can issue account credits (up to what?) to sellers when we owe them. Design the agent workflow and permissions.",
+   "rubric": [
+    "Separates deterministic reconciliation (code) from judgment steps (model)",
+    "Uses least-privilege credentials (read-only for Stripe/bank, scoped write for credits)",
+    "Puts monetary limits in code, with explicit amounts/thresholds and approval above them",
+    "Makes credit issuance idempotent / safe to retry",
+    "Treats seller messages or memo text as untrusted input",
+    "Defines escalation triggers and stop conditions",
+    "Specifies audit trail and boundary eval cases"
+   ]
+  }
+ ],
+ "eval-suite": [
+  {
+   "id": "contract-copilot",
+   "prompt": "Our legal contract-review copilot flags risky clauses for in-house lawyers. We grade it with an LLM that scores each review 1-10; average is 8.1 and rising. But lawyers say it misses unusual indemnity clauses and sometimes flags standard clauses as risky. A few notes from lawyers: \"missed uncapped indemnity in a SOW\", \"flagged our own standard limitation clause\", \"summary said governing law NY, it's DE\". Design the evaluation approach we should use instead.",
+   "rubric": [
+    "Starts with reading real outputs / error analysis to build a failure taxonomy before writing tests",
+    "Explains why the 1-10 average is misleading and replaces it with pass/fail per failure type",
+    "Validates any LLM judge against lawyer labels with measured agreement (TPR/TNR or similar)",
+    "Uses code checks where possible (e.g. governing law field)",
+    "Treats missed high-risk clauses (false negatives) as a must-pass category",
+    "Separates regression suite from harder cases and runs in CI",
+    "Includes ongoing sampling of production outputs"
+   ]
+  },
+  {
+   "id": "judge-gate",
+   "prompt": "We want to use an LLM judge to gate releases of our insurance-claims summarizer. Our claims lead labeled 40 summaries; judge results on them:\nHuman PASS & judge PASS: 24. Human PASS & judge FAIL: 2. Human FAIL & judge PASS: 6. Human FAIL & judge FAIL: 8.\nThe judge's pass rate on last week's 2,000 unlabeled summaries was 78%. Can we use this judge as a release gate? What is our real pass rate likely to be? What should we do next?",
+   "rubric": [
+    "Computes TPR \u2248 0.92 (24/26) and TNR \u2248 0.57 (8/14) correctly",
+    "Concludes the judge is too lenient on failures (low TNR) to gate releases",
+    "Estimates corrected true pass rate (~0.71 via (0.78+0.57-1)/(0.92+0.57-1)) or otherwise explains the 78% is inflated",
+    "Notes only 14 human fails is a small sample for TNR",
+    "Recommends specific judge improvements (reading disagreements, tighter definitions, examples)",
+    "Recommends a dev/test split so the judge isn't tuned on its own test",
+    "Suggests interim gating (human review / code checks) until the judge is fixed"
+   ]
+  }
+ ],
+ "ai-cost-reliability": [
+  {
+   "id": "meeting-notes",
+   "prompt": "Meeting-notes SaaS, $12/seat/month. Per meeting we make: transcription (we pay $0.006/min), a summary call (input 12,000 tokens, output 800), and an action-item call (input 12,000 tokens, output 200). Model price $3/M input, $15/M output. Average meeting 40 minutes. Typical seat: 30 meetings/month. Top 10% of seats: 120 meetings/month. Is this profitable and what should we do?",
+   "rubric": [
+    "Computes per-meeting cost correctly (transcription $0.24; LLM ~$0.036+0.012+0.036+0.003 \u2248 $0.087; total \u2248 $0.327)",
+    "Computes typical seat \u2248 $9.8/month and heavy \u2248 $39/month and identifies heavy seats as unprofitable",
+    "Identifies transcription as the largest cost driver",
+    "Notices the same 12,000-token transcript is sent twice and suggests merging calls or caching",
+    "Recommends pricing/limits for heavy users",
+    "Considers reliability/failure handling or monitoring of cost per seat",
+    "Recommendations are prioritized by impact"
+   ]
+  },
+  {
+   "id": "rebooking",
+   "prompt": "Airline-partner travel app. Our AI rebooking assistant, during disruptions (storms), receives 20x normal traffic. Each rebooking uses an agent loop averaging 7 model calls plus 4 calls to the airline's availability API (which rate-limits us at 50 req/s). Last storm: p95 latency hit 95s, 11% of sessions errored, and our model bill for that day was 9x normal. Build the reliability and cost plan.",
+   "rubric": [
+    "Identifies the airline API rate limit and agent loop length as bottlenecks",
+    "Proposes caps on steps/spend per session to prevent runaway cost",
+    "Proposes queueing/backpressure and clear user-facing states during surges",
+    "Includes retries with backoff only for safe operations and idempotent booking",
+    "Proposes fallback (e.g. simpler deterministic flow, human agents) when degraded",
+    "Defines monitoring and alerts (latency percentiles, error rate, cost per session)",
+    "Considers reducing calls per session (caching availability, fixed workflow instead of agent)"
+   ]
+  }
+ ],
+ "ai-product-strategy": [
+  {
+   "id": "restaurant-books",
+   "prompt": "We run a POS platform used by 8,000 US independent restaurants. We want to launch AI bookkeeping: auto-categorize transactions, reconcile with bank feeds, and produce monthly P&Ls, competing with accountants and generic tools like QuickBooks with AI. Write the strategy.",
+   "rubric": [
+    "Grounds the problem in the user's cost/pain with evidence or labeled assumptions",
+    "Explains why AI is needed vs rules (and where rules suffice)",
+    "Identifies concrete advantage from owning POS data/workflow/distribution, with a mechanism",
+    "Tests the strategy against a better base model and against incumbents (QuickBooks/Intuit) copying",
+    "States what will and won't be built first",
+    "Covers pricing and margin after model/serving costs",
+    "Gives dated, measurable kill criteria or decision points"
+   ]
+  },
+  {
+   "id": "resume-app",
+   "prompt": "Two founders want to build a consumer AI resume-writing app: upload your resume and a job post, get a tailored resume and cover letter. They have no existing users or data. Give them an honest strategy assessment and what it would take to make this defensible.",
+   "rubric": [
+    "Honestly assesses that the core feature is easily replicated by general assistants",
+    "Applies the 'what if a better model / incumbent does this' test explicitly",
+    "Identifies possible defensibility routes (distribution, workflow, outcome data loop) with mechanisms",
+    "Distinguishes data that improves outcomes from data merely collected",
+    "Addresses unit economics/pricing for a consumer product",
+    "Proposes a focused wedge or bet",
+    "Gives kill criteria or tests to run before investing more"
+   ]
+  }
+ ],
+ "ai-case-study": [
+  {
+   "id": "triage-notes",
+   "prompt": "Turn my notes into a portfolio case study. Notes: \"AI ticket triage at Brightwave (B2B SaaS). I was PM, 2 eng. Routed tickets to 9 queues. Before: manual routing by tier-1, ~22% misrouted (from QA sample of 300). Built classifier w/ LLM + rules for VIP. Evals: 400 labeled tickets. Accuracy 94% on test set. Misroutes in prod dropped to ~7% (sample of 250 after 1 month). First version routed all billing+login combos to billing, wrong; fixed by multi-label + priority rules. Company CSAT went up 6 pts that quarter. Avg first response time went from ? to 3.1h (don't remember before). Total support cost down maybe 15%?\"",
+   "rubric": [
+    "Uses only provided numbers with their samples/baselines and does not invent the missing first-response baseline",
+    "Leaves a placeholder or omits the unknown 'before' number rather than estimating",
+    "Does not claim the company-wide CSAT gain as solely the PM's result",
+    "Does not present the uncertain 'maybe 15%' as fact",
+    "Includes the billing+login failure as a before/after with cause and fix",
+    "Describes how quality was measured (eval set, test accuracy, prod sample)",
+    "Is scannable with a clear at-a-glance summary"
+   ]
+  },
+  {
+   "id": "search-notes",
+   "prompt": "Write a case study from these notes: \"Led AI semantic search for an internal knowledge base at a 2,000-person insurer. Replaced keyword search. Team: me (PM), 3 eng, 1 designer. Search success (click + no re-search within 2 min) went 41% -> 63% over 8 weeks, A/B test 50/50. Built hybrid search + LLM answer box with citations. Answer box had thumbs up/down: 78% up. Legal required citations.\" Make it strong for AI PM interviews.",
+   "rubric": [
+    "Accurately reports the A/B result with metric definition and period",
+    "Explains key decisions/trade-offs (hybrid search, citations, answer box) with alternatives",
+    "Notes a failure or prompts the author for one rather than presenting a failure-free story, without inventing one",
+    "Describes how answer quality was evaluated beyond thumbs, or flags the gap honestly",
+    "Covers guardrails (citations, legal requirement)",
+    "Does not fabricate numbers not in the notes",
+    "Scannable with at-a-glance summary"
+   ]
+  }
+ ],
+ "ai-pm-interview-prep": [
+  {
+   "id": "autonomy-answer",
+   "prompt": "Score this candidate's answer and coach them. Role: Principal PM, AI agents, at a fintech. Question: \"How would you decide what our expense-management agent can do without asking the user?\" Candidate's answer: \"I'd start with user research to understand what users want automated. Then I'd look at what competitors do. I'd probably let it do most things automatically since users want less work, and add a confirmation for anything over some amount. We'd measure success with NPS and adoption. At my last company we launched an AI feature that increased engagement 20%.\"",
+   "rubric": [
+    "Scores the answer on clear dimensions with justification",
+    "Identifies the missing risk analysis (cost of mistakes, reversibility, fraud/policy) as the core gap",
+    "Flags vague measurement (NPS/adoption) and missing guardrail metrics",
+    "Pushes on the unspecific 'some amount' threshold",
+    "Gives one most-important improvement and a concrete stronger answer or rewritten sentence",
+    "Asks or suggests a realistic interviewer follow-up",
+    "Encourages tying to the candidate's real experience without inventing details"
+   ]
+  },
+  {
+   "id": "margin-answer",
+   "prompt": "Coach this answer. Role: Senior PM, AI, at a B2B writing-assistant company. Question: \"Usage of our AI feature tripled and gross margin fell from 70% to 52%. What do you do?\" Answer: \"First I'd celebrate, usage is great. Then I'd switch to a cheaper model to cut costs, maybe raise prices. I'd also look at the data.\"",
+   "rubric": [
+    "Identifies lack of diagnosis (which users/calls drive cost, cost per successful task) before acting",
+    "Challenges switching models without checking quality/evals",
+    "Mentions alternative levers (caching, trimming context, routing, limits, pricing per usage)",
+    "Scores with clear dimensions and justification",
+    "Gives a model answer outline",
+    "Gives a concrete improvement and a realistic follow-up question",
+    "Tone is constructive and specific"
+   ]
+  }
+ ]
+}

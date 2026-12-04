@@ -1,0 +1,1 @@
+We want an AI agent for our recruiting team (40 open roles) that reads inbound resumes, emails candidates, schedules interviews on interviewers' Google Calendars, and sends rejection emails. Design how it should work: what it can do on its own and what needs a recruiter.

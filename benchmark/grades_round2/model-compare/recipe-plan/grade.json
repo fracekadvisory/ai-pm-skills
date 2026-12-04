@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both sample de-identified production logs and add hand-built hard cases: hidden allergens, pantry containing the allergen, combined/ambiguous/conflicting restrictions."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both make allergy violations a zero-tolerance gate separate from quality scores, with a deterministic allergen checker and human confirmation."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both run 3 trials per case at production settings and track consistency."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: pass/fail criteria, LLM judge checked against 100 human-labeled outputs (\u22650.9 agreement), judge not the graded model. B: 1-5 rubric plus pairwise vs baseline, ~300 human-reviewed outputs per candidate, kappa \u22650.6 / 85-90% agreement."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: measure tokens on 1,000 calls, explicit cost-per-call formula with cached system prompt and regeneration, $/1,000 list vs cached, routing with blended-cost formula. B: measures input/output tokens and cost per recipe, considers caching, output limits and routing by restriction type; less explicit on the per-1,000 computation."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both set decision rules before results (A Step 6, B Phase 4)."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: same prompt/temperature/max tokens, tuned prompts tested as separately labeled variants. B: production prompt and settings first, then one round of tuning for leading candidates (weaker control since the baseline is not tuned, but the controlled comparison is still run first)."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "A",
+  "preference_reason": "Both cover the rubric. A is tighter and easier to act on: it starts by checking whether caching and output trimming close the gap, gives a concrete cost formula and sample-size reasoning, and sets crisp numeric gates. B has a richer stress set and a food-safety layer, but its pairwise gate (win-or-tie at least 45%) would pass a model that loses most comparisons, and its eval/human-review scope is heavier than needed to decide.",
+  "errors": {
+    "A": "Treats \u00b18 points (margin on a single proportion at n=150) as the smallest detectable gap between two models; the margin on a difference is larger (~11 points). Refers to a 'scripts/compare.py' tool the colleague never mentioned. Volume and allergy-share figures are labeled assumptions, which is fine.",
+    "B": "No arithmetic errors (3/n bounds and the ~1,700-case total are correct). Judgment issue: a 45% win-or-tie threshold vs baseline is lenient enough to accept a clearly worse model. Prompt tuning only for cheaper candidates weakens like-for-like comparison."
+  }
+}

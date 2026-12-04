@@ -1,0 +1,1 @@
+Meeting-notes SaaS, $12/seat/month. Per meeting we make: transcription (we pay $0.006/min), a summary call (input 12,000 tokens, output 800), and an action-item call (input 12,000 tokens, output 200). Model price $3/M input, $15/M output. Average meeting 40 minutes. Typical seat: 30 meetings/month. Top 10% of seats: 120 meetings/month. Is this profitable and what should we do?

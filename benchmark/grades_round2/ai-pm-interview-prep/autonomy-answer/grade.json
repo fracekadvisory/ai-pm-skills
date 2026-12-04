@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "n": 1,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A scores 5 dimensions, B scores 7 plus an overall, each with specific justification."
+    },
+    {
+      "n": 2,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both name risk (reversibility, cost of error, compliance/segregation of duties, untrusted input) as the core gap. B names fraud explicitly; A covers it through policy, approvals and prompt injection."
+    },
+    {
+      "n": 3,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both call NPS/adoption lagging and supply guardrails (reversal rate, finance rejection/corrections, override rate)."
+    },
+    {
+      "n": 4,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both press on 'some amount': A ties the threshold to per-category policy limits and measured accuracy; B says amount alone is too blunt and combines it with confidence, policy and merchant history."
+    },
+    {
+      "n": 5,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A gives an explicit 'most valuable improvement', a rewritten sentence and a model answer. B gives the core problem in one sentence plus a reframe and a full sample answer; it is less explicit about a single top fix but still concrete."
+    },
+    {
+      "n": 6,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "A: receipt prompt-injection follow-up and a threshold follow-up. B: four likely follow-ups with suggested answers."
+    },
+    {
+      "n": 7,
+      "A": "PASS",
+      "B": "PASS",
+      "why": "Both leave a bracketed slot for a real story instead of inventing one; A notes it has only the +20% engagement fact, and B gives a structure for a relevant story."
+    }
+  ],
+  "A_score": 7,
+  "B_score": 7,
+  "preferred": "B",
+  "preference_reason": "Both are accurate and full-coverage. B is a bit more useful for prep: its action map and autonomy tiers give the candidate a reusable framework, and its four follow-ups come with answer sketches. A is tighter, with a sharper sizing example, and would also serve the candidate well.",
+  "errors": {
+    "A": "None found; sizing math checks out (50,000 x 3% = 1,500 errors; 1,500 x 5 min = 125 hours).",
+    "B": "Minor: the example comparing 500 duplicate $40 charges with 'one correct $2,000 flight' contrasts an error with a non-error, so it doesn't quite show what it means to. No arithmetic errors."
+  }
+}

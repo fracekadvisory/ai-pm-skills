@@ -1,0 +1,1 @@
+Two founders want to build a consumer AI resume-writing app: upload your resume and a job post, get a tailored resume and cover letter. They have no existing users or data. Give them an honest strategy assessment and what it would take to make this defensible.
