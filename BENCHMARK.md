@@ -1,6 +1,11 @@
 # Benchmark: does each skill make the work better?
 
-## Confirmation run (v1.4): the headline numbers
+## Headline
+With the skill, answers met **420 of 420** expert checklist items (100%), against 395 (94%) without. A blind grader preferred the skill-backed answer in **51 of 60** comparisons (85%), with 5 for the answer without the skill and 4 ties. The skill-backed answer won the majority of runs on **all 20 tasks**.
+
+These are the confirmation run on v1.4 (below) with one update: the storm-surge rebooking task, the one task the skill lost, was re-run three times on the v1.5 fix to `ai-cost-reliability` (see "The v1.5 fix" below). All files are in `benchmark/confirmation/`; the merged results are in `results_final.json`.
+
+## Confirmation run (v1.4)
 All 20 tasks, run three separate times with the skill and three times without (120 outputs), each pair graded by a fresh blind grader.
 
 - **Expert checklist items met:** with the skill, **420 of 420 (100%)** in every run; without it, **395 of 420 (94%)**.
@@ -35,6 +40,9 @@ All 20 tasks, run three separate times with the skill and three times without (1
 **Why the baseline is higher than in the first run.** Without the skill, answers met 85% of items in the first run and 94% here, so the gap here is smaller. Model output varies from run to run, which is why this run uses three runs per task. These numbers are the more reliable ones.
 
 All outputs, grades and the unblinding key are in `benchmark/confirmation/`.
+
+### The v1.5 fix to `ai-cost-reliability`
+The skill now has the PM diagnose an incident from the data before prescribing (total cost = sessions × calls per session × cost per call, compared between a normal day and the bad one), write a step-by-step degradation plan, and reconcile every figure with the others and with what was observed. The rebooking task was re-run three times on v1.5 and graded blind against the same three answers without the skill: **the skill-backed answer was preferred in 3 of 3**, with 7 of 7 checklist items each time. The grader noted that the new answers worked out from the 9x bill on 20x traffic that cost per session had fallen, and reconciled each hypothesis to the observed bill. Each still had one small slip in how a caching saving was labeled, so the reconciliation step is working but not perfect. Files are in `benchmark/confirmation/v1.5-rebooking/`.
 
 ## How we got here: the development rounds
 The skills were improved over three rounds before the confirmation run. In each round, the tasks the skill lost were re-run on the fixed version. These numbers come from single runs and are kept for the record.

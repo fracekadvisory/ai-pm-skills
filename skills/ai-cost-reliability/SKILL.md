@@ -6,7 +6,13 @@ description: Works out what each model call in an AI feature buys in quality, wh
 # AI cost and reliability
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
+
+## 0. When something already went wrong, diagnose before prescribing
+If you are responding to an incident or a surprising bill, start from the data, not from fixes:
+- **Decompose the change.** Total cost = sessions × calls per session × cost per call (and latency or errors the same way). Pull traces for a normal day and the bad day and find which factor moved. A 9x bill on 20x traffic could mean cost per session fell, or that many sessions failed early and cost little; the numbers alone don't say which.
+- **Separate what you know from what you assume.** Mark each figure as measured or assumed, and list what to pull from logs to settle the assumptions.
+- **Only then pick levers**, aimed at the factor that actually moved.
 
 ## 1. Map the calls
 For one user action, list every model call: purpose, model, typical input and output tokens, how much of the input repeats across calls (system prompt, documents, tool definitions), how often it runs, retries, and whether the user waits for it. For agents, measure the real number of steps per task from traces; it is usually higher than planned.
@@ -36,8 +42,16 @@ Set targets for the user-facing wait (for example first visible output under 2 s
 
 Cover: timeouts, rate limits, provider outage, malformed output, refusals, low-quality or ungrounded answers, tool errors, agent loops, and cost runaway. Recovery options: retry with backoff and jitter (only for safe, idempotent calls), fall back to another model or provider, return a safe partial answer, queue and notify, hand to a person. Validate structured output against a schema before using it. Cap steps and spend per task so a loop cannot run up a bill.
 
+Write a **degradation plan**: the levels the product steps down through as load or errors rise, with the trigger for each. For example: full experience → cached or simpler answers → a fixed workflow instead of the agent → queue with a promised callback → hand to people. Each level says what the user sees and what brings the product back up.
+
 ## 6. Watch it in production
 Track per feature: cost per successful task, cost per customer (median and top 5%), cache hit rate, p50 and p95 latency, error, fallback and retry rates, escalation rate, and eval scores over time. Alert on a cost-per-customer jump, an error spike, a cache hit rate drop, and an eval regression.
+
+## 7. Reconcile every number
+Before finishing, recompute each figure once and check that they agree with each other and with what was observed: unit costs times volumes equal the totals you state, savings percentages match your own before-and-after numbers, and your scenario reproduces the observed bill, latency or error rate. If they don't reconcile, an assumption is wrong. Fix it or state the gap; don't present both.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing cost per task as a bar list, margin bars that turn red below zero, the degradation plan, and the failure table, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Estimating tokens instead of measuring them from traces
@@ -45,13 +59,17 @@ Track per feature: cost per successful task, cost per customer (median and top 5
 - Cost per call instead of cost per successful task
 - Switching to a cheaper model before trying caching, context trimming and cutting calls
 - Retrying non-idempotent calls, or retrying without a cap
+- Prescribing fixes for an incident before working out which factor actually changed
+- Figures that contradict each other, such as a scenario that implies a 45x bill when the observed bill was 9x
 - Watching averages; users feel the p95
 
 ## Output
-The call map, the cost model (per call, per successful task, per customer, margin by plan), the levers chosen and their measured effect, the latency budget, the failure table, the limits you will enforce, and the dashboard and alerts.
+For an incident, the diagnosis first: which factor moved and how you know. Then the call map, the cost model (per call, per successful task, per customer, margin by plan), the levers chosen and their measured effect, the latency budget, the failure table and degradation plan, the limits you will enforce, and the dashboard and alerts.
 
 ## Checks
 - Costs use measured tokens and steps, not guesses
 - Cost per successful task, not just per call, is known
 - A heavy user on every plan is still profitable, or there is a limit
 - Every failure mode has a detection and a user-visible recovery
+- For an incident, the cause is diagnosed from data before fixes are proposed
+- Every figure reconciles with the others and with what was observed

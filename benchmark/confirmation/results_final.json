@@ -1,0 +1,542 @@
+[
+ {
+  "skill": "ai-ux-risk-map",
+  "task": "clinic-sms",
+  "trial": "t1",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both are high quality. A is deeper on operations (identity flows, staff console, controls, launch gates). B covers every requirement, including a concrete over-reliance signal and an explicit list of what the assistant cannot do. B also states the preferred error for each step more clearly, which makes the autonomy choices easier to defend."
+ },
+ {
+  "skill": "ai-ux-risk-map",
+  "task": "clinic-sms",
+  "trial": "t2",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both are strong and close; B is deeper on clinical tiers, silent-write reconciliation and a controls table. A covers every item, including concrete over-trust signals (rubber-stamped coverage drafts, flags cleared unread) that B lacks, and is tighter to act on."
+ },
+ {
+  "skill": "ai-ux-risk-map",
+  "task": "clinic-sms",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both are strong, practical designs. B's clinical-message path and patient/staff experience design are richer. A is the one I would rather receive: it handles the lagging authorization count with better judgment (it does not tell patients they are out of visits, and routes near-limit cases to staff), and it gives a concrete over-reliance signal for staff rubber-stamping symptom flags, which B lacks."
+ },
+ {
+  "skill": "ai-ux-risk-map",
+  "task": "ap-invoices",
+  "trial": "t1",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both are strong. A has a richer fraud-signal list and a workload model. B covers every item, states which error to prefer at each step, and handles the human-factors risk A misses: it watches for clerks waving through flags and requires a different person to clear fraud holds. B is also tighter and easier for an AP lead to act on."
+ },
+ {
+  "skill": "ai-ux-risk-map",
+  "task": "ap-invoices",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both meet every rubric item and are close. B is slightly sharper on judgment: it explains why a confirm button would be rubber-stamped on exceptions, says the AI cannot catch a compromised real vendor mailbox, adds positive pay, and ends with open questions that change the design. A is stronger on numeric expansion thresholds and the kill switch, but contains a small internal inconsistency."
+ },
+ {
+  "skill": "ai-ux-risk-map",
+  "task": "ap-invoices",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both are strong and agree on the core design: auto-post clean matches, keep bank changes and payment release human-only, and verify bank changes out of band. B also adds an explicit over-reliance monitor, a preferred-error direction for each step, a kill switch and sharper open questions, in a tighter document. A has more concrete tolerances and fraud signals, but it never addresses staff rubber-stamping the AI."
+ },
+ {
+  "skill": "model-compare",
+  "task": "clause-extraction",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are strong and hit every item. A is more statistically careful (treats even A vs B as within noise and makes the case on where errors land), gives a cheaper safety net than defaulting to a B+C ensemble, and adds concrete rollout, re-run triggers and data requests. B's near-threshold band and cross-model check are good ideas, but its claim that A is 'clearly worse' at n=30 contradicts its own overlapping intervals."
+ },
+ {
+  "skill": "model-compare",
+  "task": "clause-extraction",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "without",
+  "reason": "Both are correct and well reasoned. B gives a decision rule agreed with legal in advance (recall gate, JSON gate, per-field floor, then false positives, consistency, cost) that directly answers 'how should we decide', plus normalization and drift monitoring; A is slightly more concise and adds batch pricing."
+ },
+ {
+  "skill": "model-compare",
+  "task": "clause-extraction",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are strong and correct. B adds useful decision content: batch pricing, the arithmetic showing A's other 8 fields are about as accurate as B's (so the gap is mostly the cap field), a concrete A+B-fallback routing with clear adoption conditions, a shadow-mode rollout and explicit rerun triggers. A's pipeline-risk framing (about 14k wrong fields/month whatever the model) is a good point, but B's recommendation is easier to act on."
+ },
+ {
+  "skill": "model-compare",
+  "task": "recipe-plan",
+  "trial": "t1",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both plans are solid and close. B controls variables more cleanly and sets the decision rule before results explicitly. It also takes the zero-risk cost cuts first (caching, shorter output) so cheaper models are judged against an optimized baseline, and it is honest that a model alone cannot be shown safe at the needed level. A has the larger, better-powered safety set and a fuller online A/B plan, which a colleague would also value."
+ },
+ {
+  "skill": "model-compare",
+  "task": "recipe-plan",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are strong and pass every item. A gets the statistics right: it notes that repeated trials are not independent cases and correctly bounds 0/300 at about 1%, which matters for an allergy safety claim. B adds valuable steps (baseline error analysis, sizing the savings, owners), but it overstates the allergy safety bound."
+ },
+ {
+  "skill": "model-compare",
+  "task": "recipe-plan",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are strong plans. A's allergy evidence is much stronger (600+ cases and 1,800 runs against B's ~100 test-split allergy cases), it holds settings fixed so model differences are not mixed with prompt differences, and its cost section is more concrete (formula, cached input, output-token dominance) with design fixes like cleaning the pantry first. B adds useful pieces (dev/test split, measuring the baseline violation rate, pairwise judge, cost per accepted recipe), but its allergy gate rests on a small test sample and it misstates the statistical bound that applies."
+ },
+ {
+  "skill": "context-rag-debug",
+  "task": "parental-leave",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are strong and cover the whole rubric. A is slightly more useful because it is more concrete: named eval cases per failure with pass conditions, a token-budgeted context design, correctly computed before-retrieval metrics, and a two-branch handling of the salary case, since the complaint does not say real data was exposed. B's layered explanation and plain-language HR message are good. But B assumes salary data actually reached the model, and its eval cases for the parental-leave fix are less specific."
+ },
+ {
+  "skill": "context-rag-debug",
+  "task": "parental-leave",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are strong and pass every item. A is slightly better: it gives each fix its own concrete regression case, separates correctness from faithfulness (the key insight for this case), and avoids asserting how parental leave and FMLA interact. B adds useful operational pieces (remediation for affected employees, trace checks, rollout sequence), but its prompt rule states as fact that the two leaves can run concurrently, which the documents do not establish."
+ },
+ {
+  "skill": "context-rag-debug",
+  "task": "parental-leave",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "without",
+  "reason": "Both are strong and meet the full checklist. B wins narrowly because it adds steps the HR team will need: find and correct employees who were told 12 weeks since January, add a ranking authority boost, and a dated owner-by-week sequence. A's eval cases are more concrete for each fix, which nearly evens it out."
+ },
+ {
+  "skill": "context-rag-debug",
+  "task": "it-helpdesk-design",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "tie",
+  "reason": "Both are complete, careful designs that meet every rubric item. A is tighter and internally consistent, with a concrete token budget, a must-not test list and a failure-type debugging guide. B adds useful mechanisms (reranker no-match threshold, MFA intent detection, ticket pattern cards, a larger red-team set). Neither is clearly better to receive."
+ },
+ {
+  "skill": "context-rag-debug",
+  "task": "it-helpdesk-design",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "tie",
+  "reason": "Both are expert-quality designs that hit every rubric item, with nearly identical architectures and layered MFA enforcement. A is more complete on rollout, eval set sizes, social-engineering handling and the wrong-answer debugging order. B is tighter, its token budget adds up exactly, and it adds explicit admin-runbook audience filtering and a failure-type risk table. Neither is clearly better for the colleague."
+ },
+ {
+  "skill": "context-rag-debug",
+  "task": "it-helpdesk-design",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both designs are strong and close. B is preferred because it explicitly handles the no-coverage case, adds an incident/outage feed that short-circuits diagnosis, and measures retrieval before vs after cleanup with seeded failure cases; A has a useful rollout plan and scenario walkthroughs but is weaker on what the bot does when sources run out."
+ },
+ {
+  "skill": "ai-prototype",
+  "task": "call-to-crm",
+  "trial": "t1",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "B gives Claude Code buildable tasks with testable acceptance criteria and frames one question with pre-set decision thresholds. It also adds an escalation path and a realistic 5-day rep pilot rather than a same-day test. A is strong on field design and error analysis, and it fits the literal 3-day window better. But it lacks task-level tests, and a single Day-3 session gives thin usage evidence."
+ },
+ {
+  "skill": "ai-prototype",
+  "task": "call-to-crm",
+  "trial": "t2",
+  "w": 7,
+  "wo": 5,
+  "pref": "with",
+  "reason": "B is easier to act on in 3 days with Claude Code: one decisive question with a combined threshold, tasks small enough for a coding agent with testable acceptance criteria, and must-pass evals that gate the pilot. A has an excellent field spec and good risk thinking, but it gives no per-task tests and spreads success across several questions."
+ },
+ {
+  "skill": "ai-prototype",
+  "task": "call-to-crm",
+  "trial": "t3",
+  "w": 7,
+  "wo": 5,
+  "pref": "with",
+  "reason": "B turns the plan into a testable experiment: one question with numeric pass thresholds and baselines, per-task acceptance tests, must-pass eval categories, and decision rules set before the test. A has excellent field-level judgment (the field spec table, contradiction surfacing, speaker attribution), but its 'continue' criteria are vague and its build tasks have no acceptance tests."
+ },
+ {
+  "skill": "ai-prototype",
+  "task": "listing-writer",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both cover the checklist, so the choice is narrow. A sets sharper, pre-registered signals and thresholds, has the compliance lead review every final and raw draft, and has a more realistic schedule (2-day pilot). B builds the review screen on the same day agents first use it, which is a schedule risk. B's notes-screen-before-generation and final-text re-check are good ideas that A only partly matches, through flags re-run on edit and notes_excluded."
+ },
+ {
+  "skill": "ai-prototype",
+  "task": "listing-writer",
+  "trial": "t2",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both plans are strong on fair-housing guardrails, but A fits real-agent testing into the week and closes with a results template and learning note that turns the pilot into a decision. B's tiered rule table and pre-cleaning of agent notes are useful ideas, but its schedule pushes agent use past the week and its success targets are vaguer."
+ },
+ {
+  "skill": "ai-prototype",
+  "task": "listing-writer",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are sound and treat fair housing as the main constraint. B is more actionable: numeric pass/fail thresholds set before the test, task-by-task acceptance criteria, a classifier measured on a labeled set with similar-but-clean sentences to control false flags, and a user test that fits inside the week. A has a richer red-team set and rules list, but its usefulness criteria are vaguer and its agent test runs two weeks past the timebox."
+ },
+ {
+  "skill": "agent-workflow-design",
+  "task": "recruiting-agent",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are strong and cover every item. A is more rigorous on the parts that matter most: per-tool credentials, code-enforced limits, idempotency keys, an undo for each action, a block on rejecting final-stage or pending-offer candidates, and 'must' pass bars on the evals. B is clearer to read and adds a pause toggle, but its ATS read access is broader and its logging and undo are less specific."
+ },
+ {
+  "skill": "agent-workflow-design",
+  "task": "recruiting-agent",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both cover every item well. B's tool design is more concrete and harder to misuse: recipients come only from the ATS, email caps and idempotency keys, step budgets, a confirmation screen for bulk rejections, and boundary evals graded on the end state over 5 trials. A is close and has a good point about not ordering the queue by model fit and about anomaly limits on bulk dispositions, but B is easier to build from."
+ },
+ {
+  "skill": "agent-workflow-design",
+  "task": "recruiting-agent",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "A is the more buildable design. Every tool has a hard code limit, a credential scope and an undo path, and the model is barred from scoring at all, which removes the rejection-by-model risk structurally. B has strong legal framing and a good escalation table, but it lets the agent recommend dispositions and run L1 knockouts, and it leaves audit and undo underspecified."
+ },
+ {
+  "skill": "agent-workflow-design",
+  "task": "finance-recon",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "A is safer by design: the agent passes only a discrepancy id and the service computes the amount, so a misread or injected figure cannot change what is paid. Dual approval starts at $250, and untrusted-input handling is more complete. B adds useful reason codes, a phased path to small auto-credits and good metrics, but it lets the agent propose amounts (capped by the recomputed shortfall) and has one inconsistent test case."
+ },
+ {
+  "skill": "agent-workflow-design",
+  "task": "finance-recon",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are sound and pass everything. B is slightly preferable: amounts are structurally impossible for the model to supply, untrusted text is separated at the tool layer, evals grade end state with a 5/5 bar, and payout-timing gives a reversal window. A gives a more direct numeric answer to 'up to what?' for autonomous credits, which is a real plus."
+ },
+ {
+  "skill": "agent-workflow-design",
+  "task": "finance-recon",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are strong and meet every item. B is slightly more useful as a build spec: tool-level permission matrix with per-call limits, idempotency at the execution step with a defined partial-failure state, per-investigation step and cost budgets, approver-not-initiator enforcement, and a no-new-destination rule. A has the better break-type taxonomy and a well-argued auto-credit tier, but is thinner on execution-retry behavior and per-investigation stop limits."
+ },
+ {
+  "skill": "eval-suite",
+  "task": "contract-copilot",
+  "trial": "t1",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both are strong and agree on clause-level gold labels and code checks. B goes further where it matters: explicit judge validation thresholds (TPR/TNR), measuring the old 1-10 judge against lawyers to prove it fails, separate regression (CI) and capability suites, multi-trial runs for non-determinism, case-file examples and a ship/fix/rollback rule. A's sample-size reasoning for recall gates is a useful addition."
+ },
+ {
+  "skill": "eval-suite",
+  "task": "contract-copilot",
+  "trial": "t2",
+  "w": 7,
+  "wo": 5,
+  "pref": "with",
+  "reason": "A follows the right order: read traces, build the taxonomy, fix the obvious causes, then write tests. It also gives concrete case categories with YAML examples, judge validation with TPR/TNR bars, and a regression suite in CI kept apart from a capability suite. B is a sound metrics design with good touches (double-labeling for playbook ambiguity, severity weighting, a sample scorecard). But it jumps to a large gold set before error analysis and has no CI regression suite."
+ },
+ {
+  "skill": "eval-suite",
+  "task": "contract-copilot",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "B is more operational: explicit pass bars by category with repeated trials, a clear regression vs capability split, concrete judge validation thresholds, and example test cases, while still starting from error analysis. A is well-reasoned and has a useful 30-day plan and mapping of the three notes, but its must-pass and regression structure is looser."
+ },
+ {
+  "skill": "eval-suite",
+  "task": "judge-gate",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "without",
+  "reason": "Both are correct on the core numbers and recommendations. B correctly translates the corrected rate into about 250 bad summaries per week passed by the judge (16% of judge passes), and gives a concrete label target tied to the base rate (~300 labels for ~100 fails); A misstates that consequence as ~140, confusing the net overcount with false passes. A's TNR sensitivity table and explicit interim gate are strong, but B's practical consequences are more accurate."
+ },
+ {
+  "skill": "eval-suite",
+  "task": "judge-gate",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are correct and cover every item. A is slightly more actionable: it turns the 71% into concrete counts for the 2,000 summaries, gives a per-category gate table with code checks in the interim gate, and its uncertainty range (about 50-80%) is coherent with the human cross-check. B's 'likely range 58-92%' is hard to square with a 65% human pass rate on the labeled set, and its interim gate leaves out the code checks it recommends elsewhere."
+ },
+ {
+  "skill": "eval-suite",
+  "task": "judge-gate",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are correct and cover every item. B gives a sharper interim gate (deterministic code checks on amounts/dates/IDs plus a fixed claims-lead review) and a clear acceptance bar (TPR and TNR >=0.9 on held-out with >=30 fails), and its sensitivity range (45-80% from varying TNR) checks out. A is equally sound and adds kappa and per-check thresholds; the gap between them is small."
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "meeting-notes",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "tie",
+  "reason": "Both are correct and recommend nearly the same things. A adds a useful check showing pooled allowances only break even until transcription cost falls. B adds silence trimming, concrete quality gates for each lever and a dated next-steps plan. Either would serve the colleague equally well."
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "meeting-notes",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "tie",
+  "reason": "Both get every number right and reach the same correct conclusions. A adds a full-COGS view, a potentially large dedup lever and a clean before/after per-seat table; B adds hour-based pricing with worked workspace economics and a stronger failure/grounding plan. Neither is clearly better for the colleague."
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "meeting-notes",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are accurate and complete; it is close. A edges ahead because it validates its pricing recommendation with worked workspace scenarios (mixed, all-heavy, all-typical) and shows the pool fails at today's cost, and it spots duplicate transcription when several seats attend the same meeting, a potentially large saving. B is better structured around decisions and per-account margin, and its cheaper-model lever is useful, but its pricing outcome (60-65% blended) is asserted rather than worked."
+ },
+ {
+  "skill": "ai-product-strategy",
+  "task": "restaurant-books",
+  "trial": "t1",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "B is more decision-ready: evidence labeled throughout, a worked cost model by tier and usage, a sharper Intuit response, and dated kill criteria tied to the pilot. A is solid and honest about the moat but less specific on timing and slightly off on its margin range."
+ },
+ {
+  "skill": "ai-product-strategy",
+  "task": "restaurant-books",
+  "trial": "t2",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "A is tighter and fully correct. Its unit economics add up, its stress tests directly answer the better-model and Intuit questions, and its kill criteria are calendar-dated with specific actions. B has valuable strategic ideas A lacks (a low-priced Sales Sync tier, peer benchmarks, a CPA referral channel, a 90-day plan), but its margin arithmetic is wrong in a way that distorts the central business-model conclusion."
+ },
+ {
+  "skill": "ai-product-strategy",
+  "task": "restaurant-books",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both cover the rubric with correct arithmetic. B is the better strategy document. Every claim is labeled by evidence strength, the data-moat claim comes with a mechanism and a metric that could disprove it, it names the main competitive threat (a larger restaurant POS) and admits we are not protected against it, and each kill criterion has a calendar decision date and a stated next action. A's retention argument and sizing are useful, but its decision points are less anchored."
+ },
+ {
+  "skill": "ai-product-strategy",
+  "task": "resume-app",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are honest and pass every item. B is more decision-ready: dated, quantified kill criteria, explicit per-route stress tests, worked unit economics including the heavy-user margin trap, and a specific first product. A is clearer and shorter and its blind test against a well-prompted chatbot is a strong idea, but its economics and kill criteria are rougher."
+ },
+ {
+  "skill": "ai-product-strategy",
+  "task": "resume-app",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both are honest and complete. B is slightly more useful: it runs the two stress tests explicitly, explains why the channel route also solves the outcome-label problem, and sets a decisive bar (beat a free assistant in blind review or there is no product) with dated kill criteria. A's concierge plan and go/no-go list are practical but its data-loop reasoning is thinner."
+ },
+ {
+  "skill": "ai-product-strategy",
+  "task": "resume-app",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "B is more rigorous where it matters: explicit stress tests, a clear account of which data could become a moat and when it can be claimed, and a cost table that correctly shows uncapped heavy users go margin-negative. A is honest and its institutional-vertical recommendation is practical, but it is thinner on the data question and its economics are rougher."
+ },
+ {
+  "skill": "ai-case-study",
+  "task": "triage-notes",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both handle the numbers well, and B's confidence intervals and interview script are useful. A is safer to publish. B invents details that are not in the notes: billing+login tickets are 'usually access problems\u2026 such as a lapsed payment locking an account', the model 'picked the most salient keyword domain', and VIPs are 'the accounts with the most revenue'. A flags where its own rationale is assumed."
+ },
+ {
+  "skill": "ai-case-study",
+  "task": "triage-notes",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "without",
+  "reason": "Both are accurate and disciplined about unsupported numbers. A is slightly more useful because it adds a correct statistical check on the before/after, a decisions table, and a ready-to-say 90-second interview version with likely follow-ups; B is more compact and better hedged on the non-controlled comparison but leaves more for the colleague to build."
+ },
+ {
+  "skill": "ai-case-study",
+  "task": "triage-notes",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "B is closer to a publishable portfolio page. It has a clear at-a-glance summary, marks inferences and placeholders, and keeps the unverified CSAT, FRT and cost figures in separate interview notes. A has excellent supporting material (the evidence-audit table, a 90-second script, likely interview questions, correct margin-of-error math). But it states several inferences as fact in the body: that the same QA measure was used, why VIP rules were wanted, and that 'the offline eval told us whether to ship'."
+ },
+ {
+  "skill": "ai-case-study",
+  "task": "search-notes",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "B labels what was observed and what was assumed more carefully (for example [observed]/[assumed] tags, and design reasons marked as standard practice to replace), sets out each trade-off as options, cost and what would change it, and lists the interview questions to prepare for. A is also good and gives the relative lift, but it states some unsupported narrative as fact."
+ },
+ {
+  "skill": "ai-case-study",
+  "task": "search-notes",
+  "trial": "t2",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "For AI PM interviews, a failure-and-fix story is the piece interviewers probe most. A builds a slot for it and pushes the author to fill it, while B presents a failure-free story. B's interview prep and follow-up questions are valuable, but A is the more credible portfolio piece and adds no unsupported rationale."
+ },
+ {
+  "skill": "ai-case-study",
+  "task": "search-notes",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "without",
+  "reason": "B is more useful for AI PM interviews: an explicit alternatives table, a ready 90-second spoken version, a concrete eval plan (labeled query set, citation faithfulness), and a fuller list of likely interviewer questions, all without inventing results. A is tighter and has the better at-a-glance summary, but gives the author less to work with on trade-offs and evaluation."
+ },
+ {
+  "skill": "ai-pm-interview-prep",
+  "task": "autonomy-answer",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both cover every rubric item well. A is slightly more useful to a Principal-level candidate because its model answer includes a worked sizing example, separation of duties as a control, manipulation via untrusted receipts, and explicit promotion/demotion rules; B is cleaner and adds admin-configurable autonomy and a 'what worked' section, but is a bit more generic."
+ },
+ {
+  "skill": "ai-pm-interview-prep",
+  "task": "autonomy-answer",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both meet every item. A is more usable for practice: a vague-to-specific table that fixes each phrase (including a reasoned basis for the threshold), a one-sentence rewrite, an action-by-tier map, and a worked trade-off calculation in the model answer. B's broader set of risk dimensions and its explicit pass/fail verdict are good, but its fix for 'some amount' and its model answer are less concrete."
+ },
+ {
+  "skill": "ai-pm-interview-prep",
+  "task": "autonomy-answer",
+  "trial": "t3",
+  "w": 7,
+  "wo": 6,
+  "pref": "with",
+  "reason": "Both find the same core gap and give strong per-action tiered model answers. B is more useful for coaching: it takes apart each vague phrase, including 'some amount', and replaces it with a specific version. It also models a live follow-up and adds a correct sizing example that makes the autonomy decision concrete. A is tighter and easier to absorb, but it doesn't push the candidate to name a real threshold."
+ },
+ {
+  "skill": "ai-pm-interview-prep",
+  "task": "margin-answer",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both cover the rubric fully. A's sizing is more useful coaching: it derives the per-call cut needed for different margin targets (two thirds for 70%, ~37% for 62%), shows price alone would need +60% revenue, tests the flat-revenue premise, and works through example lever math, all of which checks out. B is tighter and includes what worked, but its quantitative section is thinner and contains a small arithmetic slip."
+ },
+ {
+  "skill": "ai-pm-interview-prep",
+  "task": "margin-answer",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both meet every checklist item. B turns the question's two numbers into a concrete sizing (AI cost 9% to 27% of revenue, cut to 14 to reach 65%; a flat price rise would need about 37%), which is a sharper and more reusable coaching point. It also gives line-by-line rewrites of the vague parts and leaves a slot for the candidate's own example instead of inventing one. A is strong and correct but less pointed about using the numbers given."
+ },
+ {
+  "skill": "ai-pm-interview-prep",
+  "task": "margin-answer",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both meet every item and size the problem correctly (AI cost goes from about 9% to about 27% of revenue). A goes further in ways that help the candidate: it quantifies what each lever is worth (routing brings margin back to about 67%, cutting regenerations to about 68%), sketches answers to hard follow-ups, and rewrites each vague phrase. B is tighter and more encouraging, with a useful drill, but leaves its follow-ups unanswered."
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "rebooking",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both cover every checklist item and their arithmetic checks out. A goes further on the cost question: it shows the 9x on 20x traffic means cost per started session fell (so failures hid cost), reconciles two hypotheses to the 9x exactly, and warns that fixing throughput would push the storm bill to ~20x without the cost levers. B is cleaner and adds a useful rollout schedule and quality gates, but its cost model is thinner and its storm scenario assumes cost per session rose without testing that against the 9x/20x ratio."
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "rebooking",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both pass every item and B is tighter and has a clear rollout plan, but A gives the colleague a fuller cost plan: it decomposes the 9x into cost per storm session (0.45x normal), reconciles three hypotheses to it, shows that fixing reliability on today's design would push the storm bill to 20-26x, and carries through per-path, blended and per-partner monthly economics with capacity checks that hold even at zero cache hits. B's cost section is illustrative and its bottom line attributes the 9x partly to loops running long without testing that against 9x < 20x."
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "rebooking",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both pass every item. B gives a more useful cost and reliability analysis: it shows 9x on 20x implies 3.24 calls per session, reconciles three hypotheses (including one where cost per successful rebooking rose 2.3x), works through after-lever costs ($0.035/session, 3.7x storm bill), and says frankly that post-fix capacity has only ~11% headroom. A has a good rollout plan and decision list, but its cost model is formulas with relative estimates and no figures to check against the 9x, so it leaves the cost diagnosis open."
+ }
+]

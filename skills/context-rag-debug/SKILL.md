@@ -8,7 +8,7 @@ description: Designs the context an AI feature needs (instructions, retrieved kn
 Context is a budget. Every token competes for the model's attention, and long, noisy context makes answers worse, not just slower. Aim for the smallest set of high-signal information that gets the task done.
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## Part 1: design the context
 1. **List what the model must know** to do the task well: facts, policies, the user's data, examples of good output.
@@ -39,6 +39,9 @@ Take one failing case and trace it:
 3. **Retrieved, but buried?** If the right chunk sits among many irrelevant ones, or a long conversation precedes it, it is *context overload*. Retrieve fewer, better chunks; compact history.
 4. **Retrieved, clear, and still answered wrong?** A *reasoning failure*: conflicting sources, unclear instructions, a missing example, or a task too hard for the model. Resolve the conflict, fix the instruction, add an example, or try a stronger model.
 5. **Answered when it should have escalated?** An *escalation failure*: tighten the rule and add the case to the evals.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing the context budget bar with its legend, failure case cards with rank strips, and before / after retrieval KPIs, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Fixing a wrong answer by editing the prompt before checking whether the right source was even retrieved

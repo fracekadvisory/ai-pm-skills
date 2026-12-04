@@ -8,7 +8,7 @@ description: Packages an AI project into a portfolio case study with the problem
 The convincing part of an AI case study is not that it works; it is how you found out where it did not, and what you did about it.
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## Inputs
 Ask for: the project, the person's role and team, the demo or screenshots, eval results, any production metrics, and one thing that went wrong. Use only what the person provides. Write a finished, usable draft from what they gave you. Where a number is missing, either write around it honestly ("first response time fell to 3.1 hours") or, only if the story needs it, leave one visible placeholder. Never estimate. More than three placeholders means the draft is a template, not a case study; ask for the missing facts instead.
@@ -30,6 +30,9 @@ Ask for: the project, the person's role and team, the demo or screenshots, eval 
 - State only what the notes establish: do not call two measurements comparable, or a result causal, unless the notes say so.
 - Keep it scannable: the first screen should tell the story.
 - No confidential customer data or internal figures without permission; generalize names where needed.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing a case study card with at-a-glance fields and the before / after, plus the rules chips, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - A success claim with no eval table or baseline

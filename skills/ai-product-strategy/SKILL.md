@@ -8,7 +8,7 @@ description: Writes a one-page AI product strategy that explains why the product
 A strategy is a set of choices backed by evidence, not a feature list. The hardest question for an AI product is what is still ours when the base model gets better and an incumbent copies the feature.
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## Inputs
 - Who the user is and evidence about the problem (interviews, usage data, tickets, deals lost)
@@ -41,6 +41,9 @@ If evidence is missing, mark each claim as observed, reported or assumed rather 
 - Costs are covered at heavy usage
 - There is a human checkpoint wherever a mistake is costly
 - Every claim about users is labeled observed, reported or assumed
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing a one-page document card with evidence labels, the advantage cards, the two stress tests and the kill criteria, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Claiming a data moat for data that is stored but never improves the product

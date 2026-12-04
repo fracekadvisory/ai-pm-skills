@@ -8,7 +8,7 @@ description: Designs an AI agent's workflow by first checking whether a fixed wo
 Start with the simplest design that works, and give the agent the least it needs: the fewest tools, the narrowest permissions, the least autonomy. Most agent incidents come from too much of one of these three.
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## 1. Define the job
 - The workflow, from trigger to done, and what a bad outcome looks like
@@ -58,6 +58,9 @@ Write the escalation triggers explicitly: missing information, policy conflict, 
 
 ## 8. Test the boundaries
 Write eval cases (see `eval-suite`) for each permission boundary and each escalation trigger: realistic multi-step tasks, attempts to exceed scope, cross-customer requests, and injected instructions inside a document or email. Run each several times, because agent behavior varies between runs. Grade the end state of the system, not just the final message.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing the step flow colored by who acts, the permission matrix, and an injected instruction next to how the system handled it, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Building an agent when the steps are known; a fixed workflow is cheaper, faster and easier to test

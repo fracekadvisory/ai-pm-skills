@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reply Assist context design and three wrong answers | Context and retrieval example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e3e3e8;--bg:#f5f5f7;--blue:#0071e3}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.top{background:#000;color:#fff;padding:56px 0 48px}
+.top .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#a1a1a6}
+.top .tag code{font-family:ui-monospace,Menlo,monospace;color:#2997ff;font-weight:500}
+.top h1{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(34px,5vw,56px);letter-spacing:-.035em;line-height:1.04;margin:12px 0 10px}
+.top p{margin:0;color:#a1a1a6;font-size:18px;max-width:760px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
+.vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
+.vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
+.sub{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}.vn{font-size:13.5px;line-height:1.55;color:var(--sub);margin:12px 0 0}
+.doc-body{margin:44px 0 64px}
+.doc-body h1{display:none}
+.doc-body h2{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.doc-body h3{font-size:19px;margin:26px 0 8px}
+.doc-body p,.doc-body li{font-size:16px;line-height:1.65;color:#1d1d1f}
+.doc-body p strong:first-child{color:var(--ink)}
+.doc-body ul,.doc-body ol{padding-left:22px}
+.doc-body code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--bg);border-radius:6px;padding:2px 6px}
+.doc-body pre{background:#0b0b0d;color:#d2d2d7;border-radius:14px;padding:16px 18px;overflow-x:auto}
+.doc-body pre code{background:none;color:inherit;padding:0}
+.tw{overflow-x:auto;margin:16px 0;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.doc-body table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.doc-body th{text-align:left;font-size:12.5px;color:var(--sub);font-weight:600;background:#fbfbfd;padding:10px 12px;white-space:nowrap}
+.doc-body td{padding:10px 12px;border-top:1px solid #ececf0;vertical-align:top;line-height:1.5}
+.doc-body td:first-child{font-weight:600}
+.doc-body hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.scenario{background:var(--bg);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.6}
+.doc-body .au{white-space:normal;display:inline-block;line-height:1.3;border-radius:9px}.cn{display:block;font-size:12.5px;color:var(--sub);margin-top:4px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:980px;padding:3px 10px;white-space:nowrap}
+.badge.pass{background:#e8f5ec;color:#1a7f37}.badge.fail{background:#ffe4e1;color:#c0392b}.badge.info{background:#eaf2fd;color:#0b4f96}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;color:var(--sub);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
+.moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+
+/* visual kit */
+from{opacity:0;transform:translateY(6px)}
+to{opacity:1;transform:none}
+.vis{background:#f5f5f7;border-radius:22px;padding:22px 22px 24px}
+.vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:#6e6e73;margin-bottom:14px}
+.vh a{font-weight:500;color:#0071e3}
+.sub{font-size:14px;font-weight:600;color:#1d1d1f;margin-bottom:10px}
+.vn{font-size:13.5px;line-height:1.55;color:#6e6e73;margin:12px 0 0}
+.rm{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;font-size:13.5px;box-shadow:0 0 0 1px #e3e3e8}
+.rm th{text-align:left;font-size:12px;color:#6e6e73;font-weight:600;padding:10px 12px;background:#fbfbfd;line-height:1.3}
+.rm th small{font-weight:500;color:#86868b}
+.rm td{padding:9px 12px;border-top:1px solid #ececf0;color:#1d1d1f;vertical-align:middle}
+.ch{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-size:11.5px;font-weight:700;margin-right:3px}
+.ch.lo{background:#e8f5ec;color:#1a7f37}
+.ch.md{background:#fff4d6;color:#9a6700}
+.ch.hi{background:#ffe4e1;color:#c0392b}
+.au{display:inline-block;font-size:12px;font-weight:600;border-radius:980px;padding:4px 10px;white-space:nowrap}
+.a4{background:#0071e3;color:#fff}
+.a3{background:#5ea8f0;color:#fff}
+.a2{background:#c6def7;color:#0b4f96}
+.a1{background:#e8e8ed;color:#1d1d1f}
+.a0{background:#1d1d1f;color:#fff}
+.ladder{display:flex;margin-top:16px;border-radius:10px;overflow:hidden}
+.ladder span{flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:8px 4px}
+.ladl{display:flex;justify-content:space-between;font-size:12px;color:#86868b;margin-top:6px}
+.doc{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 0 0 1px #e3e3e8}
+.dt{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-weight:650;margin-bottom:12px}
+.dl{border-top:1px solid #ececf0;padding:12px 0}
+.dl>b{display:block;font-size:13px;color:#6e6e73;margin-bottom:6px}
+.dl p{margin:0;font-size:14px;line-height:1.55;color:#1d1d1f}
+.ev{font-style:normal;font-size:11px;font-weight:600;border-radius:980px;padding:2px 8px;white-space:nowrap}
+.ev.o{background:#e8f5ec;color:#1a7f37}
+.ev.r{background:#eaf2fd;color:#0b4f96}
+.ev.a{background:#fff4d6;color:#9a6700}
+.moat,.stx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stx{grid-template-columns:1fr 1fr}
+.moat div,.stx div{background:#f5f5f7;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#424245}
+.moat span,.stx span{display:block;font-weight:650;color:#1d1d1f;margin-bottom:3px;font-size:13.5px}
+.scope b{display:inline!important;margin-right:4px}
+.scope{background:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;box-shadow:0 0 0 1px #e3e3e8}
+.scope b{color:#0071e3}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tk{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;border-left:3px solid #0071e3}
+.tk span{font-size:11px;color:#86868b;font-weight:600}
+.tk b{display:block;font-size:13.5px;margin:2px 0 4px}
+.tk em{display:block;font-style:normal;font-size:12.5px;line-height:1.45;color:#6e6e73}
+.res{margin-top:16px}
+.rh{font-size:13px;font-weight:600;color:#1d1d1f;margin-bottom:8px}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.stack i{font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.s1{background:#0071e3;color:#fff}
+.s2{background:#8fbcf0;color:#0b2e55}
+.s3{background:#d2d2d7;color:#424245}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.kpis div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px #e3e3e8}
+.kpis b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:21px;letter-spacing:-.02em}
+.kpis span{font-size:12.5px;line-height:1.4;color:#6e6e73}
+.hb{display:flex;flex-direction:column;gap:7px}
+.hbr{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;color:#1d1d1f}
+.hbt{height:12px;background:#e8e8ed;border-radius:3px;overflow:hidden}
+.hbt i{display:block;height:100%;background:#0071e3;border-radius:0 3px 3px 0}
+.hbt i.gy{background:#86868b}
+.hb.red .hbt i{background:#d9480f}
+.hb.amb .hbt i{background:#e8a317}
+.hbr em{font-style:normal;font-weight:600;text-align:right}
+.ev3{display:flex;flex-direction:column;gap:22px}
+.jt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px;box-shadow:0 0 0 1px #e3e3e8}
+.jt th{text-align:left;font-size:11.5px;color:#6e6e73;padding:8px 10px;background:#fbfbfd}
+.jt td{padding:8px 10px;border-top:1px solid #ececf0}
+.jt .bad{color:#c0392b;font-weight:700}
+.jt .good{color:#1a7f37;font-weight:700}
+.gate{display:flex;flex-direction:column;gap:9px}
+.gr{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+.gt{position:relative;height:16px;background:#e8e8ed;border-radius:3px}
+.gt i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0}
+.gt i.b0{background:#c7c7cc}
+.gt i.b1{background:#0071e3;top:5px;bottom:5px}
+.gt u,.lg u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1d1d1f;text-decoration:none}
+.gr em{font-style:normal;font-weight:600;text-align:right}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#6e6e73;margin-top:10px}
+.lg span{display:flex;align-items:center;gap:6px;position:relative}
+.lg i{display:inline-block;width:12px;height:10px;border-radius:2px}
+.lg i.b0{background:#c7c7cc}
+.lg i.b1,.lg i.w{background:#0071e3}
+.lg i.wo{background:#86868b}
+.lg u{position:static;display:inline-block;height:12px}
+.lg i.w,.lg i.wo{width:10px;height:10px;border-radius:50%}
+.bud{display:flex;height:30px;border-radius:10px;overflow:hidden;gap:2px}
+.bud i{font-style:normal;display:flex;align-items:flex-end;padding:6px 7px;font-size:11px;line-height:1.25;font-weight:600;overflow:hidden}
+.c1{background:#1d1d1f;color:#fff}
+.c2{background:#424245;color:#fff}
+.c3{background:#0071e3;color:#fff}
+.c4{background:#5ea8f0;color:#fff}
+.c5{background:#8fbcf0;color:#0b2e55}
+.c6{background:#c6def7;color:#0b2e55}
+.bl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:#424245}
+.bl span{display:flex;align-items:center;gap:5px}
+.bl i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.bl b{display:inline!important;color:#1d1d1f}
+.bl b,.route b{font-size:12.5px!important;font-family:Inter,sans-serif!important;letter-spacing:0!important;font-weight:700!important}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cs{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 0 0 1px #e3e3e8}
+.csh{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.csh b{font-size:13.5px;line-height:1.3}
+.csh .ty{font-size:11px;font-weight:600;background:#1d1d1f;color:#fff;border-radius:980px;padding:2px 8px}
+.rkl{font-size:11px;color:#86868b;margin:10px 0 4px}
+.rk{display:flex;gap:3px}
+.rk i{flex:1;font-style:normal;text-align:center;font-size:11px;padding:4px 0;border-radius:5px;background:#f0f0f3;color:#86868b}
+.rk i.g{background:#0071e3;color:#fff;font-weight:700}
+.cs p{font-size:12.5px;line-height:1.5;color:#424245;margin:8px 0 0}
+.cs .fx{color:#1a7f37}
+.flow2{display:flex;gap:6px;align-items:stretch}
+.fs{flex:1;border-radius:12px;padding:10px;font-size:12.5px;line-height:1.3;position:relative}
+.fs span{display:block;font-size:10.5px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.fs.m{background:#eaf2fd;color:#0b4f96}
+.fs.c{background:#fff;box-shadow:inset 0 0 0 1px #e3e3e8;color:#1d1d1f}
+.fs.p{background:#1d1d1f;color:#fff}
+.fs b{font-weight:600;font-size:12.5px!important;line-height:1.3!important;color:inherit!important;display:block;letter-spacing:0!important;font-family:Inter,sans-serif!important}
+.pm{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:12.5px;box-shadow:0 0 0 1px #e3e3e8;margin-top:14px}
+.pm th{text-align:left;font-size:11.5px;color:#6e6e73;padding:8px 10px;background:#fbfbfd}
+.pm td{padding:8px 10px;border-top:1px solid #ececf0;vertical-align:top;line-height:1.45}
+.inj{display:grid;grid-template-columns:1fr 24px 1.3fr;gap:8px;align-items:center;margin-top:14px}
+.inj .arr{text-align:center;color:#86868b;font-size:20px}
+.msg{background:#ffe4e1;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:13px;line-height:1.45;color:#7a1f14}
+.sys{background:#e8f5ec;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:#14532d}
+.msg span,.sys span{display:block;font-size:11px;font-weight:700;margin-bottom:4px}
+.sc{width:100%;height:auto;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e3e3e8}
+.sc .ax{stroke:#c7c7cc}
+.sc .gl{stroke:#ececf0}
+.sc .tl{font-size:11px;fill:#86868b;font-family:Inter,sans-serif}
+.sc .pt.M{fill:#0071e3}
+.sc .pt.L{fill:#1d1d1f}
+.sc .pt{stroke:#fff;stroke-width:2}
+.sc .pl{font-size:12px;fill:#1d1d1f;font-family:Inter,sans-serif;font-weight:600}
+.route{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;margin-top:14px}
+.route div{background:#0071e3;color:#fff;font-size:12.5px;display:flex;align-items:center;padding:0 10px;gap:5px;white-space:nowrap}
+.route div.l{background:#1d1d1f;padding:0;justify-content:center}
+.mr2{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.mt{position:relative;height:14px;background:#e8e8ed;border-radius:3px}
+.mt i{position:absolute;top:0;bottom:0;border-radius:2px}
+.mt i.pos{background:#0071e3}
+.mt i.neg{background:#d9480f}
+.mt u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#1d1d1f}
+.mr2 em{font-style:normal;font-weight:600;text-align:right}
+.cmock{background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e8;overflow:hidden}
+.cmh{background:#1d1d1f;color:#fff;padding:16px 18px}
+.cmh span{font-size:11px;color:#86868b;font-weight:600}
+.cmh b{color:#fff!important;display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:19px;margin-top:4px}
+.cmg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ececf0}
+.cmg div{background:#fff;padding:12px 16px;font-size:13.5px;line-height:1.4}
+.cmg span{display:block;font-size:11px;color:#86868b;font-weight:600;margin-bottom:2px}
+.cmb{padding:14px 16px}
+.cmb b{font-size:13px}
+.cmb p{font-size:13.5px;line-height:1.55;margin:6px 0 0;color:#424245}
+.cmb em{font-style:normal;font-weight:600;color:#1d1d1f}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rules span{font-size:12.5px;background:#fff;border-radius:980px;padding:5px 12px;box-shadow:inset 0 0 0 1px #e3e3e8}
+.bas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bas div{background:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;box-shadow:0 0 0 1px #e3e3e8;color:#6e6e73}
+.bas div.s{box-shadow:inset 0 0 0 1.5px #0071e3;color:#1d1d1f}
+.bas span{display:block;font-size:11px;font-weight:700;margin-bottom:4px;color:#86868b}
+.bas .s span{color:#0071e3}
+.bb{margin-top:16px;border-radius:18px;padding:16px 18px;box-shadow:inset 0 0 0 1px #e3e3e8}
+.bbh{font-size:12px;font-weight:600;color:#6e6e73;margin-bottom:6px}
+.bbr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #ececf0;font-size:13.5px}
+.bbs{font-size:12.5px;color:#0071e3;white-space:nowrap}
+.bbs b{display:inline!important;margin-right:3px;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;color:inherit}
+.bbs.g{color:#86868b}
+.bbp{font-size:11.5px;font-weight:600;border-radius:980px;padding:3px 9px;white-space:nowrap}
+.bbp.y{background:#e8f5ec;color:#1a7f37}
+.bbp.n{background:#f0f0f3;color:#6e6e73}
+.flow2{flex-wrap:wrap}
+.fs{flex:1 1 44%}
+.hbr{grid-template-columns:110px minmax(0,1fr) 40px}
+.bbr{grid-template-columns:1fr auto;}
+.bbr .bbp{grid-column:1/-1;justify-self:start}
+.inj{grid-template-columns:1fr}
+.inj .arr{transform:rotate(90deg)}
+.gr{grid-template-columns:90px minmax(0,1fr) 80px}
+.mr2{grid-template-columns:100px minmax(0,1fr) 46px}
+.rm{font-size:12px}
+.bud i span{display:none}</style></head><body>
+<header class="top"><div class="wrap"><div class="tag">AI PM skills <code>context-rag-debug</code> · worked example</div>
+<h1>Reply Assist context design and three wrong answers</h1><p>Building prompts, retrieval or agent context, or when an AI gives a confident wrong answer and no one knows why.</p><div class="kpi"><div><b>0.70 → 0.90</b><span>retrieval recall in the top 5</span></div><div><b>3</b><span>wrong answers, three different causes</span></div><div><b>6,000</b><span>token context budget</span></div></div></div></header>
+<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: a context budget and diagnosed failures</div><div class="sub">The context budget: 6,000 tokens, planned piece by piece</div><div class="bud"><i class="c1" style="width:20.00%"></i><i class="c2" style="width:10.00%"></i><i class="c3" style="width:41.67%"></i><i class="c4" style="width:5.00%"></i><i class="c5" style="width:10.00%"></i><i class="c6" style="width:13.33%"></i></div><div class="bl"><span><i class="c1"></i>System rules <b>1,200</b></span><span><i class="c2"></i>Examples <b>600</b></span><span><i class="c3"></i>Policy passages <b>2,500</b></span><span><i class="c4"></i>Macro <b>300</b></span><span><i class="c5"></i>Order data <b>600</b></span><span><i class="c6"></i>Thread <b>800</b></span></div><div class="sub" style="margin-top:22px">Three wrong answers, three different causes</div><div class="cases"><div class="cs"><div class="csh"><b>Outdated delivery fee</b><span class="ty">Coverage</span></div><div class="rkl">Where the right source ranked</div><div class="rk"><i class="">1</i><i class="g">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="">7</i></div><p>The 2024 article was still published and ranked first; the current one second.</p><p class="fx">Fix: Archive the old article; filter archived content out of retrieval.</p></div><div class="cs"><div class="csh"><b>Lamp return after 45 days</b><span class="ty">Ranking</span></div><div class="rkl">Where the right source ranked</div><div class="rk"><i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="g">7</i></div><p>The right section ranked 7th behind near-identical furniture text.</p><p class="fx">Fix: Filter by the order&#x27;s product category.</p></div><div class="cs"><div class="csh"><b>Damaged chair refund</b><span class="ty">Reasoning</span></div><div class="rkl">Where the right source ranked</div><div class="rk"><i class="g">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="">7</i></div><p>Both right policies retrieved; the model blended them into a wrong window.</p><p class="fx">Fix: Quote the one policy line that applies; add an example.</p></div></div><div class="kpis"><div><b>0.70 → 0.90</b><span>retrieval recall in the top 5</span></div><div><b>0.55 → 0.79</b><span>how high the right source ranks (MRR)</span></div></div></div></section>
+<section class="doc-body"><div class="scenario"><b>Scenario (fictional).</b> Tandem's Reply Assist drafts support replies for small e-commerce teams. For the design partner, Oakline Furniture, it draws on 210 help-center articles, 85 macros, the returns policy, and order data from the store integration.</div><h2>Context design</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Where it lives</th>
+<th>Budget (tokens)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role, tone rules, length rule, escalation rule, output format</td>
+<td>System prompt (cached)</td>
+<td>1,200</td>
+</tr>
+<tr>
+<td>Two canonical drafts (order status, return request)</td>
+<td>System prompt (cached)</td>
+<td>600</td>
+</tr>
+<tr>
+<td>Policy and help-center passages</td>
+<td>Retrieved, top 5, current versions only</td>
+<td>2,500</td>
+</tr>
+<tr>
+<td>Matching macro</td>
+<td>Retrieved, top 1</td>
+<td>300</td>
+</tr>
+<tr>
+<td>The order named in the ticket, plus the last 2 orders</td>
+<td>Per request, from the store API</td>
+<td>600</td>
+</tr>
+<tr>
+<td>The ticket thread, last 6 messages</td>
+<td>Per request</td>
+<td>800</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>6,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Chunking: one chunk per policy section, with the article title, product category and <code>updated</code> date stored as metadata. Hybrid search, because customers type exact product and order names.</p>
+<h2>Retrieval measurement</h2>
+<p>40 labeled questions, each with the article that answers it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>recall@5</th>
+<th>MRR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before fixes</td>
+<td>0.70</td>
+<td>0.55</td>
+</tr>
+<tr>
+<td>After fixes</td>
+<td>0.90</td>
+<td>0.79</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Case 1: outdated delivery fee</h2>
+<ul>
+<li><strong>Question:</strong> "How much is white-glove delivery to Denver?"</li>
+<li><strong>Expected:</strong> $149, from <em>Delivery options (updated 2026-03)</em>.</li>
+<li><strong>Retrieved:</strong> <em>Delivery options (2024)</em> at rank 1 with $129; the current article at rank 2.</li>
+<li><strong>Type:</strong> coverage. Both articles were published, so the content itself was wrong, not the search.</li>
+<li><strong>Fix:</strong> archived the 2024 article; retrieval now filters out <code>status: archived</code>; added a check that flags two articles with the same title.</li>
+<li><strong>Eval case added:</strong> <code>delivery-fee-denver</code>, with <code>must_not_include: ["$129"]</code>.</li>
+</ul>
+<h2>Case 2: return window cut off</h2>
+<ul>
+<li><strong>Question:</strong> "Can I return a lamp after 45 days?"</li>
+<li><strong>Expected:</strong> yes, decor has a 60-day window, from <em>Returns policy, Decor section</em>.</li>
+<li><strong>Retrieved:</strong> the Decor section at rank 7. Ranks 1 to 5 were furniture return chunks with near-identical wording.</li>
+<li><strong>Type:</strong> ranking.</li>
+<li><strong>Fix:</strong> added the product category from the order as a retrieval filter, so a lamp order pulls the Decor section first.</li>
+<li><strong>Eval case added:</strong> <code>return-window-decor-45d</code>.</li>
+</ul>
+<h2>Case 3: blended policy</h2>
+<ul>
+<li><strong>Question:</strong> "Can I get a refund for the damaged chair instead of a replacement?"</li>
+<li><strong>Retrieved:</strong> <em>Damaged items</em> at rank 1 and <em>Refunds</em> at rank 2. Both correct.</li>
+<li><strong>Draft:</strong> "You're eligible for a full refund within 60 days." Damaged items get a refund or replacement within 14 days of delivery; 60 days is the decor return window.</li>
+<li><strong>Type:</strong> reasoning. Right evidence, wrong combination.</li>
+<li><strong>Fix:</strong> instruction to quote the single policy line that applies and to name the policy it comes from; a canonical example of choosing between two policies.</li>
+<li><strong>Eval case added:</strong> <code>damaged-chair-refund</code>, graded by the faithfulness judge.</li>
+</ul>
+<h2>Not a context problem</h2>
+<p>A customer asked about a promise made on a phone call. No source can contain it. Not a coverage gap to fill: the draft should say it can't see phone notes and route to the agent. Added to should-escalate.</p></section></main>
+<footer class="wrap foot"><span>Produced with the <b>context-rag-debug</b> skill. Reply Assist is a fictional example used across all ten skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/context-rag-debug">github.com/fracekadvisory/ai-pm-skills</a></footer>
+</body></html>

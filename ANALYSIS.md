@@ -90,8 +90,10 @@ The blind benchmark found six tasks where the skill-backed answer lost. Each los
 ## v1.4: the last two fixes
 `model-compare` now checks whether a failure comes from the task design before paying for a bigger model. `ai-pm-interview-prep` now gives a reusable framework for each question type and the likely follow-ups. Both lost tasks went to the skill on a blind re-run.
 
+## v1.5: diagnosis first, and visual output
+`ai-cost-reliability` now diagnoses incidents from data before prescribing, adds a degradation plan, and reconciles every figure; the task it had lost went to the skill in 3 of 3 blind re-runs. Every skill now has a "Visual output" section, a shared visual kit (`references/visual-kit.md`) and its worked example rendered as a visual report (`assets/example.html`), with a Markdown fallback.
+
 ## Next steps
 1. **Human grading.** Have experienced AI PMs grade a sample of the confirmation run blind.
-2. **Fix `ai-cost-reliability` for diagnosis-first answers.** The confirmation run's one consistent loss (storm-surge rebooking) favored answers that decompose cost from traces before concluding and lay out a degradation plan.
-3. **Real use.** Apply `eval-suite`, `context-rag-debug` and `ai-cost-reliability` to a live feature and record what the skill missed.
-4. **Trigger tuning.** Run `evals/triggers.json` and adjust descriptions where skills load for the wrong request or fail to load for the right one.
+2. **Real use.** Apply `eval-suite`, `context-rag-debug` and `ai-cost-reliability` to a live feature and record what the skill missed.
+3. **Trigger tuning.** Run `evals/triggers.json` and adjust descriptions where skills load for the wrong request or fail to load for the right one.

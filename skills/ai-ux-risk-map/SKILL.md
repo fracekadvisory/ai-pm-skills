@@ -8,7 +8,7 @@ description: Maps a user's real workflow, scores where an AI mistake would cost 
 Start from the user's workflow, not from the model. The goal is not maximum trust; it is calibrated trust: users rely on the AI where it is reliable and check it where it is not.
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## Inputs to gather
 - Who the user is and the job they are trying to get done
@@ -39,6 +39,9 @@ If the user gives only a feature idea, ask for one real example of the work befo
    - *Make errors cheap*: easy correction, and the correction feeds back into the product.
 7. **Name the trust moments.** The two or three places where the user decides whether to rely on the product. Say what the UX shows there (sources, a preview, a diff, a limit statement).
 8. **Watch for over-reliance.** Pick the signal that would show users rubber-stamping (acceptance rising while edit time falls and downstream errors rise) and how it will be measured.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing the risk map table with cost chips for wrong and missed actions and an autonomy pill per step, then the autonomy ladder, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Mapping the feature instead of the user's workflow, so the risky steps around the AI (lookups, handoffs, sends) are missed

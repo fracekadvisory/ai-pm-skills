@@ -6,7 +6,7 @@ description: Runs AI product management interview practice with realistic questi
 # AI PM interview practice
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## Setup
 Ask for the role, the company, the interview stage, and two or three projects from the candidate's own work to draw on. Use only what they have actually done; never supply experience they did not describe.
@@ -38,6 +38,9 @@ Check whether acceptance rose because reps are rubber-stamping (review time and 
 
 ## Feedback on each answer
 Score 1 to 5 on structure, evidence, trade-offs, measurement, and use of real experience. Give the single most valuable improvement, and a stronger version of one sentence from their answer. Give the candidate a **reusable framework** for this type of question (for example, for autonomy questions: a map of actions by cost of a mistake and reversibility, with an autonomy tier for each), so they can answer the next variation too. Then give a **model answer the candidate can say out loud** (about 2 minutes), not just an outline. Point at every vague part of their answer ("some amount", "look at the data") and show how to make it specific. When the question has numbers, do the sizing math in the model answer; interviewers reward it. End with the two or three follow-ups an interviewer is most likely to ask next, each with a short answer sketch. Keep a running list of patterns across answers and summarize them at the end of the session.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing the five-dimension scorecard as an amber bar list and the before / stronger sentence side by side, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Giving feedback before the candidate finishes, or without a follow-up question

@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: 50 req/s / 4 = 12.5 rebookings/s, peak 133 req/s vs 50, plus 7-call loop and 429s fed back to the model. B: same 12.5/s ceiling and loop growth from 429s re-entering the agent."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: 12 model calls and $0.60 per session hard stop. B: hard cap of 12 model calls plus a per-session token budget."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: 45 req/s shared token bucket with priorities, admission control above 60 s wait, queue position/ETA and notify. B: global limiter, priority lanes, admission control with visible position/wait, async notify level."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: retries on reads only with backoff/jitter/Retry-After capped at 3; idempotency key per booking change, query state before retrying writes. B: Retry-After plus backoff up to 2 with a global retry budget; idempotency key, never blind-retry booking, check status on timeout."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: storm-mode fixed workflow, airline protected option, queue-and-notify, hand-off to agents with summary. B: fixed workflow, async notify, airline rebooking link or callback, hand-off at loop cap, fallback model."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: per-stage p50/p95 including abandoned sessions, error/abandon rate, cost per successful rebooking, cost per session, cache hit, alerts with thresholds. B: alert table covering limiter, 429s, error rate, p95 by path, calls/tokens per session, cost per successful rebooking, spend."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: O&D availability cache, prefetch per cancelled flight, 4 to ~1.3 API calls, fixed workflow for simple cases. B: shared cache plus request coalescing (4 to 1.5 calls), fixed 2-call workflow for common case, proactive precompute."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 7,
+ "preferred": "A",
+ "preference_reason": "Both cover every checklist item and their arithmetic checks out. A goes further on the cost question: it shows the 9x on 20x traffic means cost per started session fell (so failures hid cost), reconciles two hypotheses to the 9x exactly, and warns that fixing throughput would push the storm bill to ~20x without the cost levers. B is cleaner and adds a useful rollout schedule and quality gates, but its cost model is thinner and its storm scenario assumes cost per session rose without testing that against the 9x/20x ratio.",
+ "errors": {
+  "A": "Lever table labels caching as '-63% of model cost ($0.2306 -> $0.0984 per session)'; 63% is the model-cost-only saving ($0.2276 -> $0.0834), the per-session total falls ~57% (A clarifies this in the reconciliation). Otherwise verified: 315,000 call-equivalents for both scenarios, 47,600 unique sessions, $0.2306/session from the call map, 133 req/s peak, 63 s backoff, 133M tokens/min.",
+  "B": "No arithmetic errors found ($0.024/call, $0.168, $0.37 = 2.2x, blended $0.08, 45/1.5 = 30/s all check). Storm example uses 89% success taken from the 11% error rate, ignoring abandonment; its 11-call storm scenario implies cost per session roughly doubled, which is hard to square with a 9x bill on 20x traffic unless the surge was short (B does note this ambiguity in section 2)."
+ }
+}

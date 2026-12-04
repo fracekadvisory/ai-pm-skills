@@ -8,7 +8,7 @@ description: Scopes and builds a small, working AI prototype with coding agents 
 A prototype is for learning. It should answer one question, be real enough for a user to try on their own work, and be easy to inspect when it fails.
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## 1. Scope (one page)
 - One user, one specific problem, one workflow
@@ -41,6 +41,9 @@ Run the prototype on 30 or more realistic inputs and read the traces yourself. N
 
 ## 6. Put it in front of a user
 Watch them use it on their own work. Note where they hesitate, edit, override or stop trusting it. Read the traces from the session afterwards; the failures users do not mention are in there. Add each new failure as an eval case.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing the question and its yes bar, the task board for coding agents, and the pilot result as a stacked bar with KPI tiles, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Building an agent or a multi-step chain before trying one good call

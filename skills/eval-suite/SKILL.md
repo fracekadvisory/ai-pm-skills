@@ -8,7 +8,7 @@ description: Builds evaluations for an AI feature starting from error analysis o
 Evals come from looking at real outputs, not from a list of generic metrics. Spend most of the effort on reading traces and naming failures; the test harness is the easy part.
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## 1. Write the success criteria
 Before any test, write what good means in terms someone could check: specific, measurable, and achievable for current models. "Answers billing questions well" is not a criterion. "Correct refund amount and policy citation on 95% of billing questions; escalates 100% of chargeback disputes" is.
@@ -42,6 +42,9 @@ Agree bars per category before looking at results: for example 95% on common tas
 - **Regression suite**: cases that already pass. Must stay at 100% on must-pass categories. Runs on every prompt, model, retrieval or tool change, ideally in CI.
 - **Capability suite**: hard cases you do not pass yet. Shows progress.
 - **Production**: sample live traces weekly, repeat the error analysis, and add new failure types as cases. Track the user signals the evals are meant to predict (escalations, edits, complaints) to check the evals still match reality.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing failure types as a red bar list, the grader check table (TPR and TNR), and the release gate chart against pass bars, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Writing test cases from imagination before reading real outputs

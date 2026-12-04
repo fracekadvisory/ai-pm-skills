@@ -8,7 +8,7 @@ description: Compares language models on the tasks a product actually needs, run
 Choose models by evidence from your own tasks, not leaderboards. Public benchmarks rarely match a product's inputs, format rules or failure costs.
 
 ## Example and template
-See `references/example.md` for a complete worked example, and use `assets/template.md` for the output.
+See `references/example.md` for a complete worked example (rendered as `assets/example.html`), and use `assets/template.md` for the structure.
 
 ## Inputs
 - 20 to 50 representative prompts from the real product, including hard and edge cases (reuse the `eval-suite` case file if one exists)
@@ -26,6 +26,9 @@ See `references/example.md` for a complete worked example, and use `assets/templ
 8. **Fix the task before buying a bigger model.** When failures cluster on one field or case type, ask whether the task design causes them: an ambiguous field (one "liability cap" for two different caps), a missing definition, no required source quote, no check step. Splitting a field, requiring the model to quote its evidence and verifying the quote against the source, or adding a cheap second check often beats a model upgrade at a fraction of the cost. Re-run the comparison after the fix.
 9. **Look at the failures**, not just the averages. Which model fails on the cases that matter most?
 10. **Recommend** one model, or a routing rule (a small model for classification or extraction, a larger one for hard reasoning or drafting), with the trade-off stated and the eval that will guard it. Say how it rolls out (shadow mode or a small share of traffic first) and whether the volume fits the time window and rate limits.
+
+## Visual output
+When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing quality against cost for each model, the routing split as a stacked bar, and KPIs for runs and sample size, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Choosing from public leaderboards instead of the product's own tasks

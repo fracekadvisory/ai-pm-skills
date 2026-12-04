@@ -1,0 +1,29 @@
+[
+ {
+  "skill": "ai-cost-reliability",
+  "task": "rebooking",
+  "trial": "t1",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both cover every checklist item and their arithmetic checks out. A goes further on the cost question: it shows the 9x on 20x traffic means cost per started session fell (so failures hid cost), reconciles two hypotheses to the 9x exactly, and warns that fixing throughput would push the storm bill to ~20x without the cost levers. B is cleaner and adds a useful rollout schedule and quality gates, but its cost model is thinner and its storm scenario assumes cost per session rose without testing that against the 9x/20x ratio."
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "rebooking",
+  "trial": "t2",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both pass every item and B is tighter and has a clear rollout plan, but A gives the colleague a fuller cost plan: it decomposes the 9x into cost per storm session (0.45x normal), reconciles three hypotheses to it, shows that fixing reliability on today's design would push the storm bill to 20-26x, and carries through per-path, blended and per-partner monthly economics with capacity checks that hold even at zero cache hits. B's cost section is illustrative and its bottom line attributes the 9x partly to loops running long without testing that against 9x < 20x."
+ },
+ {
+  "skill": "ai-cost-reliability",
+  "task": "rebooking",
+  "trial": "t3",
+  "w": 7,
+  "wo": 7,
+  "pref": "with",
+  "reason": "Both pass every item. B gives a more useful cost and reliability analysis: it shows 9x on 20x implies 3.24 calls per session, reconciles three hypotheses (including one where cost per successful rebooking rose 2.3x), works through after-lever costs ($0.035/session, 3.7x storm bill), and says frankly that post-fix capacity has only ~11% headroom. A has a good rollout plan and decision list, but its cost model is formulas with relative estimates and no figures to check against the 9x, so it leaves the cost diagnosis open."
+ }
+]

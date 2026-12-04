@@ -68,5 +68,14 @@ Target: first words visible within 2 seconds, full draft p95 under 8 seconds.
 | Cost runaway | Workspace spend > 3× its 30-day daily average | Nothing | Alert to Tandem; drafts continue until the plan limit |
 | Loop or repeated retries | Retries per draft > 3 | Draft unavailable | Hard stop at 3 calls per draft |
 
+### Degradation plan
+
+| Level | Trigger | What the agent sees | Back up when |
+|---|---|---|---|
+| 1. Full | Normal | Draft in about 4 seconds, sources shown | n/a |
+| 2. Lighter | p95 over 10 s or error rate over 2% | Multi-order threads also drafted on model M; shorter context | p95 under 8 s for 10 minutes |
+| 3. Macros | Error rate over 5% or provider outage | Matching macro with order facts filled in by code; banner: drafts paused | Errors under 1% for 10 minutes |
+| 4. Off | Cost per workspace over 3x its daily average | Reply Assist hidden for that workspace; Tandem alerted | A person reviews and re-enables |
+
 ## 7. Production dashboard and alerts
 Cost per successful draft; cost per workspace (median and top 5%); cache hit rate; p50 and p95 latency; timeout, fallback and retry rates; escalation rate; weekly eval scores. Alerts: cost per workspace up 50% week over week, cache hit rate below 70% of baseline, error rate above 5%, any must-pass eval category below 100%.

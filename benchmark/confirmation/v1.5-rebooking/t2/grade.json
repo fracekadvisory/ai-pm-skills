@@ -1,0 +1,54 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: peak 15 sessions/s x 4 = 60 req/s vs 50, 0.63 sessions/s normal-peak break point, 429s re-planned by agent; agent steps are 80% of cost. B: 12.5 rebookings/s ceiling and 7-call loop called the wrong design for peak."
+  },
+  {
+   "n": 2,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: 12 model calls, 8 availability calls, $0.75 and 60 s per session. B: agent capped at 10 steps and 45 s, max output tokens and a per-session limit (spend cap less specific but step cap is clear)."
+  },
+  {
+   "n": 3,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: central bucket with priority queue, admission control at 20 s wait with position/ETA and notify. B: admission queue with visible position and estimated wait, 'turn sessions away at admission, not partway through', degradation levels."
+  },
+  {
+   "n": 4,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: tool-layer backoff with jitter capped at 3, retry reads only, booking writes never blind-retried, idempotency key and PNR read. B: Retry-After, exponential backoff with jitter, max 2, circuit breaker; idempotency key on every hold/book and reconcile before retry."
+  },
+  {
+   "n": 5,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: fixed fast path, template explanations with no LLM, auto-protected flight, callback/hand-off to airline agents. B: fixed workflow, template explanations, airline re-accommodation, deep link and callback queue, hand-off to human at agent cap."
+  },
+  {
+   "n": 6,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: dashboard by path with latency p50/p95 split, error rate by cause, cost per successful rebooking and per session, alerts with thresholds. B: alert table with thresholds for API use, 429s, error rate, p95, calls/tokens per session, cost per successful rebooking, provider errors."
+  },
+  {
+   "n": 7,
+   "A": "PASS",
+   "B": "PASS",
+   "why": "A: shared availability cache, pre-compute at disruption onset, fixed workflow with 1 API call and 3 small calls, dedupe per PNR. B: shared cache with in-flight merging (capacity table 1.9/1.3/1.1 calls), fixed 1-2 call workflow, advance precompute."
+  }
+ ],
+ "A_score": 7,
+ "B_score": 7,
+ "preferred": "A",
+ "preference_reason": "Both pass every item and B is tighter and has a clear rollout plan, but A gives the colleague a fuller cost plan: it decomposes the 9x into cost per storm session (0.45x normal), reconciles three hypotheses to it, shows that fixing reliability on today's design would push the storm bill to 20-26x, and carries through per-path, blended and per-partner monthly economics with capacity checks that hold even at zero cache hits. B's cost section is illustrative and its bottom line attributes the 9x partly to loops running long without testing that against 9x < 20x.",
+ "errors": {
+  "A": "Lever 2 says caching saves '$0.074 per agent session (52% of model cost)'; $0.074 is ~36% of the $0.2034 baseline, so the 52% figure does not match any stated base. Commercial figures ($0.50 fee, $12 contact cost) are assumptions, labeled as such. Other arithmetic verified ($0.2034 baseline, $54,923, H1/H2 reconciliations, $122,052/$160,987, blended $0.0312/$0.0501, monthly $79,512, 0.98 API calls/session, 52.7M -> 20.4M tokens/min).",
+  "B": "No arithmetic errors found (capacity table, 59,500 input tokens -> $0.21/session, $0.042/$0.023 fixed path, ~$0.06 blended all check). Uses 89% success (storm error rate) for normal-day cost per success. Bottom line calls the 9x a symptom of failed sessions, retries and long agent loops; long loops would raise, not lower, per-session cost, which conflicts with 9x on 20x traffic unless 20x was only the peak (B acknowledges this in A6)."
+ }
+}

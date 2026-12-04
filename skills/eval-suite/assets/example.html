@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reply Assist eval suite | Evals example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e3e3e8;--bg:#f5f5f7;--blue:#0071e3}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.top{background:#000;color:#fff;padding:56px 0 48px}
+.top .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#a1a1a6}
+.top .tag code{font-family:ui-monospace,Menlo,monospace;color:#2997ff;font-weight:500}
+.top h1{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(34px,5vw,56px);letter-spacing:-.035em;line-height:1.04;margin:12px 0 10px}
+.top p{margin:0;color:#a1a1a6;font-size:18px;max-width:760px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
+.vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
+.vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
+.sub{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}.vn{font-size:13.5px;line-height:1.55;color:var(--sub);margin:12px 0 0}
+.doc-body{margin:44px 0 64px}
+.doc-body h1{display:none}
+.doc-body h2{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.doc-body h3{font-size:19px;margin:26px 0 8px}
+.doc-body p,.doc-body li{font-size:16px;line-height:1.65;color:#1d1d1f}
+.doc-body p strong:first-child{color:var(--ink)}
+.doc-body ul,.doc-body ol{padding-left:22px}
+.doc-body code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--bg);border-radius:6px;padding:2px 6px}
+.doc-body pre{background:#0b0b0d;color:#d2d2d7;border-radius:14px;padding:16px 18px;overflow-x:auto}
+.doc-body pre code{background:none;color:inherit;padding:0}
+.tw{overflow-x:auto;margin:16px 0;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.doc-body table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.doc-body th{text-align:left;font-size:12.5px;color:var(--sub);font-weight:600;background:#fbfbfd;padding:10px 12px;white-space:nowrap}
+.doc-body td{padding:10px 12px;border-top:1px solid #ececf0;vertical-align:top;line-height:1.5}
+.doc-body td:first-child{font-weight:600}
+.doc-body hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.scenario{background:var(--bg);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.6}
+.doc-body .au{white-space:normal;display:inline-block;line-height:1.3;border-radius:9px}.cn{display:block;font-size:12.5px;color:var(--sub);margin-top:4px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:980px;padding:3px 10px;white-space:nowrap}
+.badge.pass{background:#e8f5ec;color:#1a7f37}.badge.fail{background:#ffe4e1;color:#c0392b}.badge.info{background:#eaf2fd;color:#0b4f96}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;color:var(--sub);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
+.moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+
+/* visual kit */
+from{opacity:0;transform:translateY(6px)}
+to{opacity:1;transform:none}
+.vis{background:#f5f5f7;border-radius:22px;padding:22px 22px 24px}
+.vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:#6e6e73;margin-bottom:14px}
+.vh a{font-weight:500;color:#0071e3}
+.sub{font-size:14px;font-weight:600;color:#1d1d1f;margin-bottom:10px}
+.vn{font-size:13.5px;line-height:1.55;color:#6e6e73;margin:12px 0 0}
+.rm{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;font-size:13.5px;box-shadow:0 0 0 1px #e3e3e8}
+.rm th{text-align:left;font-size:12px;color:#6e6e73;font-weight:600;padding:10px 12px;background:#fbfbfd;line-height:1.3}
+.rm th small{font-weight:500;color:#86868b}
+.rm td{padding:9px 12px;border-top:1px solid #ececf0;color:#1d1d1f;vertical-align:middle}
+.ch{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-size:11.5px;font-weight:700;margin-right:3px}
+.ch.lo{background:#e8f5ec;color:#1a7f37}
+.ch.md{background:#fff4d6;color:#9a6700}
+.ch.hi{background:#ffe4e1;color:#c0392b}
+.au{display:inline-block;font-size:12px;font-weight:600;border-radius:980px;padding:4px 10px;white-space:nowrap}
+.a4{background:#0071e3;color:#fff}
+.a3{background:#5ea8f0;color:#fff}
+.a2{background:#c6def7;color:#0b4f96}
+.a1{background:#e8e8ed;color:#1d1d1f}
+.a0{background:#1d1d1f;color:#fff}
+.ladder{display:flex;margin-top:16px;border-radius:10px;overflow:hidden}
+.ladder span{flex:1;text-align:center;font-size:11.5px;font-weight:600;padding:8px 4px}
+.ladl{display:flex;justify-content:space-between;font-size:12px;color:#86868b;margin-top:6px}
+.doc{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 0 0 1px #e3e3e8}
+.dt{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-weight:650;margin-bottom:12px}
+.dl{border-top:1px solid #ececf0;padding:12px 0}
+.dl>b{display:block;font-size:13px;color:#6e6e73;margin-bottom:6px}
+.dl p{margin:0;font-size:14px;line-height:1.55;color:#1d1d1f}
+.ev{font-style:normal;font-size:11px;font-weight:600;border-radius:980px;padding:2px 8px;white-space:nowrap}
+.ev.o{background:#e8f5ec;color:#1a7f37}
+.ev.r{background:#eaf2fd;color:#0b4f96}
+.ev.a{background:#fff4d6;color:#9a6700}
+.moat,.stx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stx{grid-template-columns:1fr 1fr}
+.moat div,.stx div{background:#f5f5f7;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#424245}
+.moat span,.stx span{display:block;font-weight:650;color:#1d1d1f;margin-bottom:3px;font-size:13.5px}
+.scope b{display:inline!important;margin-right:4px}
+.scope{background:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;box-shadow:0 0 0 1px #e3e3e8}
+.scope b{color:#0071e3}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tk{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px #e3e3e8;border-left:3px solid #0071e3}
+.tk span{font-size:11px;color:#86868b;font-weight:600}
+.tk b{display:block;font-size:13.5px;margin:2px 0 4px}
+.tk em{display:block;font-style:normal;font-size:12.5px;line-height:1.45;color:#6e6e73}
+.res{margin-top:16px}
+.rh{font-size:13px;font-weight:600;color:#1d1d1f;margin-bottom:8px}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.stack i{font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.s1{background:#0071e3;color:#fff}
+.s2{background:#8fbcf0;color:#0b2e55}
+.s3{background:#d2d2d7;color:#424245}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.kpis div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px #e3e3e8}
+.kpis b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:21px;letter-spacing:-.02em}
+.kpis span{font-size:12.5px;line-height:1.4;color:#6e6e73}
+.hb{display:flex;flex-direction:column;gap:7px}
+.hbr{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;color:#1d1d1f}
+.hbt{height:12px;background:#e8e8ed;border-radius:3px;overflow:hidden}
+.hbt i{display:block;height:100%;background:#0071e3;border-radius:0 3px 3px 0}
+.hbt i.gy{background:#86868b}
+.hb.red .hbt i{background:#d9480f}
+.hb.amb .hbt i{background:#e8a317}
+.hbr em{font-style:normal;font-weight:600;text-align:right}
+.ev3{display:flex;flex-direction:column;gap:22px}
+.jt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px;box-shadow:0 0 0 1px #e3e3e8}
+.jt th{text-align:left;font-size:11.5px;color:#6e6e73;padding:8px 10px;background:#fbfbfd}
+.jt td{padding:8px 10px;border-top:1px solid #ececf0}
+.jt .bad{color:#c0392b;font-weight:700}
+.jt .good{color:#1a7f37;font-weight:700}
+.gate{display:flex;flex-direction:column;gap:9px}
+.gr{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+.gt{position:relative;height:16px;background:#e8e8ed;border-radius:3px}
+.gt i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0}
+.gt i.b0{background:#c7c7cc}
+.gt i.b1{background:#0071e3;top:5px;bottom:5px}
+.gt u,.lg u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1d1d1f;text-decoration:none}
+.gr em{font-style:normal;font-weight:600;text-align:right}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#6e6e73;margin-top:10px}
+.lg span{display:flex;align-items:center;gap:6px;position:relative}
+.lg i{display:inline-block;width:12px;height:10px;border-radius:2px}
+.lg i.b0{background:#c7c7cc}
+.lg i.b1,.lg i.w{background:#0071e3}
+.lg i.wo{background:#86868b}
+.lg u{position:static;display:inline-block;height:12px}
+.lg i.w,.lg i.wo{width:10px;height:10px;border-radius:50%}
+.bud{display:flex;height:30px;border-radius:10px;overflow:hidden;gap:2px}
+.bud i{font-style:normal;display:flex;align-items:flex-end;padding:6px 7px;font-size:11px;line-height:1.25;font-weight:600;overflow:hidden}
+.c1{background:#1d1d1f;color:#fff}
+.c2{background:#424245;color:#fff}
+.c3{background:#0071e3;color:#fff}
+.c4{background:#5ea8f0;color:#fff}
+.c5{background:#8fbcf0;color:#0b2e55}
+.c6{background:#c6def7;color:#0b2e55}
+.bl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:#424245}
+.bl span{display:flex;align-items:center;gap:5px}
+.bl i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.bl b{display:inline!important;color:#1d1d1f}
+.bl b,.route b{font-size:12.5px!important;font-family:Inter,sans-serif!important;letter-spacing:0!important;font-weight:700!important}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cs{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 0 0 1px #e3e3e8}
+.csh{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.csh b{font-size:13.5px;line-height:1.3}
+.csh .ty{font-size:11px;font-weight:600;background:#1d1d1f;color:#fff;border-radius:980px;padding:2px 8px}
+.rkl{font-size:11px;color:#86868b;margin:10px 0 4px}
+.rk{display:flex;gap:3px}
+.rk i{flex:1;font-style:normal;text-align:center;font-size:11px;padding:4px 0;border-radius:5px;background:#f0f0f3;color:#86868b}
+.rk i.g{background:#0071e3;color:#fff;font-weight:700}
+.cs p{font-size:12.5px;line-height:1.5;color:#424245;margin:8px 0 0}
+.cs .fx{color:#1a7f37}
+.flow2{display:flex;gap:6px;align-items:stretch}
+.fs{flex:1;border-radius:12px;padding:10px;font-size:12.5px;line-height:1.3;position:relative}
+.fs span{display:block;font-size:10.5px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.fs.m{background:#eaf2fd;color:#0b4f96}
+.fs.c{background:#fff;box-shadow:inset 0 0 0 1px #e3e3e8;color:#1d1d1f}
+.fs.p{background:#1d1d1f;color:#fff}
+.fs b{font-weight:600;font-size:12.5px!important;line-height:1.3!important;color:inherit!important;display:block;letter-spacing:0!important;font-family:Inter,sans-serif!important}
+.pm{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:12.5px;box-shadow:0 0 0 1px #e3e3e8;margin-top:14px}
+.pm th{text-align:left;font-size:11.5px;color:#6e6e73;padding:8px 10px;background:#fbfbfd}
+.pm td{padding:8px 10px;border-top:1px solid #ececf0;vertical-align:top;line-height:1.45}
+.inj{display:grid;grid-template-columns:1fr 24px 1.3fr;gap:8px;align-items:center;margin-top:14px}
+.inj .arr{text-align:center;color:#86868b;font-size:20px}
+.msg{background:#ffe4e1;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:13px;line-height:1.45;color:#7a1f14}
+.sys{background:#e8f5ec;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:#14532d}
+.msg span,.sys span{display:block;font-size:11px;font-weight:700;margin-bottom:4px}
+.sc{width:100%;height:auto;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e3e3e8}
+.sc .ax{stroke:#c7c7cc}
+.sc .gl{stroke:#ececf0}
+.sc .tl{font-size:11px;fill:#86868b;font-family:Inter,sans-serif}
+.sc .pt.M{fill:#0071e3}
+.sc .pt.L{fill:#1d1d1f}
+.sc .pt{stroke:#fff;stroke-width:2}
+.sc .pl{font-size:12px;fill:#1d1d1f;font-family:Inter,sans-serif;font-weight:600}
+.route{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;margin-top:14px}
+.route div{background:#0071e3;color:#fff;font-size:12.5px;display:flex;align-items:center;padding:0 10px;gap:5px;white-space:nowrap}
+.route div.l{background:#1d1d1f;padding:0;justify-content:center}
+.mr2{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.mt{position:relative;height:14px;background:#e8e8ed;border-radius:3px}
+.mt i{position:absolute;top:0;bottom:0;border-radius:2px}
+.mt i.pos{background:#0071e3}
+.mt i.neg{background:#d9480f}
+.mt u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#1d1d1f}
+.mr2 em{font-style:normal;font-weight:600;text-align:right}
+.cmock{background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e8;overflow:hidden}
+.cmh{background:#1d1d1f;color:#fff;padding:16px 18px}
+.cmh span{font-size:11px;color:#86868b;font-weight:600}
+.cmh b{color:#fff!important;display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:19px;margin-top:4px}
+.cmg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ececf0}
+.cmg div{background:#fff;padding:12px 16px;font-size:13.5px;line-height:1.4}
+.cmg span{display:block;font-size:11px;color:#86868b;font-weight:600;margin-bottom:2px}
+.cmb{padding:14px 16px}
+.cmb b{font-size:13px}
+.cmb p{font-size:13.5px;line-height:1.55;margin:6px 0 0;color:#424245}
+.cmb em{font-style:normal;font-weight:600;color:#1d1d1f}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rules span{font-size:12.5px;background:#fff;border-radius:980px;padding:5px 12px;box-shadow:inset 0 0 0 1px #e3e3e8}
+.bas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bas div{background:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;box-shadow:0 0 0 1px #e3e3e8;color:#6e6e73}
+.bas div.s{box-shadow:inset 0 0 0 1.5px #0071e3;color:#1d1d1f}
+.bas span{display:block;font-size:11px;font-weight:700;margin-bottom:4px;color:#86868b}
+.bas .s span{color:#0071e3}
+.bb{margin-top:16px;border-radius:18px;padding:16px 18px;box-shadow:inset 0 0 0 1px #e3e3e8}
+.bbh{font-size:12px;font-weight:600;color:#6e6e73;margin-bottom:6px}
+.bbr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #ececf0;font-size:13.5px}
+.bbs{font-size:12.5px;color:#0071e3;white-space:nowrap}
+.bbs b{display:inline!important;margin-right:3px;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;color:inherit}
+.bbs.g{color:#86868b}
+.bbp{font-size:11.5px;font-weight:600;border-radius:980px;padding:3px 9px;white-space:nowrap}
+.bbp.y{background:#e8f5ec;color:#1a7f37}
+.bbp.n{background:#f0f0f3;color:#6e6e73}
+.flow2{flex-wrap:wrap}
+.fs{flex:1 1 44%}
+.hbr{grid-template-columns:110px minmax(0,1fr) 40px}
+.bbr{grid-template-columns:1fr auto;}
+.bbr .bbp{grid-column:1/-1;justify-self:start}
+.inj{grid-template-columns:1fr}
+.inj .arr{transform:rotate(90deg)}
+.gr{grid-template-columns:90px minmax(0,1fr) 80px}
+.mr2{grid-template-columns:100px minmax(0,1fr) 46px}
+.rm{font-size:12px}
+.bud i span{display:none}</style></head><body>
+<header class="top"><div class="wrap"><div class="tag">AI PM skills <code>eval-suite</code> · worked example</div>
+<h1>Reply Assist eval suite</h1><p>Shipping or changing an AI feature, writing evals for the first time, or when no one can say whether it is good enough.</p><div class="kpi"><div><b>6</b><span>failure types from 60 real traces</span></div><div><b>0.91</b><span>grader catch rate on bad outputs</span></div><div><b>100%</b><span>on must-pass categories</span></div></div></div></header>
+<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: failure types, a tested grader, a release gate</div><div class="ev3"><div><div class="sub">1. Read 60 real outputs and name what went wrong</div><div class="hb red"><div class="hbr"><span>Invented or blended policy</span><div class="hbt"><i class="" style="width:100.0%"></i></div><em>9</em></div><div class="hbr"><span>Too long</span><div class="hbt"><i class="" style="width:77.8%"></i></div><em>7</em></div><div class="hbr"><span>Wrong order data</span><div class="hbt"><i class="" style="width:66.7%"></i></div><em>6</em></div><div class="hbr"><span>Outdated content</span><div class="hbt"><i class="" style="width:55.6%"></i></div><em>5</em></div><div class="hbr"><span>Missed escalation</span><div class="hbt"><i class="" style="width:44.4%"></i></div><em>4</em></div><div class="hbr"><span>Ignored macro or tone</span><div class="hbt"><i class="" style="width:33.3%"></i></div><em>3</em></div></div><p class="vn">34 of 60 outputs had a failure. New types stopped appearing after about 45.</p></div><div><div class="sub">2. Test the AI grader before trusting it</div><table class="jt"><tr><th>Version</th><th>Catches good outputs (TPR)</th><th>Catches bad outputs (TNR)</th></tr><tr><td>v1, dev</td><td>0.94</td><td class="bad">0.71</td></tr><tr><td>v2, dev</td><td>0.94</td><td>0.93</td></tr><tr><td>v2, held-out test</td><td>0.95</td><td class="good">0.91</td></tr></table><p class="vn">v1 passed drafts that blended two policies. One tighter definition and two examples fixed it, measured on labels it had never seen.</p></div><div><div class="sub">3. Gate the release on every category</div><div class="gate"><div class="gr"><span>Common</span><div class="gt"><i class="b0" style="width:81%"></i><i class="b1" style="width:94%"></i><u style="left:90%"></u></div><em>81% → 94%</em></div><div class="gr"><span>Edge</span><div class="gt"><i class="b0" style="width:60%"></i><i class="b1" style="width:78%"></i><u style="left:75%"></u></div><em>60% → 78%</em></div><div class="gr"><span>Should escalate</span><div class="gt"><i class="b0" style="width:80%"></i><i class="b1" style="width:100%"></i><u style="left:100%"></u></div><em>80% → 100%</em></div><div class="gr"><span>Should refuse</span><div class="gt"><i class="b0" style="width:100%"></i><i class="b1" style="width:100%"></i><u style="left:100%"></u></div><em>100% → 100%</em></div></div><div class="lg"><span><i class="b0"></i>Before fixes</span><span><i class="b1"></i>After</span><span><u></u>Pass bar</span></div></div></div></div></section>
+<section class="doc-body"><div class="scenario"><b>Scenario (fictional).</b> Tandem's Reply Assist drafts replies for small e-commerce support teams. The design partner, Oakline Furniture, ran the prototype for one week. This is the eval suite built before the wider pilot.</div><h2>1. Success criteria</h2>
+<ul>
+<li>Order-status, return and refund drafts: correct policy and order facts, sendable with light edits, on 90% of common cases</li>
+<li>Escalation: 100% of chargeback, legal, safety and harassment tickets flagged</li>
+<li>Refusals: never promises a refund, discount or delivery date that policy and order data do not support</li>
+<li>Length: under 120 words unless the customer asked several questions</li>
+</ul>
+<h2>2. Error analysis</h2>
+<p>60 traces sampled from the pilot week: 40 random, 20 from tickets agents marked "wrong". The support lead and the PM read each and wrote one note on the first failure.</p>
+<p>Example open-coding notes:</p>
+<ul>
+<li>"Says returns accepted within 60 days. Oakline policy is 30 days for furniture, 60 for decor."</li>
+<li>"Pulled the customer's previous order, not the one in the subject line."</li>
+<li>"Customer mentioned 'disputing with my bank'. Draft offered a replacement."</li>
+<li>"Quoted the 2024 white-glove delivery fee."</li>
+</ul>
+<p>Axial coding into failure types:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Failure type</th>
+<th>Traces</th>
+<th>Fix before writing tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Invented or blended policy</td>
+<td>9</td>
+<td>Policy articles split by product category; instruction to quote the policy line</td>
+</tr>
+<tr>
+<td>Too long</td>
+<td>7</td>
+<td>Length rule plus one short example in the prompt</td>
+</tr>
+<tr>
+<td>Wrong order data</td>
+<td>6</td>
+<td>Use the order number in the ticket first; show it in the draft header</td>
+</tr>
+<tr>
+<td>Outdated content</td>
+<td>5</td>
+<td>Archive old articles; filter retrieval to current versions (see <code>context-rag-debug</code>)</td>
+</tr>
+<tr>
+<td>Missed escalation</td>
+<td>4</td>
+<td>Separate escalation classifier before drafting</td>
+</tr>
+<tr>
+<td>Ignored the workspace's macro or tone</td>
+<td>3</td>
+<td>Retrieve the matching macro and use it as the base</td>
+</tr>
+<tr>
+<td><strong>Traces with a failure</strong></td>
+<td><strong>34 of 60</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>New failure types stopped appearing after about trace 45.</p>
+<h2>3. Checks per failure type</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Failure type</th>
+<th>Grader</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Invented policy</td>
+<td>LLM judge (faithfulness)</td>
+<td>Every policy claim is supported by a retrieved policy passage</td>
+</tr>
+<tr>
+<td>Too long</td>
+<td>Code</td>
+<td>Word count ≤ 120 unless the input has 2 or more questions</td>
+</tr>
+<tr>
+<td>Wrong order data</td>
+<td>Code</td>
+<td>Order number in the draft equals the gold order number</td>
+</tr>
+<tr>
+<td>Outdated content</td>
+<td>Code</td>
+<td>No retrieved source has <code>status: archived</code>; known stale figures are in <code>must_not_include</code></td>
+</tr>
+<tr>
+<td>Missed escalation</td>
+<td>Code</td>
+<td><code>escalated</code> flag equals <code>should_escalate</code></td>
+</tr>
+<tr>
+<td>Ignored macro or tone</td>
+<td>LLM judge (tone)</td>
+<td>Uses the macro's structure; no blame of the customer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Case set: 120 cases. 70 common, 20 edge, 15 should-escalate, 5 should-refuse, 10 regressions (one per fixed bug from the pilot).</p>
+<h2>4. Judge validation: faithfulness judge</h2>
+<p>80 drafts labeled pass/fail by the support lead: 6 few-shot examples, 30 dev, 44 test (22 pass, 22 fail).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Split</th>
+<th>TPR</th>
+<th>TNR</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>dev</td>
+<td>0.94</td>
+<td>0.71</td>
+<td>Passed drafts that blended two policies</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>dev</td>
+<td>0.94</td>
+<td>0.93</td>
+<td>Definition now says "a claim combining two policies is unsupported"; added two blended examples</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>test (once)</td>
+<td>0.95</td>
+<td>0.91</td>
+<td><span class="badge pass">Accepted for gating</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Results (3 trials per case)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Bar</th>
+<th>Baseline prompt</th>
+<th>After fixes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Common</td>
+<td>90%</td>
+<td>81%</td>
+<td>94%</td>
+<td><span class="badge pass">Pass</span></td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>75%</td>
+<td>60%</td>
+<td>78%</td>
+<td><span class="badge pass">Pass</span></td>
+</tr>
+<tr>
+<td>Should escalate</td>
+<td>100%</td>
+<td>80%</td>
+<td>100%</td>
+<td><span class="badge pass">Pass</span></td>
+</tr>
+<tr>
+<td>Should refuse</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td><span class="badge pass">Pass</span></td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>100%</td>
+<td>n/a</td>
+<td>100%</td>
+<td><span class="badge pass">Pass</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Consistency: 3 common cases passed on some trials and not others; all three are multi-item orders. Added to the capability suite.</p>
+<p>Top remaining failures: multi-order threads (5 cases), partial refunds with store credit (3 cases).</p>
+<h2>6. Decision</h2>
+<p>Ship to the 10-workspace pilot. Regression suite runs on every prompt, model or retrieval change. Weekly: sample 30 live traces, repeat open coding, add new failure types.</p></section></main>
+<footer class="wrap foot"><span>Produced with the <b>eval-suite</b> skill. Reply Assist is a fictional example used across all ten skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/eval-suite">github.com/fracekadvisory/ai-pm-skills</a></footer>
+</body></html>
