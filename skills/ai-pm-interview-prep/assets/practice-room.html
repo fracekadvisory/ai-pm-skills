@@ -1,96 +1,200 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Live build practice room</title>
-<meta name="claude:search" content="A timed practice room for product interviews that pair a 30-minute product case with building a prototype using AI. It has a phase timer, a notes pad with the six note headings, an automatic minute-30 checklist, a five-part build prompt assembler with a copy button, a four-beat demo guide and a self-scoring card. Clean light interface in the style of a productivity app.">
+<meta name="claude:search" content="A timed practice room for product interviews that pair a 30-minute product case with building a prototype using AI. A large studio clock with a five-phase track runs the round, beside a notes pad, an automatic minute-30 checklist, a five-part build prompt assembler, fix prompts, a four-beat demo guide, a scorecard and a round summary to copy. Swiss timetable look: white or black ground, heavy numerals, signal red.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.top{position:sticky;top:0;z-index:5;background:rgba(251,251,253,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-.ti{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.ti h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em;margin-right:auto}
-.clock{font-variant-numeric:tabular-nums;font-size:28px;font-weight:700;letter-spacing:-.02em}
-.phase{font-size:13px;font-weight:600;padding:5px 12px;border-radius:980px;background:#e8e8ed}
-.phase.warn{background:#fff4d6;color:#9a6700}.phase.over{background:#ffe4e1;color:#c0392b}
-.bar{height:4px;background:#e8e8ed;position:relative}.bar i{position:absolute;left:0;top:0;bottom:0;background:#0071e3;transition:width .5s linear}
-.bar b{position:absolute;top:-3px;width:2px;height:10px;background:#86868b}
-button{font:inherit;font-size:14px;border:0;border-radius:980px;padding:8px 16px;cursor:pointer;background:#e8e8ed;color:#1d1d1f}
-button.p{background:#0071e3;color:#fff}button:hover{filter:brightness(.96)}
-.seg{display:inline-flex;background:#e8e8ed;border-radius:980px;padding:2px}.seg button{background:transparent;padding:6px 12px}.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-main{max-width:1120px;margin:0 auto;padding:28px 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.card{background:#fff;border-radius:18px;padding:22px 24px}
-.card h2{font-size:21px;letter-spacing:-.015em;margin:0 0 4px}.card .s{font-size:14px;color:#6e6e73;margin:0 0 14px}
-.case{grid-column:1/-1;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.case .q{font-size:24px;font-weight:700;letter-spacing:-.02em;flex:1;min-width:260px}.case .m{display:block;font-size:15px;font-weight:400;color:#6e6e73;margin-top:4px}
-textarea,input{width:100%;font:15px/1.5 ui-monospace,"SF Mono",Menlo,monospace;border:1px solid #d2d2d7;border-radius:12px;padding:12px 14px;background:#fbfbfd;color:#1d1d1f;resize:vertical}
-textarea:focus,input:focus{outline:2px solid #0071e3;border-color:transparent}
-label{display:block;font-size:12px;font-weight:600;color:#6e6e73;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
-.chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:10px;align-items:center;font-size:15px;padding:8px 0;border-bottom:1px solid #f0f0f2}
-.chk li i{width:20px;height:20px;border-radius:50%;background:#e8e8ed;flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
-.chk li.ok i{background:#248a3d}.chk li.ok i::after{content:"✓"}
-pre{white-space:pre-wrap;font:13.5px/1.55 ui-monospace,Menlo,monospace;background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px;max-height:360px;overflow:auto;margin:12px 0 0}
-.sc{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;font-size:15px}
-.dots{display:flex;gap:6px}.dots button{width:34px;height:34px;padding:0;border-radius:50%}.dots button.on{background:#1d1d1f;color:#fff}
-.tot{font-size:40px;font-weight:700;letter-spacing:-.03em;margin-top:10px}.tot span{font-size:15px;color:#6e6e73;font-weight:500}
-.full{grid-column:1/-1}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.demo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.demo div{background:#f5f5f7;border-radius:12px;padding:12px}.demo b{display:block;font-size:14px}.demo span{font-size:13px;color:#6e6e73}
-.hide{display:none}
-@media(max-width:820px){main{grid-template-columns:1fr}.demo{grid-template-columns:1fr 1fr}.ti{gap:10px}.clock{font-size:22px}}
+/* VOICE: a stopwatch on a studio wall: calm, exact, nothing decorative
+   IDEA: a Swiss station clock and timetable for one 60-minute round
+   PICTURE: huge hanging numerals and a proportional five-phase track with a red fill
+   COLOUR and TYPE: white, black, signal red, one grey; Archivo wide 800 for figures, Archivo for text
+   LAYOUT: clock band first, then the work in the order you use it, ending in the round summary */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:light-dark(#e4002b,#ff2d4b);--ok:light-dark(#1d7a3a,#4cc777)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.6vw,52px) max(5vw,16px);border-top:3px solid var(--ink)}.w{max-width:1240px;margin:0 auto}
+h2{font:800 clamp(26px,3vw,34px)/1.05 Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}.lede{color:var(--mut);margin:0 0 20px;max-width:64ch}
+button{font:600 15px Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;padding:10px 18px;min-height:44px;cursor:pointer}
+button.k{background:var(--ink);color:var(--bg)}button.r{background:var(--red);border-color:var(--red);color:#fff}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+textarea,input{width:100%;font:16px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);background:var(--soft);border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:12px 14px;resize:vertical}
+.lab{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:18px 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="top"><div class="ti"><h1>Live build practice</h1>
-<div class="seg" id="mode"><button data-m="practice" class="on">Practice</button><button data-m="exam">Exam</button></div>
-<span class="phase" id="phase">Ready</span><span class="clock" id="clock">60:00</span>
-<button class="p" id="go">Start</button><button id="reset">Reset</button></div>
-<div class="bar"><i id="fill"></i><b style="left:3.33%"></b><b style="left:50%"></b><b style="left:55%"></b><b style="left:91.67%"></b></div></div>
-<main>
-<section class="card case"><div class="q" id="caseq">Pick a case to start<span class="m" id="casem">Ten cases, consumer and B2B. Or type your own below.</span></div><button id="pick">New case</button></section>
 
-<section class="card"><h2>Notes</h2><p class="s">Fill each line as decisions are made. This is your context.</p>
-<textarea id="notes" rows="13" spellcheck="false"></textarea></section>
+<style>
+.hdo{padding:0 max(5vw,16px)}.hd{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap;padding:18px 0 22px}
+.hd .t{margin-right:auto;flex:1 1 420px}.hd .t small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.case{font:800 clamp(24px,3.4vw,40px)/1.05 Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-stretch:108%;letter-spacing:-.01em;margin:4px 0 6px;outline:none;text-wrap:balance}
+.case:focus{box-shadow:0 2px 0 var(--red)}.mis{color:var(--mut);margin:0;outline:none}
+.seg{display:inline-flex;border:2px solid var(--ink)}.seg button{border:0;min-height:40px;padding:8px 14px}.seg button.on{background:var(--ink);color:var(--bg)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.last{margin:10px 0 0;font-size:14px;color:var(--red);font-weight:600}
+</style>
+<header class="hdo"><div class="w hd"><div class="t"><small>Live build round · case, then prototype with AI · click the case to type your own</small>
+<div class="case" id="case" contenteditable="true" spellcheck="false">Help field service business owners get paid faster</div>
+<p class="mis" id="mis" contenteditable="true" spellcheck="false">Mission: small operators should not wait weeks for their money</p>
+<p class="last" id="last" hidden></p></div>
+<div class="ctl"><div class="seg" id="mode" role="group" aria-label="Mode"><button data-m="practice" class="on">Practice</button><button data-m="exam">Exam</button></div><button id="pick">New case</button></div></div></header>
 
-<section class="card"><h2>At minute 30</h2><p class="s">Checked automatically from your notes.</p>
-<ul class="chk" id="chk"></ul>
-<label for="journey">Journey</label><textarea id="journey" rows="3" spellcheck="false" placeholder="1. ... 2. ... 3. ... 4. ..."></textarea>
-<label for="edge">Edge cases</label><textarea id="edge" rows="2" spellcheck="false" placeholder="1) ... 2) ..."></textarea></section>
+<style>
+.clock{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end}
+.num{font:800 clamp(88px,15vw,200px)/.82 Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.warn{color:var(--red)}.sub{font-size:14px;color:var(--mut);margin-top:12px}
+.now b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-stretch:112%}.now .pt{font:700 20px Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--red);margin:6px 0 10px}
+.now p{margin:0 0 16px;max-width:46ch}
+.track{display:grid;grid-template-columns:2fr 28fr 3fr 22fr 5fr;gap:4px;margin-top:clamp(22px,3vw,36px)}
+.ph{position:relative;height:30px;background:var(--soft);overflow:hidden}.ph i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);transition:width .9s linear}
+.ph.done i{width:100%;background:var(--ink)}
+.tl{display:grid;grid-template-columns:2fr 28fr 3fr 22fr 5fr;gap:4px;margin-top:8px;font-size:13px;color:var(--mut)}
+.tl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl span.on{color:var(--ink);font-weight:700}
+@media(max-width:760px){.clock{grid-template-columns:1fr}.tl span:nth-child(1),.tl span:nth-child(3){visibility:hidden}}
+</style>
+<section class="band"><div class="w">
+<div class="clock"><div><div class="num" id="num">60:00</div><div class="sub" id="sub">Press Start, or the space bar. The round runs 60 minutes in five phases.</div></div>
+<div class="now"><b id="pn">Ready</b><div class="pt" id="pt">&nbsp;</div><p id="pd">Read the case out loud, then type the six headings as you clarify the question.</p>
+<div class="ctl"><button class="k" id="go">Start</button><button id="reset">Reset</button><button class="r" id="end">End round</button></div></div></div>
+<div class="track" id="track"><div class="ph"><i></i></div><div class="ph"><i></i></div><div class="ph"><i></i></div><div class="ph"><i></i></div><div class="ph"><i></i></div></div>
+<div class="tl" id="tl"><span>Headings</span><span>The case</span><span>Journey</span><span>Build</span><span>Demo</span></div>
+</div></section>
 
-<section class="card full"><h2>The build prompt</h2><p class="s">Type the role and task from memory. In practice mode the lines appear as hints.</p>
-<label for="role">Role</label><input id="role" spellcheck="false">
-<label for="task">Task</label><textarea id="task" rows="3" spellcheck="false"></textarea>
-<div class="row"><button class="p" id="asm">Assemble prompt</button><button id="copy" class="hide">Copy</button></div><pre id="out" class="hide"></pre></section>
+<style>
+.ws{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px)}
+#notes{min-height:380px}
+.chk{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.chk li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk li i{flex:none;width:20px;height:20px;border:2px solid var(--line)}.chk li.ok i{background:var(--ok);border-color:var(--ok)}
+.chk li.miss{color:var(--red);font-weight:600}.chk li.miss i{border-color:var(--red)}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+@media(max-width:860px){.ws{grid-template-columns:1fr}#notes{min-height:280px}}
+</style>
+<section class="band"><div class="w ws">
+<div><h2>Notes</h2><p class="lede">Fill each line as decisions are made. At minute 30 this becomes the context.</p>
+<textarea id="notes" spellcheck="false" aria-label="Notes"></textarea>
+<p class="hint" id="nh"></p></div>
+<div><h2>At minute 30</h2><p class="lede">Ticks itself from what is on screen.</p><ul class="chk" id="chk"></ul>
+<label class="lab" for="journey">User journey, written at minute 30</label><textarea id="journey" rows="3" spellcheck="false" placeholder="1. … 2. … 3. … 4. …"></textarea>
+<label class="lab" for="edge">Two edge cases</label><textarea id="edge" rows="2" spellcheck="false" placeholder="1) … 2) …"></textarea></div>
+</div></section>
 
-<section class="card full"><h2>The demo</h2><p class="s">Five minutes, problem first.</p>
-<div class="demo"><div><b>1. The problem</b><span>Who, when, what it costs. 30 seconds.</span></div><div><b>2. Who it's for</b><span>The audience picked, and the one turned down.</span></div><div><b>3. The journey</b><span>Click through as that user, one edge case included.</span></div><div><b>4. What I cut</b><span>Rejected options, and the first test.</span></div></div></section>
+<style>
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+pre{white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--ink);color:var(--bg);padding:20px;margin:0;min-height:300px;max-height:460px;overflow:auto}
+.pre-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--mut)}
+@media(max-width:860px){.pr{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="w"><h2>The build prompt</h2><p class="lede">Role and task are typed from memory. Context, journey and edge cases come from above.</p>
+<div class="pr"><div><label class="lab" for="role">Role</label><textarea id="role" rows="2" spellcheck="false"></textarea>
+<label class="lab" for="task">Task</label><textarea id="task" rows="5" spellcheck="false"></textarea></div>
+<div><div class="pre-h"><span>Assembled, ready to paste into Claude</span><button id="copyp">Copy prompt</button></div><pre id="out"></pre></div></div></div></section>
 
-<section class="card full"><h2>Scorecard</h2><p class="s">Score yourself, or paste the round into Claude with the skill for a scored review.</p>
-<div class="sc" id="sc"></div><div class="tot" id="tot">0 <span>of 25</span></div>
-<label for="fix">The one fix for next round</label><input id="fix" spellcheck="false"></section>
-</main>
-<script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.fx{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.fx li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font:15px/1.4 ui-monospace,Menlo,monospace}
+.fx button{min-height:36px;padding:6px 12px;font-size:13px;flex:none}
+.beats{counter-reset:b;list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.beats li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.beats li::before{counter-increment:b;content:counter(b);font:800 34px/1 Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-stretch:125%}
+.beats b{display:block}.beats span{color:var(--mut);font-size:14px}.beats em{font-style:normal;font-variant-numeric:tabular-nums;font-size:14px;font-weight:700;white-space:nowrap}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="w two">
+<div><h2>Fix prompts</h2><p class="lede">One line each. Never ask it to "make it better".</p><ul class="fx" id="fx"></ul></div>
+<div><h2>The demo</h2><p class="lede">Five minutes, problem first.</p><ol class="beats">
+<li><div><b>The problem</b><span>Who has it, when, what it costs them.</span></div><em>0:30</em></li>
+<li><div><b>Who it's for</b><span>The audience picked, and the one turned down.</span></div><em>0:15</em></li>
+<li><div><b>The journey</b><span>Click through as that user, one edge case included.</span></div><em>3:00</em></li>
+<li><div><b>What I cut</b><span>The rejected options, and the first thing to test.</span></div><em>0:30</em></li></ol></div>
+</div></section>
+
+<style>
+.sc{border-top:2px solid var(--ink)}.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots button{width:44px;padding:0;font-variant-numeric:tabular-nums}.dots button.on{background:var(--ink);color:var(--bg)}
+.tot{display:flex;align-items:baseline;gap:10px;margin:22px 0 0}.tot b{font:800 clamp(64px,9vw,112px)/.85 Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-stretch:125%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tot span{color:var(--mut)}
+.hist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.hist li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hist time{color:var(--mut);white-space:nowrap}.hist b{font-variant-numeric:tabular-nums;white-space:nowrap}.hist li.empty{display:block;color:var(--mut)}
+@media(max-width:600px){.sr{grid-template-columns:1fr}.dots button{width:40px}}
+</style>
+<section class="band"><div class="w two">
+<div><h2>Scorecard</h2><p class="lede">One to five on each. Then the single fix for next round.</p><div class="sc" id="sc"></div>
+<div class="tot"><b id="tot">0</b><span>of 25</span></div>
+<label class="lab" for="fix">The one fix for next round</label><input id="fix" spellcheck="false" placeholder="Open the demo with the problem in one sentence"></div>
+<div><h2>Past rounds</h2><p class="lede">Saved in this browser when you end a round.</p><ul class="hist" id="hist"></ul>
+<div class="ctl" style="margin-top:18px"><button class="r" id="end2">End round and see the summary</button></div></div>
+</div></section>
+
+<style>
+dialog{border:0;border-top:6px solid var(--red);padding:0;width:min(860px,94vw);max-height:90vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}.dh{padding:24px 28px 10px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.dh h3{font:800 30px/1.05 Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-stretch:112%;margin:0;margin-right:auto}.db{padding:0 28px 28px;overflow:auto;max-height:calc(90vh - 100px)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 18px}.kp div{border-top:2px solid var(--ink);padding-top:8px}
+.kp b{display:block;font:800 40px/1 Archivo,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-stretch:118%;font-variant-numeric:tabular-nums}.kp span{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.kp{grid-template-columns:1fr}.db,.dh{padding-inline:18px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt">Round summary</h3><button class="k" id="copys">Copy summary</button><button id="next">Next round</button><button id="close">Close</button></div>
+<div class="db"><div class="kp" id="kp"></div><p class="lede">Paste this into Claude with the interview skill for a scored review.</p><pre id="sum"></pre></div></dialog>
+
+<script>{
 const CASES=[["Help people who just moved to a new city find community","Nobody should feel alone in a new place"],["Reduce no-shows for local fitness classes","Keep small studios full"],["Help a household plan shared meals for the week","Make the daily \"what's for dinner\" easy"],["Help short-video creators earn from their work","Let creators make a living from what they make"],["Help a group of friends plan a trip together","Turn the group chat into a plan"],["Help field service business owners get paid faster","Small operators should not wait weeks for their money"],["Help support teams handle refund requests","Resolve refunds fast without losing money"],["Help account managers prepare for renewals","No renewal should be a surprise"],["Help warehouse leads staff a peak day","The right people on the floor at the right hour"],["Help product teams turn customer calls into decisions","Every decision traces back to a customer"]];
 const ROLE="You are a senior product designer and front-end engineer building a clickable prototype for a product review.";
 const TASK="Build a single-page clickable prototype of the journey above with realistic sample data. Use only what is in the context. Do not add anything listed under REJECTED. Make each journey step a screen I can click through, and show both edge cases.";
-const HEAD="Q:\nMISSION:\nAUD:  ->  PICK:\nPROBLEM:\nSOLUTION:\nREJECTED:\n";
-const PH=[[0,2,"Type the headings"],[2,30,"The case"],[30,33,"Journey and edge cases"],[33,55,"Build"],[55,60,"Demo"]];
-const DIMS=["Notes by minute 30","Choice of audience and problem","Prompt carries the decisions","Prototype shows the picked journey","Demo: problem first, under 5 min"];
+const HEAD="Q:\nMISSION:\nAUD:  /  /   -> PICK:\nPROBLEM:\nSOLUTION:\nREJECTED:";
+const PH=[[0,2,"Type the headings","Read the case out loud, then type the six headings as you clarify the question."],[2,30,"The case","Talk it through. Fill each heading the moment you decide it, not at the end. Rejected options go on screen too."],[30,33,"Journey and edge cases","Write four or five journey steps for the audience you picked, then the two situations most likely to break it. Copy the prompt."],[33,55,"Build","Paste the prompt into Claude. Fix with one-line prompts. Stop adding features at minute 52."],[55,60,"Demo","Problem first. Then who it's for, the journey with one edge case, and what you cut."]];
+const DIMS=["Notes complete by minute 30","Choice of audience and problem","Prompt carries the decisions","Prototype shows the picked journey","Demo: problem first, under 5 minutes"];
+const FIX=["Keep everything. Change only <X>.","Remove <Y>. We rejected it.","Step 3 should show <Z> before <W>.","Use realistic data for <audience>: names, amounts, dates.","Show the edge case where <E> on step <n>."];
 const $=id=>document.getElementById(id);
-let mode="practice",t=0,run=null,scores=[0,0,0,0,0];
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-["notes","journey","edge","role","task","fix"].forEach(id=>{const v=store.get("lb_"+id);if(v)$(id).value=v;$(id).addEventListener("input",()=>{store.set("lb_"+id,$(id).value);check()})});
-function setMode(m){mode=m;document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
- $("notes").placeholder=m==="practice"?HEAD:"Type your headings";$("role").placeholder=m==="practice"?ROLE:"Type the role line from memory";$("task").placeholder=m==="practice"?TASK:"Type the task line from memory"}
-document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));setMode("practice");
-$("pick").onclick=()=>{const c=CASES[Math.floor(Math.random()*CASES.length)];$("caseq").firstChild.textContent=c[0];$("casem").textContent="Mission: "+c[1]};
-function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function tick(){const m=t/60;const p=PH.find(x=>m>=x[0]&&m<x[1])||PH[PH.length-1];$("clock").textContent=fmt(3600-t);
- const left=p[1]*60-t;$("phase").textContent=(t>=3600?"Time":p[2])+(t<3600?" · "+fmt(left):"");$("phase").className="phase"+(t>=3600?" over":left<=60?" over":left<=180?" warn":"");$("fill").style.width=Math.min(100,t/36)+"%"}
-$("go").onclick=()=>{if(run){clearInterval(run);run=null;$("go").textContent="Resume"}else{run=setInterval(()=>{t++;tick();if(t>=3600){clearInterval(run);run=null}},1000);$("go").textContent="Pause"}};
-$("reset").onclick=()=>{clearInterval(run);run=null;t=0;tick();$("go").textContent="Start"};
+const st={get(k,d){try{const v=localStorage.getItem("lbr_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("lbr_"+k,JSON.stringify(v))}catch(e){}}};
+let mode=st.get("mode","practice"),t=st.get("t",0),run=null,scores=st.get("scores",[0,0,0,0,0]),hit30=st.get("hit30",null);
+const fields=["notes","journey","edge","role","task","fix"];
+fields.forEach(id=>{$(id).value=st.get(id,"");$(id).addEventListener("input",()=>{st.set(id,$(id).value);sync()})});
+["case","mis"].forEach(id=>{const v=st.get(id,null);if(v)$(id).textContent=v;$(id).addEventListener("input",()=>st.set(id,$(id).textContent))});
+function showLast(){const lf=st.get("lastfix","");$("last").hidden=!lf;$("last").textContent=lf?"Last round's fix: "+lf:""}
+function setMode(m){mode=m;st.set("mode",m);document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ $("notes").placeholder=m==="practice"?HEAD:"Type your headings";$("role").placeholder=m==="practice"?ROLE:"Type the role line from memory";$("task").placeholder=m==="practice"?TASK:"Type the task line from memory";
+ $("nh").textContent=m==="practice"?"Practice mode shows the headings and the fixed lines as hints. Switch to exam mode to type them from memory.":"Exam mode: no hints, as in the interview."}
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function pick(){const c=CASES[Math.floor(Math.random()*CASES.length)];$("case").textContent=c[0];$("mis").textContent="Mission: "+c[1];st.set("case",c[0]);st.set("mis","Mission: "+c[1])}
+$("pick").onclick=pick;
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const phase=()=>{const m=t/60;const i=PH.findIndex(p=>m>=p[0]&&m<p[1]);return i<0?PH.length-1:i};
+function tick(){const i=phase();$("num").textContent=fmt(3600-t);
+ if(t>=3600){$("pn").textContent="Time";$("pt").textContent="Round over";$("pd").textContent="End the round to see your summary.";$("num").classList.add("warn")}
+ else if(t>0||run){const p=PH[i],left=p[1]*60-t;$("pn").textContent=p[2];$("pt").textContent=fmt(left)+" left in this phase";$("pd").textContent=p[3];$("num").classList.toggle("warn",left<=60)}
+ else{$("pn").textContent="Ready";$("pt").innerHTML="&nbsp;";$("pd").textContent=PH[0][3];$("num").classList.remove("warn")}
+ document.querySelectorAll(".ph").forEach((b,k)=>{const s=PH[k][0]*60,e=PH[k][1]*60;b.classList.toggle("done",t>=e);b.firstChild.style.width=t>=e?"100%":t>s?(100*(t-s)/(e-s))+"%":"0"});
+ document.querySelectorAll("#tl span").forEach((s,k)=>s.classList.toggle("on",k===i&&t>0));
+ if(t>=1800&&hit30===null){hit30=checks().filter(c=>!c[1]).length;st.set("hit30",hit30);sync()}
+ $("sub").textContent=t?fmt(t)+" elapsed of 60:00":"Press Start, or the space bar. The round runs 60 minutes in five phases.";st.set("t",t)}
+function toggle(){if(run){clearInterval(run);run=null;$("go").textContent="Resume"}else if(t<3600){run=setInterval(()=>{t++;tick();if(t>=3600){clearInterval(run);run=null;$("go").textContent="Start"}},1000);$("go").textContent="Pause";tick()}}
+$("go").onclick=toggle;
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/TEXTAREA|INPUT|BUTTON/.test(e.target.tagName)&&!e.target.isContentEditable){e.preventDefault();toggle()}});
+function reset(){clearInterval(run);run=null;t=0;hit30=null;st.set("hit30",null);$("go").textContent="Start";tick();sync()}
+$("reset").onclick=reset;
 function line(k){const m=$("notes").value.match(new RegExp("^\\s*"+k+"\\s*:?(.*)$","im"));return m?m[1].trim():""}
-function check(){const pick=($("notes").value.match(/PICK\s*:\s*(\S.*)$/im)||[])[1];
- const items=[["Question captured",line("Q").length>3],["Mission in one line",line("MISSION").length>3],["Audiences listed, one picked",!!pick&&/\//.test(line("AUD"))],["Problem stated",line("PROBLEM").length>8],["Solution stated",line("SOLUTION").length>8],["Rejected options on screen",line("REJECTED").length>3],["Journey written",$("journey").value.trim().length>10],["Two edge cases",(($("edge").value.match(/\d\)/g)||[]).length>=2)]];
- $("chk").innerHTML=items.map(([t,ok])=>`<li class="${ok?"ok":""}"><i></i>${t}</li>`).join("")}
-$("asm").onclick=()=>{const p=`ROLE: ${$("role").value.trim()}\n\nCONTEXT:\n${$("notes").value.trim()}\n\nJOURNEY: ${$("journey").value.trim()}\n\nEDGE: ${$("edge").value.trim()}\n\nTASK: ${$("task").value.trim()}`;$("out").textContent=p;$("out").classList.remove("hide");$("copy").classList.remove("hide")};
-$("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("out").textContent).then(()=>{$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy",1500)})};
-function drawScore(){$("sc").innerHTML=DIMS.map((d,i)=>`<span>${d}</span><span class="dots">${[1,2,3,4,5].map(n=>`<button data-i="${i}" data-n="${n}" class="${scores[i]===n?"on":""}">${n}</button>`).join("")}</span>`).join("");
- $("tot").firstChild.textContent=scores.reduce((a,b)=>a+b,0)+" ";$("sc").querySelectorAll("button").forEach(b=>b.onclick=()=>{scores[+b.dataset.i]=+b.dataset.n;drawScore()})}
-drawScore();check();tick();
-</script></body></html>
+function checks(){const pick=($("notes").value.match(/PICK\s*:\s*(\S.*)$/im)||[])[1];
+ return [["Question captured",line("Q").length>3],["Mission in one line",line("MISSION").length>3],["Audiences listed, one picked",!!pick&&/\S\s*\/\s*\S/.test(line("AUD"))],["Problem stated",line("PROBLEM").length>8],["Solution stated",line("SOLUTION").length>8],["Rejected options on screen",line("REJECTED").length>3],["Journey written",$("journey").value.trim().length>10],["Two edge cases",($("edge").value.match(/\d\s*\)/g)||[]).length>=2]]}
+const prompt=()=>`ROLE: ${$("role").value.trim()}\n\nCONTEXT:\n${$("notes").value.trim()}\n\nJOURNEY: ${$("journey").value.trim()}\n\nEDGE: ${$("edge").value.trim()}\n\nTASK: ${$("task").value.trim()}`;
+function sync(){const late=t>=1800;$("chk").innerHTML=checks().map(([n,ok])=>`<li class="${ok?"ok":late?"miss":""}"><i></i>${n}</li>`).join("");$("out").textContent=prompt()}
+function copy(txt,btn,lab){const ok=()=>{btn.textContent="Copied";setTimeout(()=>btn.textContent=lab,1400)},no=()=>{btn.textContent="Select the text to copy"};try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}}
+$("copyp").onclick=()=>copy(prompt(),$("copyp"),"Copy prompt");
+$("fx").innerHTML=FIX.map(()=>`<li><span></span><button>Copy</button></li>`).join("");
+[...$("fx").children].forEach((li,i)=>{li.firstChild.textContent=FIX[i];li.lastChild.onclick=e=>copy(FIX[i],e.target,"Copy")});
+function drawScore(){$("sc").innerHTML=DIMS.map((d,i)=>`<div class="sr"><span>${d}</span><span class="dots">${[1,2,3,4,5].map(n=>`<button aria-label="${d}: ${n}" data-i="${i}" data-n="${n}" class="${scores[i]===n?"on":""}">${n}</button>`).join("")}</span></div>`).join("");
+ $("tot").textContent=scores.reduce((a,b)=>a+b,0);st.set("scores",scores);$("sc").querySelectorAll("button").forEach(b=>b.onclick=()=>{scores[+b.dataset.i]=+b.dataset.n;drawScore()})}
+function drawHist(){const h=st.get("hist",[]).slice(0,8);$("hist").innerHTML=h.length?h.map(()=>`<li><time></time><span></span><b></b></li>`).join(""):`<li class="empty">No rounds yet. End a round to save it here.</li>`;
+ h.forEach((r,i)=>{const li=$("hist").children[i];li.children[0].textContent=r.d;li.children[1].textContent=r.c;li.children[2].textContent=r.s+" / 25"})}
+function summary(){const c=checks(),miss=c.filter(x=>!x[1]).map(x=>x[0]),tot=scores.reduce((a,b)=>a+b,0);
+ return `# Live build round\nCase: ${$("case").textContent.trim()}\n${$("mis").textContent.trim()}\nMode: ${mode}. Time used: ${fmt(t)} of 60:00.\n\n## Minute-30 checklist\n${c.map(x=>(x[1]?"[x] ":"[ ] ")+x[0]).join("\n")}${hit30!==null?`\nAt minute 30, ${hit30} item${hit30===1?" was":"s were"} missing.`:""}\n\n## Build prompt\n${prompt()}\n\n## Self-score: ${tot} of 25\n${DIMS.map((d,i)=>`${d}: ${scores[i]||"-"}`).join("\n")}\n\n## The one fix for next round\n${$("fix").value.trim()||"(not written)"}${miss.length?`\n\n## Still missing at the end\n${miss.join(", ")}`:""}\n\nPlease review this round with the ai-pm-interview-prep skill's live build scoring, then ask me one follow-up about a rejected option.`}
+function end(){if(run)toggle();const tot=scores.reduce((a,b)=>a+b,0),c=checks();
+ $("kp").innerHTML=`<div><b>${tot}</b><span>of 25, self-score</span></div><div><b>${c.filter(x=>x[1]).length}/8</b><span>checklist items on screen</span></div><div><b>${fmt(t)}</b><span>time used</span></div>`;
+ $("sum").textContent=summary();const h=st.get("hist",[]);
+ h.unshift({d:new Date().toLocaleDateString(undefined,{month:"short",day:"numeric"}),c:$("case").textContent.trim(),s:tot});st.set("hist",h.slice(0,20));drawHist();
+ if($("fix").value.trim())st.set("lastfix",$("fix").value.trim());
+ if($("dlg").showModal)$("dlg").showModal();else $("dlg").setAttribute("open","")}
+$("end").onclick=end;$("end2").onclick=end;$("close").onclick=()=>$("dlg").close();
+$("copys").onclick=()=>copy($("sum").textContent,$("copys"),"Copy summary");
+$("next").onclick=()=>{fields.filter(f=>mode==="exam"||(f!=="role"&&f!=="task")).forEach(f=>{$(f).value="";st.set(f,"")});scores=[0,0,0,0,0];drawScore();reset();pick();showLast();$("dlg").close();window.scrollTo({top:0,behavior:"smooth"})};
+setMode(mode);showLast();drawScore();drawHist();sync();tick();if(t>0&&t<3600)$("go").textContent="Resume";
+}</script></body></html>

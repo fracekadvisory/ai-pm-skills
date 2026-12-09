@@ -26,7 +26,7 @@ Ask one question at a time. Let the candidate answer in full before giving feedb
 - **Leadership**: How do you get engineers, legal and sales to agree on how much autonomy the AI gets?
 
 ## Live build round
-For interviews that pair a product case with building a prototype of the answer using AI, run the round in `references/live-build.md`; `references/live-build-example.md` shows a full run, and `assets/practice-room.html` is the timer, notes pad and prompt assembler to practice in.
+For interviews that pair a product case with building a prototype of the answer using AI, run the round in `references/live-build.md`; `references/live-build-example.md` shows a full run, and `assets/practice-room.html` is the timer, notes pad and prompt assembler to practice in. When the candidate ends a round there, it produces a summary (checklist, prompt, self-score and fix) to paste into a chat; score it with the five live-build dimensions below.
 1. **Set the rules of the real format:** no prepared prompt, no dictation; only notes typed during the session can be pasted. Confirm with the candidate what tool they will build in.
 2. **Run the case for 30 minutes** as the interviewer, with follow-ups. The candidate types the six note headings and fills them as decisions are made. At minute 30, check that the picked audience and the rejected options are on screen; if not, that is the first piece of feedback.
 3. **The build:** the candidate types the role and task lines from memory, pastes the notes as context, writes the journey and two edge cases, and builds for about 22 minutes using one-line fix prompts. Do not build for them.
