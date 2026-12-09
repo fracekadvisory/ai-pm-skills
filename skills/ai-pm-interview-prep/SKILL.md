@@ -1,6 +1,6 @@
 ---
 name: ai-pm-interview-prep
-description: Runs AI product management interview practice with realistic questions across product sense, diagnosis, models, retrieval, agents, evals, cost and strategy, coaches structured answers drawn from the candidate's own work, and scores each answer with one specific improvement. Use when preparing for AI PM, principal PM or product leadership interviews.
+description: Runs AI product management interview practice with realistic questions across product sense, diagnosis, models, retrieval, agents, evals, cost and strategy, plus a timed live build round where a product case becomes a prototype built with AI, coaches structured answers drawn from the candidate's own work, and scores each answer with one specific improvement. Use when preparing for AI PM, principal PM or product leadership interviews, including rounds that ask you to prototype your answer with AI.
 ---
 
 # AI PM interview practice
@@ -24,6 +24,14 @@ Ask one question at a time. Let the candidate answer in full before giving feedb
 - **Cost and reliability**: Usage tripled and margins fell. What do you do?
 - **Strategy**: Why won't the next base model, or the market leader copying you, make this product irrelevant?
 - **Leadership**: How do you get engineers, legal and sales to agree on how much autonomy the AI gets?
+
+## Live build round
+For interviews that pair a product case with building a prototype of the answer using AI, run the round in `references/live-build.md`; `references/live-build-example.md` shows a full run, and `assets/practice-room.html` is the timer, notes pad and prompt assembler to practice in.
+1. **Set the rules of the real format:** no prepared prompt, no dictation; only notes typed during the session can be pasted. Confirm with the candidate what tool they will build in.
+2. **Run the case for 30 minutes** as the interviewer, with follow-ups. The candidate types the six note headings and fills them as decisions are made. At minute 30, check that the picked audience and the rejected options are on screen; if not, that is the first piece of feedback.
+3. **The build:** the candidate types the role and task lines from memory, pastes the notes as context, writes the journey and two edge cases, and builds for about 22 minutes using one-line fix prompts. Do not build for them.
+4. **The demo:** four beats, problem first. Ask one follow-up an interviewer would ask about a rejected option.
+5. **Score** on the five live-build dimensions, give one fix and a stronger sentence from the demo, and note whether the prototype invented anything the notes did not ask for. Repeat with a new case until notes are complete by minute 30 without prompting.
 
 ## Answer frame
 1. Clarify the user, the goal and the constraint
@@ -50,3 +58,4 @@ When you can produce a page (an HTML artifact or file), deliver the output as on
 - Coaching with an outline when the candidate needs an answer they can rehearse
 - A one-off answer with no framework the candidate can reuse on the next variation
 - Skipping the arithmetic in questions about cost, margin or volume
+- In a live build round, letting the rejected options stay off the screen, so the AI builds them back in
