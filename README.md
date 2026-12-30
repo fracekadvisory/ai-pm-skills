@@ -26,7 +26,7 @@ claude plugin marketplace add fracekadvisory/ai-pm-skills
 claude plugin install ai-pm-skills@ai-pm-skills
 ```
 
-**Claude apps:** download a `.skill` file from the [latest release](https://github.com/fracekadvisory/ai-pm-skills/releases/latest) and upload it where you manage your skills. `ai-pm-skills-all.zip` holds all 21. The four agents come with the Claude Code plugin.
+**Claude apps:** open [`downloads/`](downloads), pick a skill, press the download button, and upload the file where you manage your skills. [`ai-pm-skills-all.zip`](https://github.com/fracekadvisory/ai-pm-skills/raw/main/downloads/ai-pm-skills-all.zip) holds all 21; unzip it first. The four agents come with the Claude Code plugin.
 
 **Start with one.** `ai-ux-risk-map` is useful before any AI feature. `ai-cost-reliability` is useful after one ships.
 

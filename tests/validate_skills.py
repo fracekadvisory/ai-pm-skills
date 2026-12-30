@@ -1,5 +1,5 @@
 """Check every skill against the Agent Skills authoring rules."""
-import pathlib, re, sys
+import pathlib, re, sys, zipfile
 root = pathlib.Path(__file__).resolve().parent.parent / "skills"
 KIT = (root.parent / "tools" / "visual-kit.md").read_text()
 errors = []
@@ -31,6 +31,13 @@ for d in sorted(p for p in root.iterdir() if p.is_dir()):
     for ref in re.findall(r"`((?:scripts|references|assets)/[\w./-]+)", text):
         if not (d / ref).exists(): errors.append(f"{d.name}: referenced file {ref} not found")
     print(f"ok  {name:24s} desc {len(desc):4d} chars, {lines:3d} lines")
+# The files people download must match the skills. Rebuild with tools/package_skills.py.
+for d in sorted(p for p in root.iterdir() if p.is_dir()):
+    z = root.parent / "downloads" / f"{d.name}.skill"
+    want = {str(f.relative_to(root)): f.read_bytes() for f in d.rglob("*") if f.is_file() and "__pycache__" not in f.parts}
+    if not z.exists(): errors.append(f"{d.name}: no download; run tools/package_skills.py"); continue
+    with zipfile.ZipFile(z) as f: have = {n: f.read(n) for n in f.namelist()}
+    if have != want: errors.append(f"{d.name}: download is out of date; run tools/package_skills.py")
 if errors:
     print("\n".join(["", "FAIL"] + errors)); sys.exit(1)
 print("\nAll skills pass.")

@@ -109,7 +109,7 @@ A blind comparison on Claude Opus 5.6 (four tasks, three runs each) came out clo
 - **`model-compare`:** bars for both kinds of mistake. The example now applies the skill's own sample-size rule, and its run count is corrected (120 per call type, not 240).
 - **`ai-pm-interview-prep`:** the example now gives a spoken two-minute answer, a reusable framework and likely follow-ups, as the skill asks.
 - **Pages:** the answer sits at the top, phone layouts no longer cut off, and pages print cleanly.
-- **Downloads:** `tools/package_skills.py` builds the `.skill` files.
+- **Downloads:** `tools/package_skills.py` builds the `.skill` files in `downloads/`, and CI checks that they match the skills.
 
 ## Next steps
 1. **Human grading.** Have experienced AI PMs grade a sample of the confirmation run blind.
