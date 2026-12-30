@@ -1,0 +1,2 @@
+{"id": "p1", "system": "Classify the ticket.", "prompt": "Where is my order?"}
+{"id": "p2", "prompt": "REFUSE this one"}

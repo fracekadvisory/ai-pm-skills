@@ -33,7 +33,7 @@ ICP → discovery → competitive + product teardown + feedback → sizing → p
 | Skill | Use it to | Script |
 |---|---|---|
 | `ai-ux-risk-map` | Map a workflow, score wrong-action and missed-action costs, set autonomy per step, design for calibrated trust | |
-| `model-compare` | Compare models on your own tasks over several trials: instructions, quality, consistency, latency, cost | `compare.py` |
+| `model-compare` | Compare models and reasoning-effort levels on your own tasks over several trials: instructions, quality, consistency, latency, cost | `compare.py` |
 | `context-rag-debug` | Design context and retrieval, measure retrieval separately, and name the failure type before fixing | `retrieval_metrics.py` |
 | `ai-prototype` | Scope and build a small, inspectable prototype with coding agents, with error analysis before the first user | |
 | `agent-workflow-design` | Choose workflow vs agent, then set tools, credentials, permissions, approvals and injection defenses | |
@@ -66,11 +66,12 @@ The ten AI-build skills were benchmarked; the discovery-to-launch skills are che
 Each skill can deliver its output as a finished visual report: headline numbers, an at-a-glance chart, then the full work. Open any `skills/<skill>/assets/example.html` to see one, or `docs/live-test/clinic-risk-map.html` for an unedited output from a fresh agent given only the risk-map skill and a new task. The shared components and color rules are in each skill's `references/visual-kit.md`; `tools/build_examples.py` rebuilds the example pages from the worked examples.
 
 ## How they were checked
-See [ANALYSIS.md](ANALYSIS.md): each skill reviewed against published guidance from Anthropic, evaluation practitioners, OWASP and Google PAIR, with what changed and why. Scripts are tested on fixtures, and every skill's format is validated in CI.
+See [ANALYSIS.md](ANALYSIS.md): each skill reviewed against published guidance from Anthropic, evaluation practitioners, OWASP and Google PAIR, with what changed and why. Scripts are tested on fixtures, and the format of every skill and agent is validated in CI.
 
 ```bash
 pip install pyyaml
 python tests/validate_skills.py
+python tests/validate_agents.py
 python tests/test_scripts.py
 ```
 

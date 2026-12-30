@@ -24,7 +24,7 @@ See `references/example.md` for a complete worked example (rendered as `assets/e
 6. **Set a token budget** for each part. For long-running agents, plan how history is compacted or written to notes so old tool output does not crowd out the task.
 
 ## Part 2: measure retrieval and answers separately
-Build a labeled set of questions with the source document(s) that contain each answer: 20 to 50 to start, growing toward 100 to 200 covering every major topic and user type, since 50 questions cannot show small regressions with the source document(s) that contain each answer. Then measure two layers:
+Build a set of questions, each labeled with the source document(s) that contain its answer. Start with 20 to 50 and grow toward 100 to 200 covering every major topic and user type, since 50 questions cannot show small regressions. Then measure two layers:
 - **Retrieval**: recall@k (was the needed source in the top k?), hit rate, and MRR (how high it ranked). Run `scripts/retrieval_metrics.py runs.jsonl --k 5`.
 - **Answer**: *faithfulness* (every claim is supported by the retrieved context) and *correctness* (the answer is right). They differ: an answer can faithfully repeat a wrong or outdated document. Grade them as separate checks in `eval-suite`.
 

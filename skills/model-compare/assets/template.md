@@ -3,16 +3,17 @@
 ## Setup
 - Prompts: {n} ({mix}); trials: {k}
 - Grading:
+- Output cap, and runs cut off by it (must be 0):
 - Prices used (date checked):
 
 ## Results
-| Model | Instructions | Quality | Consistency | p50 / p95 latency | Avg output tokens | $ per 1,000 (list / cached) |
-|---|---|---|---|---|---|---|
+| Model | Effort | Instructions | Quality | Consistency | p50 / p95 latency | Avg output tokens (share reasoning) | $ per 1,000 (list / cached) |
+|---|---|---|---|---|---|---|---|
 
 Where models differed:
 
 ## Recommendation
-- Model or routing rule:
+- Model and effort level, or routing rule:
 - Trade-off:
 - Guarded by:
 - Re-run when:

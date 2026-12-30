@@ -93,6 +93,14 @@ The blind benchmark found six tasks where the skill-backed answer lost. Each los
 ## v1.5: diagnosis first, and visual output
 `ai-cost-reliability` now diagnoses incidents from data before prescribing, adds a degradation plan, and reconciles every figure; the task it had lost went to the skill in 3 of 3 blind re-runs. Every skill now has a "Visual output" section, a shared visual kit (`references/visual-kit.md`) and its worked example rendered as a visual report (`assets/example.html`), with a Markdown fallback.
 
+## v1.7: reasoning models, and safer agents
+Current models reason before answering, bill that reasoning as output, count it toward the output cap, and in several cases reject sampling settings. The skills and agents were reviewed against that and against the rules in `agent-workflow-design`.
+- **`model-compare`:** `compare.py` used a 1,024-token cap, which reasoning could use up before any answer appeared. The cap is now 16,000 by default and adjustable; reasoning tokens and the stop reason are recorded; cut-off runs are flagged and kept out of the rates; and effort levels can be compared (`model@low`). The skill no longer asks for a matching temperature.
+- **`ai-cost-reliability`:** reasoning tokens are part of the call map, the cost model, the latency budget and the alerts, and effort is a cost lever.
+- **Agents:** all four treat what they read as data, not instructions. `competitor-researcher` has a search budget and stopping rules. Script paths are given in full. The matching skills carry the same rule for use without the packaged agents.
+- **`context-rag-debug`:** clearer instructions for building the labeled question set.
+- **Tests:** `compare.py` runs end to end against a stub API, the cost model is tested with reasoning tokens, `tests/validate_agents.py` checks the agents, and `evals/triggers.json` covers all 21 skills.
+
 ## Next steps
 1. **Human grading.** Have experienced AI PMs grade a sample of the confirmation run blind.
 2. **Real use.** Apply `eval-suite`, `context-rag-debug` and `ai-cost-reliability` to a live feature and record what the skill missed.

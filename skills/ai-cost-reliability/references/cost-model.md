@@ -28,9 +28,11 @@
 ```
 
 - `cached_share`: share of input tokens read from the prompt cache. Leave `price_cached_in` out if caching is not used. Cache writes cost more than normal input; if the cache is rewritten often, add that cost to `other_cost_per_action`.
+- `output_tokens`: output tokens as billed. Usage figures from the API normally include reasoning tokens already; if yours do, use them as they are and leave `reasoning_tokens` out.
+- `reasoning_tokens` (optional): reasoning tokens per call, only when `output_tokens` counts the visible answer alone. They are added at the output price. Never enter them in both places. Take the number from measured usage at the effort level you will ship; the visible answer does not reveal it.
 - `retry_rate`: extra calls caused by retries, as a share of calls.
 - `batch`: true if this call can run through a batch API; `batch_discount` is applied to it.
 - `success_rate`: share of actions that produce a usable result without a person redoing the work. Take it from evals or production.
 - `other_cost_per_action`: retrieval, embeddings, hosting, tool calls.
 
-Run `python cost_model.py model.json` to get the per-call breakdown, cost per action, cost per successful task, monthly cost per customer and margin for each usage level.
+Run `python cost_model.py model.json` to get the per-call breakdown, cost per action, cost per successful task, the share spent on reasoning when it is listed separately, monthly cost per customer and margin for each usage level.

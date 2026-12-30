@@ -4,11 +4,15 @@ Usage: python cost_model.py model.json
 """
 import json, sys
 
+def billed_output(c):
+    """Reasoning tokens are billed as output, even when their text is never returned."""
+    return c["output_tokens"] + c.get("reasoning_tokens", 0)
+
 def call_cost(c, batch_discount):
     tin = c["input_tokens"]
     cached = tin * c.get("cached_share", 0) if "price_cached_in" in c else 0
     fresh = tin - cached
-    cost = (fresh * c["price_in"] + cached * c.get("price_cached_in", 0) + c["output_tokens"] * c["price_out"]) / 1e6
+    cost = (fresh * c["price_in"] + cached * c.get("price_cached_in", 0) + billed_output(c) * c["price_out"]) / 1e6
     if c.get("batch"): cost *= (1 - batch_discount)
     return cost * c.get("calls_per_action", 1) * (1 + c.get("retry_rate", 0))
 
@@ -29,6 +33,9 @@ def main():
     print(f"Cost per successful task   ${per_action/sr:.5f}   (success rate {sr:.0%})")
     saved = sum(nocache.values()) - model_total
     if saved > 0: print(f"Caching saves              ${saved:.5f} per action ({100*saved/sum(nocache.values()):.0f}% of model cost)")
+    noreason = sum(call_cost({**c, "reasoning_tokens": 0}, bd) for c in m["calls"])
+    if model_total > noreason:
+        print(f"Reasoning costs            ${model_total-noreason:.5f} per action ({100*(model_total-noreason)/model_total:.0f}% of model cost)")
     price = m.get("plan_price_per_month")
     print()
     for label, n in m.get("actions_per_month", {}).items():

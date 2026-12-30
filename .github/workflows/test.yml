@@ -9,5 +9,6 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install pyyaml markdown
       - run: python tests/validate_skills.py
+      - run: python tests/validate_agents.py
       - run: python tests/test_scripts.py
       - run: python tools/build_examples.py

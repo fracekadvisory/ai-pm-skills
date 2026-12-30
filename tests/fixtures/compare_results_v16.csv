@@ -1,0 +1,2 @@
+id,model,trial,input_tokens,output_tokens,latency_s,cost_usd,output,instructions_pass,quality_pass,notes
+p1,model-a,1,100,400,1.0,0.002,ok,1,1,

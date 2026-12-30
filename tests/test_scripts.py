@@ -1,9 +1,9 @@
 """Run each skill script on fixtures and check the numbers. Run: python tests/test_scripts.py"""
-import pathlib, subprocess, sys
+import csv, os, pathlib, subprocess, sys, tempfile
 R = pathlib.Path(__file__).resolve().parent.parent
 F = R / "tests" / "fixtures"
-def run(*a):
-    return subprocess.run([sys.executable, *map(str, a)], capture_output=True, text=True, cwd=R).stdout
+def run(*a, env=None):
+    return subprocess.run([sys.executable, *map(str, a)], capture_output=True, text=True, cwd=R, env=env).stdout
 checks = [
     ("eval-suite run_evals", run(R/"skills/eval-suite/scripts/run_evals.py", R/"skills/eval-suite/cases.example.yaml", F/"outputs.json"),
      ["common             1/2", "should_escalate    1/1", "billing-refund-1 (trial 2): contains 'guarantee'"]),
@@ -13,6 +13,30 @@ checks = [
      ["ALL               4       0.62   0.75   0.58", "Gold source not in top 5: q4"]),
     ("ai-cost-reliability cost_model", run(R/"skills/ai-cost-reliability/scripts/cost_model.py", F/"cost_model.json"),
      ["Cost per action            $0.01592", "Cost per successful task   $0.01873", "Break-even usage: 3077"]),
+    # 800 reasoning tokens x $15/M x 1.05 retries = $0.0126 on top of $0.01592.
+    ("ai-cost-reliability reasoning tokens", run(R/"skills/ai-cost-reliability/scripts/cost_model.py", F/"cost_model_reasoning.json"),
+     ["Cost per action            $0.02852", "Reasoning costs            $0.01260 per action (45% of model cost)"]),
+    ("model-compare summary", run(R/"skills/model-compare/scripts/compare.py", "--summarize", F/"compare_results.csv"),
+     ["model-a@low ", "model-a@high", "WARNING: 1 run(s) hit the output cap"]),
+    ("model-compare reads v1.6 results", run(R/"skills/model-compare/scripts/compare.py", "--summarize", F/"compare_results_v16.csv"),
+     ["1   100%     100%     100%   1.00   1.00      400       -"]),
+]
+# compare.py end to end against a stub API that rejects sampling settings and bills reasoning as output.
+def compare(*a):
+    with tempfile.TemporaryDirectory() as t:
+        path = pathlib.Path(t) / "r.csv"
+        env = {**os.environ, "PYTHONPATH": str(F / "stub_api"), "ANTHROPIC_API_KEY": "test"}
+        out = run(R/"skills/model-compare/scripts/compare.py", F/"compare_prompts.jsonl", "--out", path, *a, env=env)
+        rows = [f"{r['id']} {r['model']} {r['effort'] or 'default'} out={r['output_tokens']} "
+                f"reasoning={r['reasoning_tokens']} {r['stop_reason']} [{r['notes']}]" for r in csv.DictReader(open(path))]
+    return out + "\n".join(rows)
+checks += [
+    ("model-compare effort levels", compare("model-a@low", "model-a"),
+     ["p1 model-a low out=500 reasoning=200 end_turn []", "p1 model-a default out=1500 reasoning=1200 end_turn []",
+      "p2 model-a low out=200 reasoning=200 refusal [refusal]"]),
+    ("model-compare flags cut-off answers", compare("--max-tokens", "1024", "model-a"),
+     ["WARNING: 1 run(s) hit the output cap of 1024", "p1 model-a default out=1024 reasoning=1024 max_tokens [truncated: max_tokens]"]),
+    ("model-compare records errors and trials", compare("--trials", "2", "model-down"), ["[error: 503 overloaded]"]),
 ]
 # The cost worked example must show exactly what the script produces.
 ex = (R / "skills/ai-cost-reliability/references/example.md").read_text()

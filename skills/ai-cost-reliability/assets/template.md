@@ -1,8 +1,8 @@
 # Cost and reliability: {feature}
 
 ## Call map (one action)
-| Call | Model | Input tokens | Cached | Output tokens | Retries | User waits? |
-|---|---|---|---|---|---|---|
+| Call | Model | Effort | Input tokens | Cached | Output tokens (incl. reasoning) | Retries | User waits? |
+|---|---|---|---|---|---|---|---|
 
 Success rate:
 
