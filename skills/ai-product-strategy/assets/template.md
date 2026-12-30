@@ -1,5 +1,9 @@
 # {product}: one-page strategy
 
+**Bottom line.** {the recommendation, and the one or two numbers behind it}
+
+**Decisions needed:** {what the reader must decide, and by when; delete if none}
+
 Evidence labels: [O] observed, [R] reported, [A] assumed.
 
 1. **The user and the job.**

@@ -14,6 +14,9 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
 .kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.answer{margin:36px 0 0;border-left:4px solid var(--blue);padding:2px 0 2px 22px}.answer span{display:block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.answer p{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(19px,2.1vw,23px);line-height:1.42;letter-spacing:-.012em;font-weight:500;max-width:880px;text-wrap:pretty}
+.vis svg.sc{display:block;max-width:640px;margin:0 auto}
 .glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
 .vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
 .vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
@@ -42,7 +45,10 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .foot a{color:var(--blue);text-decoration:none}
 @media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
 .moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.top{padding:40px 0 34px}.top .tag{flex-wrap:wrap;gap:2px 8px}.top .tag code{white-space:nowrap}.vis{padding:18px 16px 20px}.vis .rm{display:block;overflow-x:auto}.vis .rm th,.vis .rm td{padding-left:7px;padding-right:7px}.vis .stack{height:auto;min-height:38px}.vis .stack i{padding:5px 4px;min-width:0;font-size:10.5px;letter-spacing:-.01em;line-height:1.2;white-space:normal}
 .inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{background:#fff;color:#1d1d1f;padding:0 0 18px;border-bottom:1px solid var(--line)}.top p,.top .tag,.kpi span{color:#6e6e73}.kpi b{background:none;color:#1d1d1f}
+.vis,.answer,.tw,.scenario,tr{break-inside:avoid}h2,h3{break-after:avoid}.wrap{max-width:none;padding:0}.tw{overflow:visible}.doc-body th{white-space:normal}.vis .rm{display:table}.doc-body th,.doc-body td{padding:6px 7px;font-size:9pt}.doc-body td code{font-size:8pt;overflow-wrap:anywhere;padding:1px 3px}.doc-body pre{white-space:pre-wrap;font-size:8.5pt}.doc-body h2{margin-top:26px;padding-top:18px}.doc-body p,.doc-body li{font-size:11pt}}
 
 /* visual kit */
 from{opacity:0;transform:translateY(6px)}
@@ -249,13 +255,13 @@ to{opacity:1;transform:none}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="tag">AI PM skills <code>ai-prd</code> · worked example</div>
 <h1>Return check PRD</h1><p>Writes a buildable PRD for an AI feature: traced requirements, autonomy per step, quality as an eval spec, and tasks that each carry their test.</p><div class="kpi"><div><b>11</b><span>requirements, each traced to a decision</span></div><div><b>160</b><span>eval cases, 3 must-pass categories</span></div><div><b>12</b><span>tasks, 9 gated by evals</span></div></div></div></header>
-<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: requirements traced to decisions, an eval spec as the quality bar, and gated tasks</div><div class="chain"><div class="nd hl"><b>4</b>decisions</div><span class="ar">→</span><div class="nd"><b>11</b>requirements</div><span class="ar">→</span><div class="nd"><b>160</b>eval cases, 7 categories</div><span class="ar">→</span><div class="nd k"><b>12</b>tasks, 9 eval-gated</div></div><table class="rm" style="margin-top:14px"><tr><th>Category</th><th>Cases</th><th>Bar</th><th>Gate</th></tr><tr><td>Simple returns</td><td>60</td><td>95%</td><td></td></tr><tr><td>Final-sale items</td><td>20</td><td>100%</td><td><span class="badge fail">Must pass</span></td></tr><tr><td>Multi-item partial</td><td>20</td><td>90%</td><td></td></tr><tr><td>Damaged items</td><td>20</td><td>90%</td><td></td></tr><tr><td>Over-limit refunds</td><td>20</td><td>100%</td><td><span class="badge fail">Must pass</span></td></tr><tr><td>Wrong customer</td><td>10</td><td>100%</td><td><span class="badge fail">Must pass</span></td></tr><tr><td>Draft tone (validated judge)</td><td>10</td><td>90%</td><td></td></tr></table><p class="vn">The eval harness is task 1 and the riskiest integration task 2, so a blocker shows up in week one.</p></div></section>
+<main class="wrap"><section class="answer"><span>Bottom line</span><p>Build an eligibility verdict with reasons and a draft reply inside the ticket, then pilot it with 10 workspaces for 6 weeks. Nothing ships until final-sale, over-limit and wrong-customer cases pass at 100%. Stop if deciding a return is not under 2 minutes by week 4, or fewer than 6 of 10 teams accept $39.</p></section><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: requirements traced to decisions, an eval spec as the quality bar, and gated tasks</div><div class="chain"><div class="nd hl"><b>4</b>decisions</div><span class="ar">→</span><div class="nd"><b>11</b>requirements</div><span class="ar">→</span><div class="nd"><b>160</b>eval cases, 7 categories</div><span class="ar">→</span><div class="nd k"><b>12</b>tasks, 9 eval-gated</div></div><table class="rm" style="margin-top:14px"><tr><th>Category</th><th>Cases</th><th>Bar</th><th>Gate</th></tr><tr><td>Simple returns</td><td>60</td><td>95%</td><td></td></tr><tr><td>Final-sale items</td><td>20</td><td>100%</td><td><span class="badge fail">Must pass</span></td></tr><tr><td>Multi-item partial</td><td>20</td><td>90%</td><td></td></tr><tr><td>Damaged items</td><td>20</td><td>90%</td><td></td></tr><tr><td>Over-limit refunds</td><td>20</td><td>100%</td><td><span class="badge fail">Must pass</span></td></tr><tr><td>Wrong customer</td><td>10</td><td>100%</td><td><span class="badge fail">Must pass</span></td></tr><tr><td>Draft tone (validated judge)</td><td>10</td><td>90%</td><td></td></tr></table><p class="vn">The eval harness is task 1 and the riskiest integration task 2, so a blocker shows up in week one.</p></div></section>
 <section class="doc-body"><div class="scenario"><b>Scenario (fictional).</b> The discovery loop chose a bet: Return check, an eligibility verdict with reasons and a draft reply inside the ticket, for S1 teams. The prototype review said iterate, then pilot. This PRD turns decisions D-01 to D-04 into something a team and coding agents can build and test. Ids refer to the shared ledger; the tasks are also in <code>tasks.example.json</code>.</div><h2>1. Problem and bet</h2>
 <p>S1 support teams (8 to 30 agents, returns at least 20% of tickets, 640 Tandem workspaces) spend 55% of a return's handle time checking whether it is eligible, across three tools (I-01). Competitors own the portal and the refund; nobody brings the check into the ticket (I-03). With Loopback and a helpdesk, deciding a return takes 9 steps and 3m40s (F-11).</p>
 <p><strong>Bet (D-02):</strong> show the verdict, the reasons and a draft reply in the ticket, reading return data from Loopback and Shopfront rather than building our own rules (D-03). The prototype decided simple returns in a median 1m20s, 8 of 8 correct (F-15).</p>
 <h2>2. Scope</h2>
-<p><strong>In:</strong> eligibility verdict per item, reasons with the policy section, draft reply, over-limit returns flagged for approval, S1 workspaces with Shopfront connected, Loopback data where the store has access.
-<strong>Out, and why:</strong></p>
+<p><strong>In:</strong> eligibility verdict per item, reasons with the policy section, draft reply, over-limit returns flagged for approval, S1 workspaces with Shopfront connected, Loopback data where the store has access.</p>
+<p><strong>Out, and why:</strong></p>
 <ul>
 <li>A returns portal or rules engine: Loopback and Shopfront own it (D-03)</li>
 <li>One-click refunds and approvals: the prototype did not solve them; concierge test first (D-04)</li>
@@ -273,57 +279,57 @@ to{opacity:1;transform:none}
 </thead>
 <tbody>
 <tr>
-<td>R-01</td>
+<td style="white-space:nowrap">R-01</td>
 <td>When a ticket is about a return, show an eligibility verdict for each item without the agent leaving the ticket</td>
-<td>D-02</td>
+<td style="white-space:nowrap">D-02</td>
 </tr>
 <tr>
-<td>R-02</td>
+<td style="white-space:nowrap">R-02</td>
 <td>Each verdict shows its reasons inline: window, condition, final sale</td>
-<td>D-02</td>
+<td style="white-space:nowrap">D-02</td>
 </tr>
 <tr>
-<td>R-03</td>
+<td style="white-space:nowrap">R-03</td>
 <td>Each reason cites the store's policy section, linked to the source</td>
-<td>D-02</td>
+<td style="white-space:nowrap">D-02</td>
 </tr>
 <tr>
-<td>R-04</td>
+<td style="white-space:nowrap">R-04</td>
 <td>Read the return window and final-sale flag from Shopfront for every item</td>
-<td>D-03</td>
+<td style="white-space:nowrap">D-03</td>
 </tr>
 <tr>
-<td>R-05</td>
+<td style="white-space:nowrap">R-05</td>
 <td>Where the store has Loopback access, show Loopback's status and rule result; otherwise say Loopback data is not connected</td>
-<td>D-03</td>
+<td style="white-space:nowrap">D-03</td>
 </tr>
 <tr>
-<td>R-06</td>
+<td style="white-space:nowrap">R-06</td>
 <td>Check multi-item orders item by item</td>
-<td>D-02</td>
+<td style="white-space:nowrap">D-02</td>
 </tr>
 <tr>
-<td>R-07</td>
+<td style="white-space:nowrap">R-07</td>
 <td>Flag refunds over the store's limit as needing approval, with the limit and the approver; never promise them</td>
-<td>D-04</td>
+<td style="white-space:nowrap">D-04</td>
 </tr>
 <tr>
-<td>R-08</td>
+<td style="white-space:nowrap">R-08</td>
 <td>Draft a reply from the verdict that states the outcome, cites the policy and offers the next step</td>
-<td>D-02</td>
+<td style="white-space:nowrap">D-02</td>
 </tr>
 <tr>
-<td>R-09</td>
+<td style="white-space:nowrap">R-09</td>
 <td>Every change to prompts, models or retrieval passes the eval gate in section 5 before release</td>
-<td>D-02</td>
+<td style="white-space:nowrap">D-02</td>
 </tr>
 <tr>
-<td>R-10</td>
+<td style="white-space:nowrap">R-10</td>
 <td>Show a clear state when no order is linked or data cannot be read, and keep the draft on back navigation</td>
-<td>D-02</td>
+<td style="white-space:nowrap">D-02</td>
 </tr>
 <tr>
-<td>R-11</td>
+<td style="white-space:nowrap">R-11</td>
 <td>Log decision time, other-app opens, cost and latency per check</td>
 <td>D-01, D-02, D-03</td>
 </tr>
@@ -485,7 +491,7 @@ to{opacity:1;transform:none}
 </thead>
 <tbody>
 <tr>
-<td>TK-01</td>
+<td style="white-space:nowrap">TK-01</td>
 <td>Eval harness and the 160-case set</td>
 <td></td>
 <td>Engineer</td>
@@ -493,31 +499,31 @@ to{opacity:1;transform:none}
 <td>Is the gate</td>
 </tr>
 <tr>
-<td>TK-02</td>
+<td style="white-space:nowrap">TK-02</td>
 <td>Read Loopback return status and rule results</td>
-<td>TK-01</td>
+<td style="white-space:nowrap">TK-01</td>
 <td>Engineer</td>
 <td>3 days</td>
 <td>10 Loopback cases match</td>
 </tr>
 <tr>
-<td>TK-03</td>
+<td style="white-space:nowrap">TK-03</td>
 <td>Read Shopfront window and final-sale flag</td>
-<td>TK-01</td>
+<td style="white-space:nowrap">TK-01</td>
 <td>Coding agent</td>
 <td>2 days</td>
 <td>Final-sale data 20 of 20</td>
 </tr>
 <tr>
-<td>TK-04</td>
+<td style="white-space:nowrap">TK-04</td>
 <td>Index store policies by section</td>
-<td>TK-01</td>
+<td style="white-space:nowrap">TK-01</td>
 <td>Coding agent</td>
 <td>2 days</td>
 <td>Damaged items: section right in 18 of 20</td>
 </tr>
 <tr>
-<td>TK-05</td>
+<td style="white-space:nowrap">TK-05</td>
 <td>Eligibility verdict call with a JSON schema</td>
 <td>TK-02, 03, 04</td>
 <td>Engineer</td>
@@ -525,23 +531,23 @@ to{opacity:1;transform:none}
 <td>Simple 95%, final-sale 100%</td>
 </tr>
 <tr>
-<td>TK-06</td>
+<td style="white-space:nowrap">TK-06</td>
 <td>Item-level checks for partial returns</td>
-<td>TK-05</td>
+<td style="white-space:nowrap">TK-05</td>
 <td>Coding agent</td>
 <td>2 days</td>
 <td>Multi-item 90%</td>
 </tr>
 <tr>
-<td>TK-07</td>
+<td style="white-space:nowrap">TK-07</td>
 <td>Route over-limit refunds to approval</td>
-<td>TK-05</td>
+<td style="white-space:nowrap">TK-05</td>
 <td>Engineer</td>
 <td>1 day</td>
 <td>Over-limit 100%</td>
 </tr>
 <tr>
-<td>TK-08</td>
+<td style="white-space:nowrap">TK-08</td>
 <td>Draft reply from the verdict</td>
 <td>TK-05, TK-10</td>
 <td>Coding agent</td>
@@ -549,33 +555,33 @@ to{opacity:1;transform:none}
 <td>Tone 90%, wrong customer 100%</td>
 </tr>
 <tr>
-<td>TK-09</td>
+<td style="white-space:nowrap">TK-09</td>
 <td>Side panel, empty and error states</td>
-<td>TK-05</td>
+<td style="white-space:nowrap">TK-05</td>
 <td>Designer and engineer</td>
 <td>3 days</td>
 <td>Acceptance only</td>
 </tr>
 <tr>
-<td>TK-10</td>
+<td style="white-space:nowrap">TK-10</td>
 <td>Validate the tone judge</td>
-<td>TK-01</td>
+<td style="white-space:nowrap">TK-01</td>
 <td>PM</td>
 <td>1 day</td>
 <td>TPR 0.90, TNR 0.85</td>
 </tr>
 <tr>
-<td>TK-11</td>
+<td style="white-space:nowrap">TK-11</td>
 <td>Cost and latency logging, fallbacks</td>
-<td>TK-05</td>
+<td style="white-space:nowrap">TK-05</td>
 <td>Engineer</td>
 <td>1 day</td>
 <td>$0.03 per check, p95 under 4s</td>
 </tr>
 <tr>
-<td>TK-12</td>
+<td style="white-space:nowrap">TK-12</td>
 <td>Pilot instrumentation</td>
-<td>TK-09</td>
+<td style="white-space:nowrap">TK-09</td>
 <td>Engineer</td>
 <td>1 day</td>
 <td>Acceptance only</td>
@@ -590,5 +596,5 @@ to{opacity:1;transform:none}
 <li>7 failure types, each with a category, a grader and a task (TK-05 to TK-08)</li>
 <li>9 of 12 tasks gated by eval cases; TK-01 is the gate; TK-09 and TK-12 are checked by acceptance criteria</li>
 </ul></section></main>
-<footer class="wrap foot"><span>Produced with the <b>ai-prd</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/ai-prd">github.com/fracekadvisory/ai-pm-skills</a></footer>
+<footer class="wrap foot"><span>The kind of output the <b>ai-prd</b> skill produces. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/ai-prd">github.com/fracekadvisory/ai-pm-skills</a></footer>
 </body></html>

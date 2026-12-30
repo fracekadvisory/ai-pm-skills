@@ -1,5 +1,7 @@
 # Worked example: Reply Assist case study
 
+**Bottom line.** AI drafts cut handle time on order and return tickets by 28%, and 56% went out with light edits. I led the product: the four-day prototype, the eval suite, and the model and pricing decisions.
+
 **Scenario (fictional).** This is what a finished case study looks like when the earlier skills were followed. Every number traces back to the eval suite, prototype and cost model.
 
 ---

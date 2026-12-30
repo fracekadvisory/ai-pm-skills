@@ -1,5 +1,7 @@
 # Worked example: Reply Assist risk map
 
+**Bottom line.** Let Reply Assist draft, but never send. Its worst mistake looks right: a wrong return window reads exactly like a correct one, so agents send every reply themselves. Put the most care into escalation, where missing a chargeback costs far more than a false alarm.
+
 **Scenario (fictional).** Tandem sells helpdesk software to about 3,000 small e-commerce support teams. It is building Reply Assist, which drafts replies inside the ticket from the customer's help center, macros, past resolved tickets and order data. The design partner is Oakline Furniture: 12 support agents, about 3,000 tickets a month, 45% about order status, returns and refunds.
 
 **Real example used to map the workflow.** Ticket #48213: "My sofa was supposed to arrive Tuesday. Tracking hasn't moved in 5 days. If it's lost I want a refund, not a replacement." Handled by an Oakline agent in 11 minutes across two replies.

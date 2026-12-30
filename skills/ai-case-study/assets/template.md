@@ -1,5 +1,7 @@
 # {project}
 
+**Bottom line.** {the result in one sentence, with its baseline, and your part in it}
+
 **At a glance**
 - Role:
 - Problem:

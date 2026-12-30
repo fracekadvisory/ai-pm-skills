@@ -1,5 +1,7 @@
 # Worked example: a full map of Loopback Returns
 
+**Bottom line.** Loopback takes an agent 9 steps across three tools (3m40s) to decide one return, because the answer never reaches the ticket. That is the opening. The catch is access: its helpdesk link and API come only with the $399 Pro plan.
+
 **Scenario (fictional).** Four of the S1 stores Tandem interviewed pay for Loopback Returns, a fictional returns app. To see what agents actually go through, a browser agent walks Loopback the way a new S1 support lead would. Stage 4 of the discovery loop. Evidence labels: **[O]** observed on the walk, **[R]** from Loopback's docs or pricing page, **[A]** inferred.
 
 ## Access and scope

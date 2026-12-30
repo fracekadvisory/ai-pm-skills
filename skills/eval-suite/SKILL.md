@@ -44,8 +44,18 @@ Agree bars per category before looking at results: for example 95% on common tas
 - **Capability suite**: hard cases you do not pass yet. Shows progress.
 - **Production**: sample live traces weekly, repeat the error analysis, and add new failure types as cases. Track the user signals the evals are meant to predict (escalations, edits, complaints) to check the evals still match reality.
 
-## Visual output
-When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing failure types as a red bar list, the grader check table (TPR and TNR), and the release gate chart against pass bars, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
+## 7. Reconcile every number
+Before finishing, check that the figures agree: the corrected pass rate, the counts per volume, the human pass rate on the labeled set and any range you give must be consistent with each other. If they don't reconcile, an assumption is wrong. Fix it or state the gap; don't present both.
+
+## Deliver it
+The steps above are how you work, not the outline of your answer. Write for the person who asked.
+- **Answer first.** Open with the recommendation, the one or two numbers behind it, and any decision the reader has to make.
+- **Biggest effect first.** If you suggest starting with something smaller, say why.
+- **Only what changes a decision or an action.** Give a step that turned up nothing one line, or leave it out. Always keep a risk, limit or failure the reader would be sorry to find out about later.
+- **The reader's words.** Replace method terms with plain language, or explain each one once.
+- **No firmer than the evidence.** When the facts fit two explanations, give both and say what would settle it.
+
+For a page (an HTML artifact or file), follow `assets/example.html`: copy its `<style>` block, put the answer at the top, then three KPI tiles and an "At a glance" visual showing failure types as a red bar list, the grader check table (TPR and TNR), and the release gate chart against pass bars, then the rest. Components and color rules are in `references/visual-kit.md`. In Markdown, use bracketed labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Writing test cases from imagination before reading real outputs
@@ -54,9 +64,6 @@ When you can produce a page (an HTML artifact or file), deliver the output as on
 - Letting a model do the error analysis; the person who knows the domain must read the traces
 - Running each case once on a non-deterministic system
 - Treating the suite as done; production keeps producing new failure types
-
-## 7. Reconcile every number
-Before finishing, check that the figures agree: the corrected pass rate, the counts per volume, the human pass rate on the labeled set and any range you give must be consistent with each other. If they don't reconcile, an assumption is wrong. Fix it or state the gap; don't present both.
 
 ## Output
 Success criteria, the failure taxonomy with counts, the case file, judge validation numbers (TPR/TNR per judge), pass bars, a results table by category, the top failure groups, and the decision: ship, fix, or roll back.

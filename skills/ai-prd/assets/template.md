@@ -1,5 +1,9 @@
 # PRD: {feature}
 
+**Bottom line.** {the recommendation, and the one or two numbers behind it}
+
+**Decisions needed:** {what the reader must decide, and by when; delete if none}
+
 ## 1. Problem and bet
 (cite insight and decision ids)
 

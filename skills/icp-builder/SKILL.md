@@ -29,8 +29,15 @@ If you have fewer than about 20 customers, say so: the profile is a hypothesis t
 9. **Write persona seeds.** For each role in the main segment, a short seed for the simulated panel in `prototype-review`: the job, the trigger, the tools they use today, what they fear getting wrong, and the ledger ids behind each line. Seeds come only from the ledger; a trait with no evidence is left out, not imagined.
 10. **Say what would change it.** The evidence that would split, shrink or replace the segment.
 
-## Visual output
-When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing ICP cards with the trait scores and disqualifiers, then the full content. See `references/visual-kit.md` for components and color rules. When you can only write Markdown, keep the same structure and use bracketed labels such as `[O]` and `[HIGH]`.
+## Deliver it
+The steps above are how you work, not the outline of your answer. Write for the person who asked.
+- **Answer first.** Open with the recommendation, the one or two numbers behind it, and any decision the reader has to make.
+- **Biggest effect first.** If you suggest starting with something smaller, say why.
+- **Only what changes a decision or an action.** Give a step that turned up nothing one line, or leave it out. Always keep a risk, limit or failure the reader would be sorry to find out about later.
+- **The reader's words.** Replace method terms with plain language, or explain each one once.
+- **No firmer than the evidence.** When the facts fit two explanations, give both and say what would settle it.
+
+For a page (an HTML artifact or file), follow `assets/example.html`: copy its `<style>` block, put the answer at the top, then three KPI tiles and an "At a glance" visual showing ICP cards with the trait scores and disqualifiers, then the rest. Components and color rules are in `references/visual-kit.md`. In Markdown, use bracketed labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Checks
 - Every trait has an evidence strength and a count

@@ -1,5 +1,9 @@
 # Competitive teardown: {market}
 
+**Bottom line.** {the recommendation, and the one or two numbers behind it}
+
+**Decisions needed:** {what the reader must decide, and by when; delete if none}
+
 ## Frame
 Segment: {ICP segment}. Jobs: J1 …, J2 …
 

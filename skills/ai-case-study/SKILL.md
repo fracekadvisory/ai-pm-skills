@@ -1,6 +1,6 @@
 ---
 name: ai-case-study
-description: Packages an AI project into a portfolio case study with the problem, the demo, the failure taxonomy and eval results, the decisions and trade-offs, the guardrails, and a before-and-after showing what failed, what changed and how the improvement was measured, using only real numbers with their baselines. Use when preparing a portfolio entry, a launch write-up or an interview story about AI product work.
+description: Packages an AI project into a portfolio case study with the problem, the demo, the failure taxonomy and eval results, the decisions and trade-offs, the guardrails, and a before-and-after showing what failed, what changed and how the improvement was measured, using only real numbers with their baselines. Use when preparing a portfolio entry, a write-up of how an AI feature was built and measured, or an interview story about AI product work.
 ---
 
 # AI case study
@@ -31,8 +31,15 @@ Ask for: the project, the person's role and team, the demo or screenshots, eval 
 - Keep it scannable: the first screen should tell the story.
 - No confidential customer data or internal figures without permission; generalize names where needed.
 
-## Visual output
-When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing a case study card with at-a-glance fields and the before / after, plus the rules chips, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
+## Deliver it
+The steps above are how you work, not the outline of your answer. Write for the person who asked.
+- **Answer first.** Open with the recommendation, the one or two numbers behind it, and any decision the reader has to make.
+- **Biggest effect first.** If you suggest starting with something smaller, say why.
+- **Only what changes a decision or an action.** Give a step that turned up nothing one line, or leave it out. Always keep a risk, limit or failure the reader would be sorry to find out about later.
+- **The reader's words.** Replace method terms with plain language, or explain each one once.
+- **No firmer than the evidence.** When the facts fit two explanations, give both and say what would settle it.
+
+For a page (an HTML artifact or file), follow `assets/example.html`: copy its `<style>` block, put the answer at the top, then three KPI tiles and an "At a glance" visual showing a case study card with at-a-glance fields and the before / after, plus the rules chips, then the rest. Components and color rules are in `references/visual-kit.md`. In Markdown, use bracketed labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - A success claim with no eval table or baseline

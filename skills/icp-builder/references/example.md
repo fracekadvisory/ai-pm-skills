@@ -1,5 +1,7 @@
 # Worked example: who needs returns help most
 
+**Bottom line.** Sell returns help to growing stores: 8 to 30 support agents, the store integration connected, and returns at 20% or more of tickets. 640 workspaces match today, and 91% of them stay for 12 months against 68% elsewhere. Skip teams under 5 agents, which churn at twice the base rate.
+
 **Scenario (fictional).** Tandem sells helpdesk software to about 3,000 small e-commerce support teams and already ships Reply Assist, which drafts replies. Leadership asks whether returns are the next opportunity and for whom. This ICP is stage 1 of the discovery loop; ids refer to the shared ledger. Evidence labels: **[O]** observed in data, **[R]** reported, **[A]** assumed.
 
 ## Best vs worst

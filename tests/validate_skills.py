@@ -1,6 +1,7 @@
 """Check every skill against the Agent Skills authoring rules."""
 import pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent / "skills"
+KIT = (root.parent / "tools" / "visual-kit.md").read_text()
 errors = []
 for d in sorted(p for p in root.iterdir() if p.is_dir()):
     f = d / "SKILL.md"
@@ -17,6 +18,14 @@ for d in sorted(p for p in root.iterdir() if p.is_dir()):
     if "<" in desc or ">" in desc: errors.append(f"{d.name}: angle brackets in description")
     if "Use when" not in desc: errors.append(f"{d.name}: description should say when to use it")
     if re.match(r"^(I|You|We)\b", desc): errors.append(f"{d.name}: description should be third person")
+    # Every deliverable opens with the answer, and the examples and templates show it.
+    if "\n## Deliver it\n" not in text: errors.append(f"{d.name}: no 'Deliver it' section")
+    for part in ("references/example.md", "assets/template.md"):
+        head = "\n".join((d / part).read_text().splitlines()[:3]) if (d / part).exists() else ""
+        if "**Bottom line.**" not in head: errors.append(f"{d.name}: {part} does not open with a bottom line")
+    if (d / "references/visual-kit.md").read_text() != KIT: errors.append(f"{d.name}: visual-kit.md differs from tools/visual-kit.md")
+    nums = [int(n) for n in re.findall(r"^## (\d+)\.", text, re.M)]
+    if nums != sorted(nums): errors.append(f"{d.name}: numbered sections are out of order {nums}")
     lines = text.count("\n")
     if lines > 500: errors.append(f"{d.name}: SKILL.md is {lines} lines (keep under 500)")
     for ref in re.findall(r"`((?:scripts|references|assets)/[\w./-]+)", text):

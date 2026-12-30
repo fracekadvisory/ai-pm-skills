@@ -47,8 +47,10 @@ Check whether acceptance rose because reps are rubber-stamping (review time and 
 ## Feedback on each answer
 Score 1 to 5 on structure, evidence, trade-offs, measurement, and use of real experience. Give the single most valuable improvement, and a stronger version of one sentence from their answer. Give the candidate a **reusable framework** for this type of question (for example, for autonomy questions: a map of actions by cost of a mistake and reversibility, with an autonomy tier for each), so they can answer the next variation too. Then give a **model answer the candidate can say out loud** (about 2 minutes), not just an outline. Point at every vague part of their answer ("some amount", "look at the data") and show how to make it specific. When the question has numbers, do the sizing math in the model answer; interviewers reward it. End with the two or three follow-ups an interviewer is most likely to ask next, each with a short answer sketch. Keep a running list of patterns across answers and summarize them at the end of the session.
 
-## Visual output
-When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing the five-dimension scorecard as an amber bar list and the before / stronger sentence side by side, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
+## Deliver it
+Coach like a person across the table, not like a report. Open with the score and the one change that would help most, then the evidence for it. Quote the candidate's own words when you correct them. Keep the model answer in language they would really use, short enough to say in about two minutes.
+
+For a page (an HTML artifact or file), follow `assets/example.html`: copy its `<style>` block, put the answer at the top, then three KPI tiles and an "At a glance" visual showing the five-dimension scorecard as an amber bar list and the before / stronger sentence side by side, then the rest. Components and color rules are in `references/visual-kit.md`. In Markdown, use bracketed labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Giving feedback before the candidate finishes, or without a follow-up question

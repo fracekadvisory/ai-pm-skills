@@ -1,5 +1,7 @@
 # Worked example: what makes a return slow
 
+**Bottom line.** Build for the eligibility check, not the reply. Working out whether a return is allowed takes 55% of the time; writing the reply takes 23%. That comes from six recordings at one store, so time the check in 10 pilot workspaces before trusting the exact share.
+
 **Scenario (fictional).** Tandem has defined its S1 segment (growing stores with a returns load, 640 workspaces). Before building anything for returns, the PM runs two weeks of discovery. Stage 2 of the discovery loop; ids refer to the shared ledger. Evidence labels: **[O]** observed, **[R]** reported, **[A]** assumed.
 
 ## Plan

@@ -14,6 +14,9 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
 .kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.answer{margin:36px 0 0;border-left:4px solid var(--blue);padding:2px 0 2px 22px}.answer span{display:block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.answer p{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(19px,2.1vw,23px);line-height:1.42;letter-spacing:-.012em;font-weight:500;max-width:880px;text-wrap:pretty}
+.vis svg.sc{display:block;max-width:640px;margin:0 auto}
 .glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
 .vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
 .vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
@@ -42,7 +45,10 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .foot a{color:var(--blue);text-decoration:none}
 @media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
 .moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.top{padding:40px 0 34px}.top .tag{flex-wrap:wrap;gap:2px 8px}.top .tag code{white-space:nowrap}.vis{padding:18px 16px 20px}.vis .rm{display:block;overflow-x:auto}.vis .rm th,.vis .rm td{padding-left:7px;padding-right:7px}.vis .stack{height:auto;min-height:38px}.vis .stack i{padding:5px 4px;min-width:0;font-size:10.5px;letter-spacing:-.01em;line-height:1.2;white-space:normal}
 .inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{background:#fff;color:#1d1d1f;padding:0 0 18px;border-bottom:1px solid var(--line)}.top p,.top .tag,.kpi span{color:#6e6e73}.kpi b{background:none;color:#1d1d1f}
+.vis,.answer,.tw,.scenario,tr{break-inside:avoid}h2,h3{break-after:avoid}.wrap{max-width:none;padding:0}.tw{overflow:visible}.doc-body th{white-space:normal}.vis .rm{display:table}.doc-body th,.doc-body td{padding:6px 7px;font-size:9pt}.doc-body td code{font-size:8pt;overflow-wrap:anywhere;padding:1px 3px}.doc-body pre{white-space:pre-wrap;font-size:8.5pt}.doc-body h2{margin-top:26px;padding-top:18px}.doc-body p,.doc-body li{font-size:11pt}}
 
 /* visual kit */
 from{opacity:0;transform:translateY(6px)}
@@ -249,7 +255,7 @@ to{opacity:1;transform:none}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="tag">AI PM skills <code>ai-case-study</code> · worked example</div>
 <h1>Reply Assist case study</h1><p>Writing up AI work for a portfolio, a launch or an interview story.</p><div class="kpi"><div><b>−28%</b><span>handle time</span></div><div><b>81% → 94%</b><span>common-case eval pass rate</span></div><div><b>1</b><span>failure told with its fix</span></div></div></div></header>
-<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: a scannable case study</div><div class="cmock"><div class="cmh"><span>Case study</span><b>Reply Assist: AI drafts for e-commerce support</b></div>
+<main class="wrap"><section class="answer"><span>Bottom line</span><p>AI drafts cut handle time on order and return tickets by 28%, and 56% went out with light edits. I led the product: the four-day prototype, the eval suite, and the model and pricing decisions.</p></section><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: a scannable case study</div><div class="cmock"><div class="cmh"><span>Case study</span><b>Reply Assist: AI drafts for e-commerce support</b></div>
 <div class="cmg"><div><span>Role</span>Product lead, 2 engineers, 1 designer</div><div><span>Result</span>Handle time −28%; 56% of drafts sent with light edits</div><div><span>Quality</span>120 eval cases; grader validated at 0.95 / 0.91</div><div><span>Status</span>In pilot, 10 workspaces</div></div>
 <div class="cmb"><b>Before and after</b><p><em>Failure:</em> drafts quoted a 60-day return window for sofas. <em>Cause:</em> ranking plus blended policies. <em>Change:</em> policy split by category, retrieval filtered, one-line quoting. <em>Effect:</em> recall 0.70 → 0.90; common cases 81% → 94%.</p></div></div><div class="rules"><span>Real numbers only, with baselines</span><span>Your part separated from company results</span><span>At least one failure</span><span>No estimates; missing numbers written around</span></div></div></section>
 <section class="doc-body"><div class="scenario"><b>Scenario (fictional).</b> This is what a finished case study looks like when the earlier skills were followed. Every number traces back to the eval suite, prototype and cost model.</div><hr />
@@ -322,5 +328,5 @@ to{opacity:1;transform:none}
 <li>"Wrong return window flags 19 → 3" is the kind of number to include only if it was actually measured; if it was not, leave a placeholder: <code>[week-two flag count]</code>.</li>
 <li>The diagram is described in words here; in a real portfolio, use an image.</li>
 </ul></section></main>
-<footer class="wrap foot"><span>Produced with the <b>ai-case-study</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/ai-case-study">github.com/fracekadvisory/ai-pm-skills</a></footer>
+<footer class="wrap foot"><span>The kind of output the <b>ai-case-study</b> skill produces. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/ai-case-study">github.com/fracekadvisory/ai-pm-skills</a></footer>
 </body></html>

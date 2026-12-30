@@ -1,5 +1,7 @@
 # Worked example: Return check PRD
 
+**Bottom line.** Build an eligibility verdict with reasons and a draft reply inside the ticket, then pilot it with 10 workspaces for 6 weeks. Nothing ships until final-sale, over-limit and wrong-customer cases pass at 100%. Stop if deciding a return is not under 2 minutes by week 4, or fewer than 6 of 10 teams accept $39.
+
 **Scenario (fictional).** The discovery loop chose a bet: Return check, an eligibility verdict with reasons and a draft reply inside the ticket, for S1 teams. The prototype review said iterate, then pilot. This PRD turns decisions D-01 to D-04 into something a team and coding agents can build and test. Ids refer to the shared ledger; the tasks are also in `tasks.example.json`.
 
 ## 1. Problem and bet
@@ -9,6 +11,7 @@ S1 support teams (8 to 30 agents, returns at least 20% of tickets, 640 Tandem wo
 
 ## 2. Scope
 **In:** eligibility verdict per item, reasons with the policy section, draft reply, over-limit returns flagged for approval, S1 workspaces with Shopfront connected, Loopback data where the store has access.
+
 **Out, and why:**
 - A returns portal or rules engine: Loopback and Shopfront own it (D-03)
 - One-click refunds and approvals: the prototype did not solve them; concierge test first (D-04)

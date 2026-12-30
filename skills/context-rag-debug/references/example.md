@@ -1,5 +1,7 @@
 # Worked example: Reply Assist context design and three wrong answers
 
+**Bottom line.** Three wrong answers had three different causes: an outdated article still live, the right policy ranked seventh, and two policies blended into one. Rewording the prompt would have fixed only the last. After the fixes, the right source reaches the top 5 for 90% of questions, up from 70%.
+
 **Scenario (fictional).** Tandem's Reply Assist drafts support replies for small e-commerce teams. For the design partner, Oakline Furniture, it draws on 210 help-center articles, 85 macros, the returns policy, and order data from the store integration.
 
 ## Context design
@@ -28,7 +30,7 @@ Chunking: one chunk per policy section, with the article title, product category
 - **Question:** "How much is white-glove delivery to Denver?"
 - **Expected:** $149, from *Delivery options (updated 2026-03)*.
 - **Retrieved:** *Delivery options (2024)* at rank 1 with $129; the current article at rank 2.
-- **Type:** coverage. Both articles were published, so the content itself was wrong, not the search.
+- **Type:** source conflict ("two documents disagree"). The right article existed and was found, but the old one was still live and ranked above it. Search and coverage were fine. Asked again without the 2024 article, the draft said $149.
 - **Fix:** archived the 2024 article; retrieval now filters out `status: archived`; added a check that flags two articles with the same title.
 - **Eval case added:** `delivery-fee-denver`, with `must_not_include: ["$129"]`.
 

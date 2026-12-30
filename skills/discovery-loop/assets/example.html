@@ -14,6 +14,9 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
 .kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.answer{margin:36px 0 0;border-left:4px solid var(--blue);padding:2px 0 2px 22px}.answer span{display:block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.answer p{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(19px,2.1vw,23px);line-height:1.42;letter-spacing:-.012em;font-weight:500;max-width:880px;text-wrap:pretty}
+.vis svg.sc{display:block;max-width:640px;margin:0 auto}
 .glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
 .vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
 .vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
@@ -42,7 +45,10 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .foot a{color:var(--blue);text-decoration:none}
 @media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
 .moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.top{padding:40px 0 34px}.top .tag{flex-wrap:wrap;gap:2px 8px}.top .tag code{white-space:nowrap}.vis{padding:18px 16px 20px}.vis .rm{display:block;overflow-x:auto}.vis .rm th,.vis .rm td{padding-left:7px;padding-right:7px}.vis .stack{height:auto;min-height:38px}.vis .stack i{padding:5px 4px;min-width:0;font-size:10.5px;letter-spacing:-.01em;line-height:1.2;white-space:normal}
 .inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{background:#fff;color:#1d1d1f;padding:0 0 18px;border-bottom:1px solid var(--line)}.top p,.top .tag,.kpi span{color:#6e6e73}.kpi b{background:none;color:#1d1d1f}
+.vis,.answer,.tw,.scenario,tr{break-inside:avoid}h2,h3{break-after:avoid}.wrap{max-width:none;padding:0}.tw{overflow:visible}.doc-body th{white-space:normal}.vis .rm{display:table}.doc-body th,.doc-body td{padding:6px 7px;font-size:9pt}.doc-body td code{font-size:8pt;overflow-wrap:anywhere;padding:1px 3px}.doc-body pre{white-space:pre-wrap;font-size:8.5pt}.doc-body h2{margin-top:26px;padding-top:18px}.doc-body p,.doc-body li{font-size:11pt}}
 
 /* visual kit */
 from{opacity:0;transform:translateY(6px)}
@@ -249,7 +255,7 @@ to{opacity:1;transform:none}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="tag">AI PM skills <code>discovery-loop</code> · worked example</div>
 <h1>The returns discovery loop</h1><p>Connects ICP, discovery, teardowns, feedback and prototype review through one evidence ledger, then names the bet.</p><div class="kpi"><div><b>60</b><span>ledger lines, 0 errors</span></div><div><b>5 of 5</b><span>questions answered</span></div><div><b>1</b><span>bet, with its riskiest assumption</span></div></div></div></header>
-<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: one traced ledger, an opportunity map and a decision record</div><div class="chain"><div class="nd"><b>11</b>sources</div><span class="ar">→</span><div class="nd"><b>19</b>evidence rows</div><span class="ar">→</span><div class="nd"><b>4</b>insights</div><span class="ar">→</span><div class="nd"><b>4</b>opportunities</div><span class="ar">→</span><div class="nd hl"><b>4</b>decisions</div><span class="ar">→</span><div class="nd"><b>4</b>metrics</div><span class="ar">→</span><div class="nd k"><b>1</b>bet</div></div><div class="sub" style="margin-top:16px">Evidence behind each decision</div><div class="hb"><div class="hbr"><span>D-01 Target S1</span><div class="stack" style="height:12px"><i style="width:40%;background:#1a7f37;padding:0"></i><i style="width:60%;background:#0071e3;padding:0"></i></div><em>2/3/0</em></div><div class="hbr"><span>D-02 Build Return check</span><div class="stack" style="height:12px"><i style="width:57%;background:#1a7f37;padding:0"></i><i style="width:43%;background:#0071e3;padding:0"></i></div><em>4/3/0</em></div><div class="hbr"><span>D-03 Read partner data</span><div class="stack" style="height:12px"><i style="width:50%;background:#1a7f37;padding:0"></i><i style="width:50%;background:#0071e3;padding:0"></i></div><em>2/2/0</em></div><div class="hbr"><span>D-04 Approvals later</span><div class="stack" style="height:12px"><i style="width:60%;background:#1a7f37;padding:0"></i><i style="width:20%;background:#0071e3;padding:0"></i><i style="width:20%;background:#e8a317;padding:0"></i></div><em>3/1/1</em></div></div><p class="vn">Green observed, blue reported, amber assumed. The checker found 0 errors and 2 warnings: the bet still rests on two open high-risk assumptions, price and partner data access.</p></div></section>
+<main class="wrap"><section class="answer"><span>Bottom line</span><p>Build Return check for S1 teams: an eligibility verdict, its reasons and a draft reply inside the ticket. The check is the slowest part of a return, and the prototype cut it from 3m40s to 1m20s. The riskiest assumption left is that stores on Loopback will connect it, so ask the four in the pilot to do that in week 1.</p></section><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: one traced ledger, an opportunity map and a decision record</div><div class="chain"><div class="nd"><b>11</b>sources</div><span class="ar">→</span><div class="nd"><b>19</b>evidence rows</div><span class="ar">→</span><div class="nd"><b>4</b>insights</div><span class="ar">→</span><div class="nd"><b>4</b>opportunities</div><span class="ar">→</span><div class="nd hl"><b>4</b>decisions</div><span class="ar">→</span><div class="nd"><b>4</b>metrics</div><span class="ar">→</span><div class="nd k"><b>1</b>bet</div></div><div class="sub" style="margin-top:16px">Evidence behind each decision</div><div class="hb"><div class="hbr"><span>D-01 Target S1</span><div class="stack" style="height:12px"><i style="width:40%;background:#1a7f37;padding:0"></i><i style="width:60%;background:#0071e3;padding:0"></i></div><em>2/3/0</em></div><div class="hbr"><span>D-02 Build Return check</span><div class="stack" style="height:12px"><i style="width:57%;background:#1a7f37;padding:0"></i><i style="width:43%;background:#0071e3;padding:0"></i></div><em>4/3/0</em></div><div class="hbr"><span>D-03 Read partner data</span><div class="stack" style="height:12px"><i style="width:50%;background:#1a7f37;padding:0"></i><i style="width:50%;background:#0071e3;padding:0"></i></div><em>2/2/0</em></div><div class="hbr"><span>D-04 Approvals later</span><div class="stack" style="height:12px"><i style="width:60%;background:#1a7f37;padding:0"></i><i style="width:20%;background:#0071e3;padding:0"></i><i style="width:20%;background:#e8a317;padding:0"></i></div><em>3/1/1</em></div></div><p class="vn">Green observed, blue reported, amber assumed. The checker found 0 errors and 2 warnings: the bet still rests on two open high-risk assumptions, price and partner data access.</p></div></section>
 <section class="doc-body"><div class="scenario"><b>Scenario (fictional).</b> Tandem sells helpdesk software to about 3,000 small e-commerce support teams. Leadership asks whether returns are the next opportunity after Reply Assist. The PM runs the loop over three weeks with parallel agents and one ledger, <code>evidence.example.jsonl</code>. Evidence labels: <strong>[O]</strong> observed, <strong>[R]</strong> reported, <strong>[A]</strong> assumed.</div><h2>Questions set at the start</h2>
 <div class="tw"><table>
 <thead>
@@ -261,27 +267,27 @@ to{opacity:1;transform:none}
 </thead>
 <tbody>
 <tr>
-<td>Q-01</td>
+<td style="white-space:nowrap">Q-01</td>
 <td>Which teams have the returns problem worst, and how many are there?</td>
-<td>D-01</td>
+<td style="white-space:nowrap">D-01</td>
 </tr>
 <tr>
-<td>Q-02</td>
+<td style="white-space:nowrap">Q-02</td>
 <td>Which part of handling a return costs the most time?</td>
 <td>I-01, D-02</td>
 </tr>
 <tr>
-<td>Q-03</td>
+<td style="white-space:nowrap">Q-03</td>
 <td>Where do competitors and today's workarounds fall short?</td>
 <td>I-03, D-03</td>
 </tr>
 <tr>
-<td>Q-04</td>
+<td style="white-space:nowrap">Q-04</td>
 <td>Does the prototype fix the problems discovery found?</td>
 <td>I-04, D-04</td>
 </tr>
 <tr>
-<td>Q-05</td>
+<td style="white-space:nowrap">Q-05</td>
 <td>What result in the pilot would make us stop?</td>
 <td>M-01, M-02, M-03</td>
 </tr>
@@ -443,7 +449,7 @@ Warnings (2)
 <td>A smaller first market</td>
 <td>I-02; 2 <i class="ev o">observed</i>, 3 <i class="ev r">reported</i></td>
 <td></td>
-<td>M-03</td>
+<td style="white-space:nowrap">M-03</td>
 <td>S1 use no higher than others</td>
 </tr>
 <tr>
@@ -453,7 +459,7 @@ Warnings (2)
 <td>No exchanges or approvals yet</td>
 <td>I-01, I-03; 4 <i class="ev o">observed</i>, 3 <i class="ev r">reported</i></td>
 <td>A-01 price [open, high]</td>
-<td>M-01</td>
+<td style="white-space:nowrap">M-01</td>
 <td>Agents still open another app on 30% of tickets</td>
 </tr>
 <tr>
@@ -463,7 +469,7 @@ Warnings (2)
 <td>Dependence on their APIs</td>
 <td>I-03; 2 <i class="ev o">observed</i>, 2 <i class="ev r">reported</i></td>
 <td>A-02 Loopback access [open, high]; A-03 [validated]</td>
-<td>M-02</td>
+<td style="white-space:nowrap">M-02</td>
 <td>Fewer than 3 of 4 Loopback stores connect</td>
 </tr>
 <tr>
@@ -473,7 +479,7 @@ Warnings (2)
 <td>Over-limit refunds still wait</td>
 <td>I-04; 3 <i class="ev o">observed</i>, 1 <i class="ev r">reported</i>, 1 <i class="ev a">assumed</i></td>
 <td></td>
-<td>M-04</td>
+<td style="white-space:nowrap">M-04</td>
 <td>Concierge test halves waits, no wrong refunds</td>
 </tr>
 </tbody>
@@ -489,17 +495,17 @@ Warnings (2)
 </thead>
 <tbody>
 <tr>
-<td>P-01</td>
+<td style="white-space:nowrap">P-01</td>
 <td>Competitor research</td>
 <td>Loopback's helpdesk integration is on Pro, not Growth; the walk showed it</td>
 </tr>
 <tr>
-<td>P-02</td>
+<td style="white-space:nowrap">P-02</td>
 <td>Product walk of Loopback</td>
 <td>Removed a feature inferred from an upsell menu label; marked Fraud checks as not seen</td>
 </tr>
 <tr>
-<td>P-03</td>
+<td style="white-space:nowrap">P-03</td>
 <td>Simulated persona panel</td>
 <td>Dropped an owner-operator persona outside the ICP; added the domain cases the panel missed</td>
 </tr>
@@ -507,5 +513,5 @@ Warnings (2)
 </table></div>
 <h2>The bet</h2>
 <p><strong>Build Return check for S1: an eligibility verdict with reasons and a draft reply inside the ticket, reading Loopback and Shopfront data.</strong> It rests on observed evidence that the eligibility check is the slow part (F-04, F-05, F-11) and a prototype that cut decision time from 3m40s to 1m20s (F-15). The riskiest assumption left is <strong>A-02, that stores on Loopback will connect it to Tandem</strong>: Loopback's API is on its Pro plan. Next test: ask the 4 Loopback stores in the pilot to connect in week 1. Handed to <code>ai-prd</code>; the hub is built with <code>discovery-hub</code>.</p></section></main>
-<footer class="wrap foot"><span>Produced with the <b>discovery-loop</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/discovery-loop">github.com/fracekadvisory/ai-pm-skills</a></footer>
+<footer class="wrap foot"><span>The kind of output the <b>discovery-loop</b> skill produces. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/discovery-loop">github.com/fracekadvisory/ai-pm-skills</a></footer>
 </body></html>

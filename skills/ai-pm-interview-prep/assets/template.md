@@ -1,5 +1,7 @@
 # Practice session: {role} at {company}
 
+**Bottom line.** {score out of 25, and the one change that would help most}
+
 Projects to draw on:
 1.
 2.

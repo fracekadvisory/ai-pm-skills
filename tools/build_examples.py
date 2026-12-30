@@ -22,7 +22,7 @@ KPIS = {
  "model-compare": [("92 / 8", "routing split, model M / model L"), ("$22", "per 1,000 drafts, cached"), ("40 × 3", "prompts × runs per model")],
  "ai-cost-reliability": [("1.9¢", "cost per draft after levers"), ("42% / 46%", "margin, typical / heavy"), ("6", "failure modes with a recovery")],
  "ai-case-study": [("−28%", "handle time"), ("81% → 94%", "common-case eval pass rate"), ("1", "failure told with its fix")],
- "ai-pm-interview-prep": [("11 / 25", "first answer, five dimensions"), ("1", "most valuable improvement"), ("6", "steps in the model answer")],
+ "ai-pm-interview-prep": [("11 / 25", "first answer, five dimensions"), ("1", "most valuable improvement"), ("2 min", "model answer to say out loud")],
  "icp-builder": [("640", "workspaces match the S1 rules"), ("91% vs 68%", "12-month retention, S1 vs the rest"), ("3 of 9", "traits separate best from worst")],
  "discovery-research": [("55%", "of return time is the eligibility check"), ("12 + 6", "interviews and screen recordings"), ("1", "belief the evidence overturned")],
  "competitive-teardown": [("5", "options compared on 4 jobs"), ("1", "job nobody serves in the ticket"), ("3", "moves, each with a kill signal")],
@@ -55,6 +55,9 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
 .kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.answer{margin:36px 0 0;border-left:4px solid var(--blue);padding:2px 0 2px 22px}.answer span{display:block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.answer p{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(19px,2.1vw,23px);line-height:1.42;letter-spacing:-.012em;font-weight:500;max-width:880px;text-wrap:pretty}
+.vis svg.sc{display:block;max-width:640px;margin:0 auto}
 .glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
 .vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
 .vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
@@ -83,7 +86,10 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .foot a{color:var(--blue);text-decoration:none}
 @media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
 .moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.top{padding:40px 0 34px}.top .tag{flex-wrap:wrap;gap:2px 8px}.top .tag code{white-space:nowrap}.vis{padding:18px 16px 20px}.vis .rm{display:block;overflow-x:auto}.vis .rm th,.vis .rm td{padding-left:7px;padding-right:7px}.vis .stack{height:auto;min-height:38px}.vis .stack i{padding:5px 4px;min-width:0;font-size:10.5px;letter-spacing:-.01em;line-height:1.2;white-space:normal}
 .inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{background:#fff;color:#1d1d1f;padding:0 0 18px;border-bottom:1px solid var(--line)}.top p,.top .tag,.kpi span{color:#6e6e73}.kpi b{background:none;color:#1d1d1f}
+.vis,.answer,.tw,.scenario,tr{break-inside:avoid}h2,h3{break-after:avoid}.wrap{max-width:none;padding:0}.tw{overflow:visible}.doc-body th{white-space:normal}.vis .rm{display:table}.doc-body th,.doc-body td{padding:6px 7px;font-size:9pt}.doc-body td code{font-size:8pt;overflow-wrap:anywhere;padding:1px 3px}.doc-body pre{white-space:pre-wrap;font-size:8.5pt}.doc-body h2{margin-top:26px;padding-top:18px}.doc-body p,.doc-body li{font-size:11pt}}
 """
 
 CHIP = {"L": "lo", "M": "md", "H": "hi"}
@@ -107,10 +113,13 @@ def enhance(body):
     # pass / fail badges
     body = re.sub(r"<td>(Pass|Accepted for gating)</td>", r'<td><span class="badge pass">\1</span></td>', body)
     body = re.sub(r"<td>(\d+/\d+)</td>", r'<td><span class="badge pass">\1</span></td>', body)
+    body = re.sub(r"<td>(\d+) of (\d+)</td>", lambda m: f'<td><span class="badge {"pass" if m[1] == m[2] else "fail"}">{m[1]} of {m[2]}</span></td>', body)
     # evidence labels [O] [R] [A]
     for tag, cls, word in (("O", "o", "observed"), ("R", "r", "reported"), ("A", "a", "assumed")):
         body = re.sub(r"<strong>\[" + tag + r"\]</strong>|\[" + tag + r"(?:, ([^\]]+))?\]",
                       lambda m: f'<i class="ev {cls}">{word}{", " + m.group(1) if m.groups() and m.group(1) else ""}</i>', body)
+    # keep ids such as R-01 on one line
+    body = re.sub(r"<td>([A-Z]{1,2}-\d+)</td>", r'<td style="white-space:nowrap">\1</td>', body)
     # wrap tables for horizontal scroll
     body = body.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
     return body
@@ -128,6 +137,9 @@ def build(slug):
     title = md_text.splitlines()[0].lstrip("# ").replace("Worked example: ", "")
     title = title[:1].upper() + title[1:]
     rest = "\n".join(md_text.splitlines()[1:])
+    m = re.search(r"\*\*Bottom line\.\*\* (.*?)\n\n", rest, re.S)
+    answer = m.group(1).strip()
+    rest = rest.replace(m.group(0), "", 1)
     scen = ""
     m = re.search(r"\*\*Scenario \(fictional\)\.\*\*(.*?)\n\n", rest, re.S)
     if m:
@@ -145,9 +157,9 @@ def build(slug):
 {KIT}</style></head><body>
 <header class="top"><div class="wrap"><div class="tag">AI PM skills <code>{slug}</code> · worked example</div>
 <h1>{html.escape(title)}</h1><p>{html.escape(v["when"])}</p><div class="kpi">{kpis}</div></div></header>
-<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">{html.escape(v["vt"])}</div>{v["v"]}</div></section>
+<main class="wrap"><section class="answer"><span>Bottom line</span>{markdown.markdown(answer)}</section><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">{html.escape(v["vt"])}</div>{v["v"]}</div></section>
 <section class="doc-body">{scen_html}{body}</section></main>
-<footer class="wrap foot"><span>Produced with the <b>{slug}</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="{REPO}/tree/main/skills/{slug}">{REPO.replace("https://","")}</a></footer>
+<footer class="wrap foot"><span>The kind of output the <b>{slug}</b> skill produces. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="{REPO}/tree/main/skills/{slug}">{REPO.replace("https://","")}</a></footer>
 </body></html>"""
 
 if __name__ == "__main__":

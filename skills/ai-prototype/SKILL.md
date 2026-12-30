@@ -42,8 +42,15 @@ Run the prototype on 30 or more realistic inputs and read the traces yourself. N
 ## 6. Put it in front of a user
 Watch them use it on their own work. Note where they hesitate, edit, override or stop trusting it. Read the traces from the session afterwards; the failures users do not mention are in there. Add each new failure as an eval case.
 
-## Visual output
-When you can produce a page (an HTML artifact or file), deliver the output as one self-contained page in the style of `assets/example.html`: copy its `<style>` block, lead with three KPI tiles and an "At a glance" visual showing the question and its yes bar, the task board for coding agents, and the pilot result as a stacked bar with KPI tiles, then the full content. See `references/visual-kit.md` for the components and color rules. When you can only write Markdown, keep the same structure and use bracketed text labels such as `[HIGH]` and `[PASS]` instead of chips.
+## Deliver it
+The steps above are how you work, not the outline of your answer. Write for the person who asked.
+- **Answer first.** Open with the recommendation, the one or two numbers behind it, and any decision the reader has to make.
+- **Biggest effect first.** If you suggest starting with something smaller, say why.
+- **Only what changes a decision or an action.** Give a step that turned up nothing one line, or leave it out. Always keep a risk, limit or failure the reader would be sorry to find out about later.
+- **The reader's words.** Replace method terms with plain language, or explain each one once.
+- **No firmer than the evidence.** When the facts fit two explanations, give both and say what would settle it.
+
+For a page (an HTML artifact or file), follow `assets/example.html`: copy its `<style>` block, put the answer at the top, then three KPI tiles and an "At a glance" visual showing the question and its yes bar, the task board for coding agents, and the pilot result as a stacked bar with KPI tiles, then the rest. Components and color rules are in `references/visual-kit.md`. In Markdown, use bracketed labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Common mistakes
 - Building an agent or a multi-step chain before trying one good call

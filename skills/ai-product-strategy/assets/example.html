@@ -14,6 +14,9 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
 .kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;background:linear-gradient(90deg,#fff,#a1c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kpi span{display:block;font-size:13.5px;color:#a1a1a6;margin-top:6px}
+.answer{margin:36px 0 0;border-left:4px solid var(--blue);padding:2px 0 2px 22px}.answer span{display:block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.answer p{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(19px,2.1vw,23px);line-height:1.42;letter-spacing:-.012em;font-weight:500;max-width:880px;text-wrap:pretty}
+.vis svg.sc{display:block;max-width:640px;margin:0 auto}
 .glance{margin:40px 0 8px}.glance>h2,.doc-body h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;letter-spacing:-.025em;margin:0 0 14px}
 .vis{background:var(--bg);border-radius:22px;padding:22px 22px 24px}
 .vh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:14px}
@@ -42,7 +45,10 @@ body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .foot a{color:var(--blue);text-decoration:none}
 @media(max-width:760px){.kpi{grid-template-columns:1fr;gap:18px}.wrap{padding:0 18px}
 .moat,.stx,.cases,.board,.bas,.cmg{grid-template-columns:1fr!important}.flow2{flex-wrap:wrap}.fs{flex:1 1 44%}
+.top{padding:40px 0 34px}.top .tag{flex-wrap:wrap;gap:2px 8px}.top .tag code{white-space:nowrap}.vis{padding:18px 16px 20px}.vis .rm{display:block;overflow-x:auto}.vis .rm th,.vis .rm td{padding-left:7px;padding-right:7px}.vis .stack{height:auto;min-height:38px}.vis .stack i{padding:5px 4px;min-width:0;font-size:10.5px;letter-spacing:-.01em;line-height:1.2;white-space:normal}
 .inj{grid-template-columns:1fr}.hbr{grid-template-columns:110px minmax(0,1fr) 40px}.gr{grid-template-columns:90px minmax(0,1fr) 80px}.mr2{grid-template-columns:100px minmax(0,1fr) 46px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{background:#fff;color:#1d1d1f;padding:0 0 18px;border-bottom:1px solid var(--line)}.top p,.top .tag,.kpi span{color:#6e6e73}.kpi b{background:none;color:#1d1d1f}
+.vis,.answer,.tw,.scenario,tr{break-inside:avoid}h2,h3{break-after:avoid}.wrap{max-width:none;padding:0}.tw{overflow:visible}.doc-body th{white-space:normal}.vis .rm{display:table}.doc-body th,.doc-body td{padding:6px 7px;font-size:9pt}.doc-body td code{font-size:8pt;overflow-wrap:anywhere;padding:1px 3px}.doc-body pre{white-space:pre-wrap;font-size:8.5pt}.doc-body h2{margin-top:26px;padding-top:18px}.doc-body p,.doc-body li{font-size:11pt}}
 
 /* visual kit */
 from{opacity:0;transform:translateY(6px)}
@@ -249,7 +255,7 @@ to{opacity:1;transform:none}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="tag">AI PM skills <code>ai-product-strategy</code> · worked example</div>
 <h1>Reply Assist one-page strategy</h1><p>Pitching, prioritizing or reviewing an AI product, or when someone asks why the next model won&#x27;t make it irrelevant.</p><div class="kpi"><div><b>3</b><span>advantages, each with a mechanism</span></div><div><b>2</b><span>stress tests passed</span></div><div><b>3</b><span>dated kill criteria</span></div></div></div></header>
-<main class="wrap"><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: the one-page strategy</div><div class="doc"><div class="dt">Reply Assist: one-page strategy</div>
+<main class="wrap"><section class="answer"><span>Bottom line</span><p>Build Reply Assist as a $49 add-on that drafts order, return and refund replies inside the ticket. What lasts is our place in the workflow and 3,000 existing workspaces, not the model. Stop if fewer than half of drafts go out with light or no edits in the 8-week pilot.</p></section><section class="glance"><h2>At a glance</h2><div class="vis"><div class="vh">What it produces: the one-page strategy</div><div class="doc"><div class="dt">Reply Assist: one-page strategy</div>
 <div class="dl"><b>The job</b><p>45% of 3,000 monthly tickets are order, return and refund questions, about 6 minutes each <i class="ev o">observed</i>. Leads say holiday hiring is their hardest problem <i class="ev r">reported, 14 of 20</i>.</p></div>
 <div class="dl"><b>What makes it ours</b><div class="moat"><div><span>Workflow position</span>The draft lives in the ticket, with the store integration, permissions and audit trail a standalone tool would have to rebuild.</div><div><span>Data that feeds back</span>Every draft is sent, edited or discarded. Edits become examples. Metric: edit size falling per workspace <i class="ev a">assumed, to test</i></div><div><span>Distribution</span>3,000 existing workspaces, offered in product. No sales cycle.</div></div></div>
 <div class="dl"><b>Stress tests</b><div class="stx"><div><span>A better model ships</span>It still needs the ticket, the order, the policy and a place to send. We benefit.</div><div><span>The market leader copies it</span>They already have. We win on price for small teams and e-commerce actions; we lose if they launch a cheap small-business tier.</div></div></div>
@@ -278,5 +284,5 @@ to{opacity:1;transform:none}
 <li>Edit size not falling in at least 6 of 10 workspaces → drop the data-advantage claim; compete on price and integration only</li>
 <li>Any wrong refund or wrong-customer data incident → pause phase 2</li>
 </ul></section></main>
-<footer class="wrap foot"><span>Produced with the <b>ai-product-strategy</b> skill. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/ai-product-strategy">github.com/fracekadvisory/ai-pm-skills</a></footer>
+<footer class="wrap foot"><span>The kind of output the <b>ai-product-strategy</b> skill produces. Tandem, Reply Assist and Return check are a fictional example used across all 21 skills.</span><a href="https://github.com/fracekadvisory/ai-pm-skills/tree/main/skills/ai-product-strategy">github.com/fracekadvisory/ai-pm-skills</a></footer>
 </body></html>

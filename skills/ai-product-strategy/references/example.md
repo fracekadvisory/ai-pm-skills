@@ -1,5 +1,7 @@
 # Worked example: Reply Assist one-page strategy
 
+**Bottom line.** Build Reply Assist as a $49 add-on that drafts order, return and refund replies inside the ticket. What lasts is our place in the workflow and 3,000 existing workspaces, not the model. Stop if fewer than half of drafts go out with light or no edits in the 8-week pilot.
+
 **Scenario (fictional).** Tandem sells helpdesk software to about 3,000 small e-commerce support teams (5 to 30 agents). Larger helpdesk vendors already ship AI reply features. Evidence labels: **[O]** observed in data, **[R]** reported by customers, **[A]** assumed.
 
 **1. The user and the job.** Support agents at small online stores spend most of their day on order status, returns and refunds. At Oakline, 45% of 3,000 monthly tickets are these types [O]; agents average 6 minutes each [O]. Leads say hiring for the holiday peak is their hardest problem [R, 14 of 20 interviews].

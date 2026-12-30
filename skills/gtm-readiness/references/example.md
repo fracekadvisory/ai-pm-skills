@@ -1,5 +1,7 @@
 # Worked example: is Return check ready to launch?
 
+**Bottom line.** Launch on February 17 for stores without Loopback, if three fixes land by February 10: pricing above 2,000 checks, a path for wrong verdicts, and the AI disclosure review. Stores on Loopback wait for the data agreement. A launch for everyone is not ready, with 5 blockers open.
+
 **Scenario (fictional).** The Return check pilot met its targets. General availability for S1 workspaces is planned for February 17, 2027, three weeks out. The PM runs the readiness review from the hub. Ids refer to the shared ledger and the PRD.
 
 ## Point people

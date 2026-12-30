@@ -28,8 +28,15 @@ If an input is missing, write the section as an assumption, add it to the ledger
 8. **Tasks.** Break the build into tasks of one to three days. Each has an id, what it builds, what it depends on, who does it (engineer, coding agent, designer, PM), acceptance criteria, the eval cases that must pass before it counts as done, and the requirements it covers. Order them so the eval harness and the riskiest integration come first.
 9. **Trace check.** Every requirement maps to a decision and at least one task; every task maps to a requirement; every failure type has a check and a task that fixes it.
 
-## Visual output
-When you can produce a page, deliver it as one self-contained page in the style of `assets/example.html`: lead with three KPI tiles and an "At a glance" visual showing the requirement-to-task trace with eval gates, then the full PRD. See `references/visual-kit.md`. In Markdown, keep the structure and use bracketed labels.
+## Deliver it
+The steps above are how you work, not the outline of your answer. Write for the person who asked.
+- **Answer first.** Open with the recommendation, the one or two numbers behind it, and any decision the reader has to make.
+- **Biggest effect first.** If you suggest starting with something smaller, say why.
+- **Only what changes a decision or an action.** Give a step that turned up nothing one line, or leave it out. Always keep a risk, limit or failure the reader would be sorry to find out about later.
+- **The reader's words.** Replace method terms with plain language, or explain each one once.
+- **No firmer than the evidence.** When the facts fit two explanations, give both and say what would settle it.
+
+For a page (an HTML artifact or file), follow `assets/example.html`: copy its `<style>` block, put the answer at the top, then three KPI tiles and an "At a glance" visual showing the requirement-to-task trace with eval gates, then the rest. Components and color rules are in `references/visual-kit.md`. In Markdown, use bracketed labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Checks
 - No requirement says "accurate", "fast" or "high quality" without a number and a measurement

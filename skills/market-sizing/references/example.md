@@ -1,5 +1,7 @@
 # Worked example: how big is Return check?
 
+**Bottom line.** Build Return check to protect retention, not for add-on revenue. The add-on is worth $45k to $90k in year one, while each point of S1 retention is worth $32k a year. New stores could bring up to $386k, but that is mostly assumption: test it with a four-week app store listing.
+
 **Scenario (fictional).** The discovery loop chose Return check for S1 teams. Before the PRD, the PM checks where the money actually is. Counts come from the ICP's targeting rules; ids refer to the shared ledger. Evidence labels: **[O]** observed, **[R]** reported, **[A]** assumed.
 
 ## Inputs

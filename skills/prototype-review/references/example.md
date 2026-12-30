@@ -1,5 +1,7 @@
 # Worked example: reviewing the Return check prototype
 
+**Bottom line.** Iterate, then pilot. Agents decided simple returns in a median 1m20s, all 8 correctly, against 3m40s with Loopback and a helpdesk. Fix multi-item and damaged-item returns first. Keep approvals out of release 1, because 4 of 8 agents got stuck there.
+
 **Scenario (fictional).** Tandem built Return check, a side panel in the ticket that shows whether a return is eligible, why, and a draft reply, reading order data, the store's policy and Loopback or Shopfront return data. Before a pilot, the PM reviews it against the S1 jobs. Stage 6 of the discovery loop. Evidence labels: **[O]** observed, **[R]** reported, **[A]** assumed (including all simulated feedback).
 
 ## The bar
@@ -23,9 +25,9 @@ Eight S1 agents, six at Oakline and two at another S1 store, one session each, n
 
 | Task | Completed | Median steps | Median time | Notes |
 |---|---|---|---|---|
-| J1 Decide eligibility | <span class="badge pass">8 of 8</span> | 4 | 1m20s | Correct verdict in all 8 [O, F-15] |
-| J2 Reply | <span class="badge pass">8 of 8</span> | 2 | 0m40s | 3 agents softened "Not eligible" by hand |
-| J3 Over-limit refund | <span class="badge fail">4 of 8</span> | 5 | 3m10s | The other 4 could not find a way to ask for approval [O, F-16] |
+| J1 Decide eligibility | 8 of 8 | 4 | 1m20s | Correct verdict in all 8 [O, F-15] |
+| J2 Reply | 8 of 8 | 2 | 0m40s | 3 agents softened "Not eligible" by hand |
+| J3 Over-limit refund | 4 of 8 | 5 | 3m10s | The other 4 could not find a way to ask for approval [O, F-16] |
 
 **Real issues found (6):**
 | Issue | Severity | Kind |

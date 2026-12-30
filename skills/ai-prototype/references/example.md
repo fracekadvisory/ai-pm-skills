@@ -1,5 +1,7 @@
 # Worked example: Reply Assist prototype
 
+**Bottom line.** Yes, agents will send AI drafts. 56% went out with light edits against a 50% bar, and handle time fell 28%. Run the 10-workspace pilot, but fix return windows first: they were the top complaint, and one newer agent sent two wrong ones within seconds.
+
 **Scenario (fictional).** Tandem sells helpdesk software to small e-commerce support teams. Before committing a team to Reply Assist, the PM builds a prototype with coding agents in four days and runs it with Oakline Furniture for one week.
 
 ## Scope page

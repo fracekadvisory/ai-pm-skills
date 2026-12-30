@@ -1,5 +1,7 @@
 # Worked example: Refund Assist (phase 2 of Reply Assist)
 
+**Bottom line.** Use a fixed workflow, not an agent, because the refund steps are known. The model can classify, draft and prepare a refund of up to $150, but only a person can release money. All six boundary tests now pass, including a customer message that tried to trigger a $400 refund.
+
 **Scenario (fictional).** Tandem's Reply Assist drafts support replies for small e-commerce teams. Phase 2 lets it act: issue refunds through the store integration for the design partner, Oakline Furniture. Oakline agents issue about 380 refunds a month; 60% are shipping-fee refunds for late deliveries or partial refunds for minor damage.
 
 ## 1. The job
@@ -15,6 +17,7 @@ The steps are known: classify, find the order, check eligibility against policy,
 3. Model: draft the reply
 4. Person: approve
 5. Code: issue the refund, post the reply, log
+
 "Other" and anything the rules can't decide go to an agent with the context gathered. An open-ended agent was considered for "investigate unusual billing" and deferred: it would need read access across orders and payments, and there are 10 to 15 such cases a month.
 
 ## 3. Tools

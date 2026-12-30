@@ -1,5 +1,7 @@
 # Worked example: the returns discovery loop
 
+**Bottom line.** Build Return check for S1 teams: an eligibility verdict, its reasons and a draft reply inside the ticket. The check is the slowest part of a return, and the prototype cut it from 3m40s to 1m20s. The riskiest assumption left is that stores on Loopback will connect it, so ask the four in the pilot to do that in week 1.
+
 **Scenario (fictional).** Tandem sells helpdesk software to about 3,000 small e-commerce support teams. Leadership asks whether returns are the next opportunity after Reply Assist. The PM runs the loop over three weeks with parallel agents and one ledger, `evidence.example.jsonl`. Evidence labels: **[O]** observed, **[R]** reported, **[A]** assumed.
 
 ## Questions set at the start

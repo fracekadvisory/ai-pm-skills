@@ -1,5 +1,7 @@
 # Worked example: Reply Assist eval suite
 
+**Bottom line.** Ship to the 10-workspace pilot. Common cases pass at 94% against a 90% bar, and every must-pass category is at 100%. Tickets about several orders are still the weak spot, so watch those first.
+
 **Scenario (fictional).** Tandem's Reply Assist drafts replies for small e-commerce support teams. The design partner, Oakline Furniture, ran the prototype for one week. This is the eval suite built before the wider pilot.
 
 ## 1. Success criteria

@@ -1,5 +1,7 @@
 # Worked example: the Return check hub in Notion
 
+**Bottom line.** The hub is built, and every task can be traced back to the customer evidence behind it. The current bet is Return check. Two high-risk assumptions are still open: whether teams will pay $39, and whether Loopback stores will connect.
+
 **Scenario (fictional).** The returns discovery loop produced a ledger of 60 lines, a PRD with 12 tasks and a launch checklist. The team decides in Notion and builds in Linear. The PM asks for the hub under the "Product" page in Notion.
 
 ## The plan

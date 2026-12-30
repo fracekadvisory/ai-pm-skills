@@ -1,5 +1,9 @@
 # Discovery: {topic}
 
+**Bottom line.** {the recommendation, and the one or two numbers behind it}
+
+**Decisions needed:** {what the reader must decide, and by when; delete if none}
+
 ## Plan
 - Decision:
 - Riskiest assumption:

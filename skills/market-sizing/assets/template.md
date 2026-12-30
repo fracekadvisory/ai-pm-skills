@@ -1,5 +1,9 @@
 # Market sizing: {opportunity}
 
+**Bottom line.** {the recommendation, and the one or two numbers behind it}
+
+**Decisions needed:** {what the reader must decide, and by when; delete if none}
+
 ## Inputs
 | Segment | Accounts | Adoption, year one | Value per account a year | Evidence |
 |---|---|---|---|---|

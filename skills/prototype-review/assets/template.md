@@ -1,5 +1,9 @@
 # Prototype review: {prototype} {version}
 
+**Bottom line.** {the recommendation, and the one or two numbers behind it}
+
+**Decisions needed:** {what the reader must decide, and by when; delete if none}
+
 ## The bar
 | Task (customer goal) | Job | Problem it should solve | Workaround | Best competitor |
 |---|---|---|---|---|

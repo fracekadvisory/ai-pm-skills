@@ -19,8 +19,15 @@ See `references/example.md` for a complete worked example (rendered as `assets/e
 6. **Read it.** Where the money is, how much rests on assumptions, and what a small test would narrow the widest range.
 7. **Set horizons.** Now, next, later or not now for each opportunity, with the reason. Feed them back to the ledger and the strategy.
 
-## Visual output
-When you can produce a page, deliver it as one self-contained page in the style of `assets/example.html`: lead with three KPI tiles and an "At a glance" visual showing segment range bars with evidence labels and the retention lever, then the full content. See `references/visual-kit.md`. In Markdown, keep the structure and use bracketed labels.
+## Deliver it
+The steps above are how you work, not the outline of your answer. Write for the person who asked.
+- **Answer first.** Open with the recommendation, the one or two numbers behind it, and any decision the reader has to make.
+- **Biggest effect first.** If you suggest starting with something smaller, say why.
+- **Only what changes a decision or an action.** Give a step that turned up nothing one line, or leave it out. Always keep a risk, limit or failure the reader would be sorry to find out about later.
+- **The reader's words.** Replace method terms with plain language, or explain each one once.
+- **No firmer than the evidence.** When the facts fit two explanations, give both and say what would settle it.
+
+For a page (an HTML artifact or file), follow `assets/example.html`: copy its `<style>` block, put the answer at the top, then three KPI tiles and an "At a glance" visual showing segment range bars with evidence labels and the retention lever, then the rest. Components and color rules are in `references/visual-kit.md`. In Markdown, use bracketed labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Checks
 - Counts come from targeting rules someone can query, not from a market report

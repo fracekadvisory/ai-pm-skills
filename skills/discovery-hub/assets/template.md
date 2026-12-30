@@ -1,5 +1,9 @@
 # Discovery hub: {product or area}
 
+**Bottom line.** {the recommendation, and the one or two numbers behind it}
+
+**Decisions needed:** {what the reader must decide, and by when; delete if none}
+
 ## Overview page: where it stands
 - Funnel (from scripts/hub_plan.py)
 - The current bet

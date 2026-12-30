@@ -101,7 +101,17 @@ Current models reason before answering, bill that reasoning as output, count it 
 - **`context-rag-debug`:** clearer instructions for building the labeled question set.
 - **Tests:** `compare.py` runs end to end against a stub API, the cost model is tested with reasoning tokens, `tests/validate_agents.py` checks the agents, and `evals/triggers.json` covers all 21 skills.
 
+## v1.8: the answer first
+A blind comparison on Claude Opus 5.6 (four tasks, three runs each) came out close: the skill-backed answer was preferred in 7 of 12. The reasoning was sound, but the losing answers followed the skill's order instead of the reader's needs, ran long, or claimed more than the numbers showed.
+- **Every skill** now has a "Deliver it" section: answer first, biggest effect first, only what changes a decision, the reader's words, and no firmer than the evidence. Every example and template opens with a bottom line, and CI checks it.
+- **`context-rag-debug`:** new failure types for sources that disagree, facts the AI forgot, and information it should not have shown, each with a plain name. A freshness measure covers what recall misses.
+- **`ai-cost-reliability`:** levers are ranked by effect; costs that are not model calls are counted; capacity counts every call against a limit; one assumed volume is no longer enough to rule out a cause.
+- **`model-compare`:** bars for both kinds of mistake. The example now applies the skill's own sample-size rule, and its run count is corrected (120 per call type, not 240).
+- **`ai-pm-interview-prep`:** the example now gives a spoken two-minute answer, a reusable framework and likely follow-ups, as the skill asks.
+- **Pages:** the answer sits at the top, phone layouts no longer cut off, and pages print cleanly.
+- **Downloads:** `tools/package_skills.py` builds the `.skill` files.
+
 ## Next steps
 1. **Human grading.** Have experienced AI PMs grade a sample of the confirmation run blind.
 2. **Real use.** Apply `eval-suite`, `context-rag-debug` and `ai-cost-reliability` to a live feature and record what the skill missed.
-3. **Trigger tuning.** Run `evals/triggers.json` and adjust descriptions where skills load for the wrong request or fail to load for the right one.
+3. **Trigger tuning.** Three independent readers, given only the descriptions, routed all 105 prompts in `evals/triggers.json` correctly. Next, test with messier real requests in live sessions.

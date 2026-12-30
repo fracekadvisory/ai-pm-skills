@@ -1,5 +1,7 @@
 # Worked example: 120 pieces of returns feedback
 
+**Bottom line.** Fix eligibility checks first. They are the most common theme (33 of 120 items) and score highest. Approval waits hurt most per case, so test those next. Hold off on wrong-policy replies: 8 of the 14 come from one workspace.
+
 **Scenario (fictional).** To size the returns problem beyond the interviews, the PM codes 120 items across four channels and scores the themes. Stage 5 of the discovery loop. Evidence labels: **[O]** observed, **[R]** reported, **[A]** assumed.
 
 ## Inputs

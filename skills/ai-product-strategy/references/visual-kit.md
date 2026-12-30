@@ -3,7 +3,8 @@
 How to present this skill's output as a polished page. `assets/example.html` is the reference: a complete output built with these components. When you produce HTML, copy its whole `<style>` block into your page and reuse the class names below; do not invent new colors.
 
 ## Rules
-- One self-contained HTML page: header, a short "At a glance" visual, then the full content.
+- One self-contained HTML page: header, the answer, a short "At a glance" visual, then the full content.
+- The answer block is the first thing under the header: two to four plain sentences a busy reader could act on alone.
 - Color carries meaning only. Green / amber / red = low / medium / high cost or pass / warning / fail. Blue = the recommended option or "after". Gray = the baseline or "before". Black = a person or a hard stop.
 - Every visual has a text label; never rely on color alone.
 - Numbers in visuals must match the numbers in the text exactly.
@@ -17,6 +18,7 @@ How to present this skill's output as a polished page. `assets/example.html` is 
   <div class="kpi"><div><b>56%</b><span>what the number means</span></div> ... (3 tiles)</div>
 </div></header>
 <main class="wrap">
+  <section class="answer"><span>Bottom line</span><p>The recommendation and the numbers behind it.</p></section>
   <section class="glance"><h2>At a glance</h2><div class="vis"> ...headline visual... </div></section>
   <section class="doc-body"> ...full content: h2 sections, tables, lists... </section>
 </main>
@@ -25,6 +27,7 @@ How to present this skill's output as a polished page. `assets/example.html` is 
 ## Components
 | Component | Markup | Use for |
 |---|---|---|
+| Answer | `<section class="answer"><span>Bottom line</span><p>...</p></section>` | The recommendation, once, at the top |
 | Cost chip | `<i class="ch lo">L</i>` `<i class="ch md">M</i>` `<i class="ch hi">H</i>` | Low / medium / high cost, risk or severity |
 | Autonomy pill | `<span class="au a4">Act silently</span>` (`a3` act and report, `a2` act with confirmation, `a1` suggest, `a0` person only) | How much the AI may do |
 | Evidence label | `<i class="ev o">observed</i>` `<i class="ev r">reported</i>` `<i class="ev a">assumed</i>` | Where a claim comes from |
@@ -44,4 +47,4 @@ How to present this skill's output as a polished page. `assets/example.html` is 
 | Tables | Plain `<table>` inside `.doc-body`, wrapped in `<div class="tw">` | Everything tabular |
 
 ## When you can only write Markdown
-Keep the same structure and headings. Replace chips and pills with text labels in brackets: `[LOW]` `[MED]` `[HIGH]`, `[PASS]` `[FAIL]`, `[SUGGEST]` `[ACT AND REPORT]`, `[observed]` `[assumed]`. Put headline numbers in a short bulleted list at the top, and charts as tables.
+Keep the same structure and headings, starting with a **Bottom line** paragraph. Replace chips and pills with text labels in brackets: `[LOW]` `[MED]` `[HIGH]`, `[PASS]` `[FAIL]`, `[SUGGEST]` `[ACT AND REPORT]`, `[observed]` `[assumed]`. Put headline numbers in a short bulleted list at the top, and charts as tables.

@@ -1,5 +1,9 @@
 # ICP: {product or opportunity}
 
+**Bottom line.** {the recommendation, and the one or two numbers behind it}
+
+**Decisions needed:** {what the reader must decide, and by when; delete if none}
+
 ## Best vs worst
 | Trait | Best 20% | Worst 20% | Separates them? |
 |---|---|---|---|

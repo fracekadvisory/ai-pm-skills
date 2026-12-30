@@ -1,5 +1,7 @@
 # Worked example: who else handles returns for S1 stores
 
+**Bottom line.** Put the eligibility check inside the ticket, and read Loopback's data instead of competing with it. Competitors own the portal and the refund, but none of them brings the decision to the agent. Tandem loses on refunds and analytics, so leave both alone.
+
 **Scenario (fictional).** Discovery found that the slow part of a return is the eligibility check. Before deciding what to build, the PM compares who already serves S1 stores on the returns jobs. Stage 3 of the discovery loop. Competitors are fictional. Evidence labels: **[O]** observed, **[R]** reported, **[A]** assumed.
 
 ## Frame

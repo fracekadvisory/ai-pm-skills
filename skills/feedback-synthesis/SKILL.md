@@ -19,8 +19,15 @@ See `references/example.md` for a complete worked example (rendered as `assets/e
 6. **Prove each theme.** Two or three short quotes that show it in the customer's words, with item ids.
 7. **Link and recommend.** Map each top theme to an ICP job and the ledger. Say which themes change a decision, which confirm what you knew, and which are noise from one channel.
 
-## Visual output
-When you can produce a page, deliver it as one self-contained page in the style of `assets/example.html`: lead with three KPI tiles and an "At a glance" visual showing the ranked theme bars with severity chips and segment split, then the full content. See `references/visual-kit.md`. In Markdown, keep the structure and use bracketed labels.
+## Deliver it
+The steps above are how you work, not the outline of your answer. Write for the person who asked.
+- **Answer first.** Open with the recommendation, the one or two numbers behind it, and any decision the reader has to make.
+- **Biggest effect first.** If you suggest starting with something smaller, say why.
+- **Only what changes a decision or an action.** Give a step that turned up nothing one line, or leave it out. Always keep a risk, limit or failure the reader would be sorry to find out about later.
+- **The reader's words.** Replace method terms with plain language, or explain each one once.
+- **No firmer than the evidence.** When the facts fit two explanations, give both and say what would settle it.
+
+For a page (an HTML artifact or file), follow `assets/example.html`: copy its `<style>` block, put the answer at the top, then three KPI tiles and an "At a glance" visual showing the ranked theme bars with severity chips and segment split, then the rest. Components and color rules are in `references/visual-kit.md`. In Markdown, use bracketed labels such as `[HIGH]` and `[PASS]` instead of chips.
 
 ## Checks
 - Every theme has a definition, an include rule and an exclude rule
